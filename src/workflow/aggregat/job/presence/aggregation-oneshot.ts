@@ -2,7 +2,9 @@ import { runAsCli, runDomainAggregation } from "../domainAggregation";
 
 // ==============================================================================
 // PRESENCE AGGREGATION - CREATE JOB (ONE SHOT)
-// Présence : consolidation jour par jour des briques reunions / scrutins / debats, puis taux par député, groupe et Assemblée (législature et mois). Dépend des domaines reunions, scrutins et debats : à exécuter après eux.
+// Présence : consolidation jour par jour des briques reunions / scrutins / debats, puis taux par député, groupe et
+// Assemblée (législature, mois, années ; jour et jour de la semaine pour l'Assemblée). Dépend des domaines reunions,
+// scrutins et debats : à exécuter après eux.
 // CREATE ... IF NOT EXISTS (vues + index) : idempotent, rejouable sans risque. Ne
 // modifie PAS une vue déjà créée dont le .sql a changé : voir recreateView.ts.
 // ==============================================================================

@@ -55,14 +55,15 @@ run_aggregate_calendar_refresh()  { "$TS_NODE" ./workflow/aggregat/job/calendar/
 run_aggregate_deputes_one_shot()  { "$TS_NODE" ./workflow/aggregat/job/deputes/aggregation-oneshot.ts; }
 run_aggregate_deputes_refresh()   { "$TS_NODE" ./workflow/aggregat/job/deputes/aggregation.ts; }
 # Présence : les briques (reunions, debats, scrutins) puis leur consolidation (presence), dans cet ordre.
+# Arrêt au premier échec : la présence ne doit pas être (re)calculée sur une brique en échec.
 run_aggregate_presence_refresh() {
     for domain in reunions debats scrutins presence; do
-        "$TS_NODE" "./workflow/aggregat/job/$domain/aggregation.ts"
+        "$TS_NODE" "./workflow/aggregat/job/$domain/aggregation.ts" || return 1
     done
 }
 run_aggregate_presence_one_shot() {
     for domain in reunions debats scrutins presence; do
-        "$TS_NODE" "./workflow/aggregat/job/$domain/aggregation-oneshot.ts"
+        "$TS_NODE" "./workflow/aggregat/job/$domain/aggregation-oneshot.ts" || return 1
     done
 }
 

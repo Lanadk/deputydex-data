@@ -14,8 +14,9 @@
 --                     17ᵉ législature) relève de '2023-2024'.
 --   - mandat        : années successives depuis la première prise de
 --                     fonction du député dans la législature (debut_mandat) ;
---                     periode = '1', '2'… Propre à chaque député : pas
---                     d'équivalent groupe / Assemblée.
+--                     periode = '1', '2'… Propre à chaque député ;
+--                     l'Assemblée l'agrège par rang (agg_assemblee_presence_annuelle),
+--                     pas les groupes (un député change de groupe en cours d'année).
 --
 -- Une période entamée ou incomplète (début ou fin de législature,
 -- année en cours) a moins de mois_actifs : comparer les jours de
