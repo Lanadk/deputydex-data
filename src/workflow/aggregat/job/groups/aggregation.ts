@@ -19,6 +19,7 @@ const VIEWS = [
     "agg_groupes_stats_expression_votes",
     "agg_groupes_stats_votes_positions_politiques",
     "agg_groupes_stats_votes_positions_comptables",
+    "agg_groupes_stats_votes_bilan",
     "agg_groupes_stats_demographie_legislature",
     "agg_groupes_stats_stabilite",
     "agg_groupes_stats_proximite_votes_legislature",
