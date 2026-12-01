@@ -54,6 +54,8 @@ run_aggregate_calendar_one_shot() { "$TS_NODE" ./workflow/aggregat/job/calendar/
 run_aggregate_calendar_refresh()  { "$TS_NODE" ./workflow/aggregat/job/calendar/aggregation.ts; }
 run_aggregate_deputes_one_shot()  { "$TS_NODE" ./workflow/aggregat/job/deputes/aggregation-oneshot.ts; }
 run_aggregate_deputes_refresh()   { "$TS_NODE" ./workflow/aggregat/job/deputes/aggregation.ts; }
+run_aggregate_remuneration_one_shot() { "$TS_NODE" ./workflow/aggregat/job/remuneration/aggregation-oneshot.ts; }
+run_aggregate_remuneration_refresh()  { "$TS_NODE" ./workflow/aggregat/job/remuneration/aggregation.ts; }
 # Présence : les briques (reunions, debats, scrutins) puis leur consolidation (presence), dans cet ordre.
 # Arrêt au premier échec : la présence ne doit pas être (re)calculée sur une brique en échec.
 run_aggregate_presence_refresh() {
@@ -242,6 +244,8 @@ aggregate_menu() {
         echo "11) Recreate View(s) (DROP + CREATE, on demand)"
         echo "12) Aggregate Présence (Refresh : reunions, debats, scrutins, presence)"
         echo "13) Aggregate Présence (Create - One shot)"
+        echo "14) Aggregate Rémunération (Refresh)"
+        echo "15) Aggregate Rémunération (Create - One shot)"
         echo "0) Back"
         echo ""
         echo "=============================================="
@@ -261,6 +265,8 @@ aggregate_menu() {
             11) run_aggregate_recreate_view ;;
             12) run_aggregate_presence_refresh ;;
             13) run_aggregate_presence_one_shot ;;
+            14) run_aggregate_remuneration_refresh ;;
+            15) run_aggregate_remuneration_one_shot ;;
             0) return ;;
             *) echo "⚠️  Invalid option, please try again." ;;
         esac

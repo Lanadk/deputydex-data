@@ -8,6 +8,7 @@ import { main as aggregateReunions } from "./reunions/aggregation";
 import { main as aggregateDebats } from "./debats/aggregation";
 import { main as aggregateScrutins } from "./scrutins/aggregation";
 import { main as aggregatePresence } from "./presence/aggregation";
+import { main as aggregateRemuneration } from "./remuneration/aggregation";
 
 // ==============================================================================
 // AGGREGATION ALL - REFRESH JOB
@@ -25,6 +26,7 @@ const DOMAINS: Array<{ label: string; run: () => Promise<void> }> = [
     { label: "debats", run: aggregateDebats },
     { label: "scrutins", run: aggregateScrutins },
     { label: "presence", run: aggregatePresence },
+    { label: "remuneration", run: aggregateRemuneration },
 ];
 
 async function main(): Promise<void> {

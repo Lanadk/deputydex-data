@@ -940,6 +940,29 @@ model RefFonctionsDefinitions {
   @@map("ref_fonctions_definitions")
 }
 
+/// Barème de l'indemnité parlementaire des députés (montants mensuels bruts) :
+/// indemnités de base, de résidence et de fonction, et indemnités spéciales
+/// liées à certaines fonctions (Bureau, présidences de commission…). Une ligne
+/// par composante et période de validité. Lu par les vues de rémunération
+/// estimée (domaine remuneration des agrégations).
+model RefIndemnitesParlementaires {
+  id              Int       @id @default(autoincrement())
+  /// Clé de la composante (ex. `base`, `fonction`, `questeur`).
+  composante      String    @db.VarChar(40)
+  libelle         String    @db.VarChar(100)
+  /// Montant mensuel brut, en euros.
+  montant_mensuel Decimal   @db.Decimal(10, 2)
+  date_debut      DateTime  @db.Date
+  /// Dernier jour de validité ; NULL = en vigueur.
+  date_fin        DateTime? @db.Date
+  source          String?   @db.VarChar(300)
+  created_at      DateTime  @default(now()) @db.Timestamp(6)
+  updated_at      DateTime  @default(now()) @updatedAt @db.Timestamp(6)
+
+  @@unique([composante, date_debut])
+  @@map("ref_indemnites_parlementaires")
+}
+
 // ============================================
 // AMENDEMENTS
 // ============================================

@@ -20,4 +20,6 @@ UNION ALL
 SELECT 'ref_evenements_institutionnels', COUNT(*) FROM ref_evenements_institutionnels
 UNION ALL
 SELECT 'ref_fonctions_definitions', COUNT(*) FROM ref_fonctions_definitions
+UNION ALL
+SELECT 'ref_indemnites_parlementaires', COUNT(*) FROM ref_indemnites_parlementaires
 ORDER BY table_name;

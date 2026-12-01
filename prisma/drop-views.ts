@@ -54,6 +54,15 @@ async function main() {
      -- ASSEMBLEE VIEWS
         DROP MATERIALIZED VIEW IF EXISTS mv_assemblee_presidents CASCADE;
         DROP MATERIALIZED VIEW IF EXISTS agg_assemblee_stats_participation_legislature CASCADE;
+
+     -- REMUNERATION VIEWS (les briques d'abord : CASCADE emporte les vues qui les lisent)
+        DROP MATERIALIZED VIEW IF EXISTS mv_deputes_scrutins_solennels_sessions CASCADE;
+        DROP MATERIALIZED VIEW IF EXISTS mv_deputes_remuneration_jour CASCADE;
+        DROP MATERIALIZED VIEW IF EXISTS agg_deputes_remuneration_mensuelle CASCADE;
+        DROP MATERIALIZED VIEW IF EXISTS agg_deputes_remuneration_sessions CASCADE;
+        DROP MATERIALIZED VIEW IF EXISTS agg_deputes_remuneration CASCADE;
+        DROP MATERIALIZED VIEW IF EXISTS agg_groupes_remuneration CASCADE;
+        DROP MATERIALIZED VIEW IF EXISTS agg_assemblee_remuneration CASCADE;
     `);
 
     console.log('✅ Vues matérialisées supprimées');

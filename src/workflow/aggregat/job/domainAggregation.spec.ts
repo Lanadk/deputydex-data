@@ -7,6 +7,7 @@ import { VIEWS as REUNIONS_VIEWS } from './reunions/aggregation-oneshot';
 import { VIEWS as DEBATS_VIEWS } from './debats/aggregation-oneshot';
 import { VIEWS as SCRUTINS_VIEWS } from './scrutins/aggregation-oneshot';
 import { VIEWS as PRESENCE_VIEWS } from './presence/aggregation-oneshot';
+import { VIEWS as REMUNERATION_VIEWS } from './remuneration/aggregation-oneshot';
 
 describe('aggregationSteps', () => {
     it('create : une étape createView par vue, avec le .sql du domaine, dans l\'ordre donné', () => {
@@ -38,5 +39,22 @@ describe('domaines de la présence', () => {
 
     it('la vue journalière est créée avant les vues qui l\'agrègent', () => {
         expect(PRESENCE_VIEWS[0]).toBe('mv_deputes_presence_jour');
+    });
+});
+
+describe('domaine remuneration', () => {
+    it('chaque vue a son fichier .sql', () => {
+        for (const view of REMUNERATION_VIEWS) {
+            expect(fs.existsSync(path.join(aggregationScriptsDir('remuneration'), `${view}.sql`))).toBe(true);
+        }
+    });
+
+    it('chaque vue est créée après celles qu\'elle lit', () => {
+        const rang = (v: string) => REMUNERATION_VIEWS.indexOf(v);
+        expect(rang('mv_deputes_scrutins_solennels_sessions')).toBeLessThan(rang('mv_deputes_remuneration_jour'));
+        for (const v of REMUNERATION_VIEWS.filter((x) => x.startsWith('agg_'))) {
+            expect(rang('mv_deputes_remuneration_jour')).toBeLessThan(rang(v));
+        }
+        expect(rang('agg_deputes_remuneration')).toBeLessThan(rang('agg_assemblee_remuneration'));
     });
 });
