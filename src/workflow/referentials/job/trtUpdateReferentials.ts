@@ -68,6 +68,11 @@ async function main(): Promise<void> {
         },
         {
             kind: "sqlFile",
+            label: "Creating parliamentary allowances referentials table",
+            path: path.join(scriptsDir, "institutions/referentials/ref_indemnites_parlementaires.sql"),
+        },
+        {
+            kind: "sqlFile",
             label: "[VERIFY] Final row counts",
             path: path.join(scriptsDir, "_shared/verify_final_count_ref_tables.sql"),
         },

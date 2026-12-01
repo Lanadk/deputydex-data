@@ -16,11 +16,11 @@ Chaque domaine (`acteurs`, `groups`, `calendar`, `deputes`) a **deux jobs** :
 Les deux s'appuient sur `PipelineJob` (`workflow/_common/job/PipelineJob.ts`) avec les steps `createView` /
 `refreshView` respectivement, exécutés séquentiellement dans l'ordre de la liste `VIEWS` du job.
 
-`trtAggregatCollecte.ts` (refresh) et `trtAggregatCollecte-oneshot.ts` orchestrent les 8 domaines dans
-l'ordre : `acteurs → groupes → calendar → deputes → reunions → debats → scrutins → presence` (les briques
-`reunions`, `debats`, `scrutins` avant `presence`, qui les lit).
+`trtAggregatCollecte.ts` (refresh) et `trtAggregatCollecte-oneshot.ts` orchestrent les 9 domaines dans
+l'ordre : `acteurs → groupes → calendar → deputes → reunions → debats → scrutins → presence → remuneration`
+(les briques `reunions`, `debats`, `scrutins` avant `presence`, qui les lit).
 
-Les domaines `reunions`, `debats`, `scrutins` et `presence` utilisent le job générique
+Les domaines `reunions`, `debats`, `scrutins`, `presence` et `remuneration` utilisent le job générique
 `job/domainAggregation.ts` : leur `aggregation-oneshot.ts` déclare seulement la liste `VIEWS` (exportée, dans
 l'ordre de création) et leur `aggregation.ts` la réutilise. Préférer ce modèle pour un nouveau domaine.
 
@@ -35,6 +35,7 @@ l'ordre de création) et leur `aggregation.ts` la réutilise. Préférer ce mod�
 | **reunions** | `mv_reunions_presence_jour.sql` | `mv_reunions_presence_jour` (présences en commission par député et par jour) |
 | **debats** | `mv_debats_*.sql` | `mv_debats_presence_jour` (prises de parole, interruptions, présidence par député et par jour), `mv_debats_seances_jours` (séances publiques réellement tenues, d'après les comptes rendus) |
 | **scrutins** | `mv_scrutins_*.sql` | `mv_scrutins_presence_jour` (votes personnels / par délégation par député et par jour), `mv_scrutins_jours` (scrutins publics par jour) |
+| **remuneration** | `mv_deputes_*.sql`, `agg_*_remuneration*.sql` | Rémunération brute **estimée** des députés, d'après le barème `ref_indemnites_parlementaires` (job referentials) : `mv_deputes_scrutins_solennels_sessions` (participation aux scrutins publics solennels `SPS` par session du 1er octobre au 30 septembre, motions de censure exclues ; palier de retenue de l'art. 159 : 1/3 de l'indemnité de fonction sous 2/3 de participation, 2/3 sous la moitié), `mv_deputes_remuneration_jour` (député × jour de mandat : base, résidence, fonction, indemnités spéciales des fonctions — Bureau, présidences de commission, rapporteurs généraux, OPECST —, retenue, groupe du jour), `agg_deputes_remuneration_mensuelle`, `agg_deputes_remuneration_sessions`, `agg_deputes_remuneration` (cumul, moyenne mensuelle, montant mensuel au dernier jour, fonctions), `agg_groupes_remuneration` (chaque jour compte pour le groupe du député ce jour-là, moyennes pondérées par mois-députés), `agg_assemblee_remuneration` (moyenne, médiane, min, max), `agg_assemblee_remuneration_sessions` (députés à retenue d'un tiers / deux tiers et montant retenu, par session), `agg_assemblee_remuneration_seuil` (répartition des députés × sessions autour du seuil des 2/3, en votes d'écart de -6 à +6 ; sessions terminées d'au moins 10 votes). Hors estimation : retenues en commission (art. 42), excuses légales absentes de l'open data, frais de mandat |
 | **presence** | `mv_deputes_presence_jour.sql`, `agg_*_presence*.sql` | `mv_deputes_presence_jour` (consolidation député × jour), `agg_deputes_presence`, `agg_deputes_presence_mensuelle`, `agg_deputes_presence_annuelle`, `agg_groupes_presence`, `agg_groupes_presence_mensuelle`, `agg_groupes_presence_annuelle`, `agg_assemblee_presence`, `agg_assemblee_presence_mensuelle`, `agg_assemblee_presence_annuelle`, `agg_assemblee_presence_jour`, `agg_assemblee_presence_jour_semaine` (taux et volume de présence ; jour par jour et par jour de la semaine pour l'Assemblée ; annuelles : années civile, parlementaire et — député et Assemblée, pas groupe — de mandat ; lignes `legislature IS NULL` = toutes législatures confondues pour le député et l'Assemblée) — démarche et règles : `src/sql/scripts/presence/README.md` |
 
 ## Utilisation

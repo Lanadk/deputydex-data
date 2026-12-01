@@ -1,0 +1,150 @@
+import { Pool } from 'pg';
+import * as path from 'path';
+import { runSqlFile } from '../../../_common/infrastructure/db/sqlRunner';
+import { createTestPool } from '../../../_common/infrastructure/db/test-helpers/testDbPool';
+import { aggregationScriptsDir } from '../domainAggregation';
+import { VIEWS } from './aggregation-oneshot';
+
+// Rémunération estimée : barème (ref_indemnites_parlementaires), indemnité
+// spéciale d'une fonction du Bureau, retenue de l'art. 159 sur les scrutins
+// solennels (SPS, motions de censure exclues), groupe du jour. Législature
+// fictive 95, en janvier-février 2025 (barème du 1er janvier 2024 : base
+// 5 931,95 + résidence 177,96 + fonction 1 527,48 = 7 637,39 €).
+const LEG = 95;
+const G = 'PO_IT_RM_G';
+const BUREAU = 'PO_IT_RM_BUR';
+const D1 = 'PA_IT_RM_1';
+const D2 = 'PA_IT_RM_2';
+const D3 = 'PA_IT_RM_3';
+const DEPUTES = [D1, D2, D3];
+const REFERENTIEL = path.resolve(__dirname, '../../../../sql/scripts/institutions/referentials/ref_indemnites_parlementaires.sql');
+
+describe('domaine remuneration (integration)', () => {
+    let pool: Pool;
+    const h = (s: string) => `it-rm-${s}`;
+
+    async function nettoyer() {
+        await pool.query(`DROP MATERIALIZED VIEW IF EXISTS mv_deputes_scrutins_solennels_sessions CASCADE`);
+        await pool.query(`DROP MATERIALIZED VIEW IF EXISTS mv_deputes_remuneration_jour CASCADE`);
+        await pool.query(`DELETE FROM votes_deputes WHERE scrutin_uid LIKE 'VT_IT_RM%'`);
+        await pool.query(`DELETE FROM scrutins WHERE uid LIKE 'VT_IT_RM%'`);
+        await pool.query(`DELETE FROM acteurs_groupes WHERE acteur_uid = ANY($1)`, [DEPUTES]);
+        await pool.query(`DELETE FROM ref_groupes WHERE groupe_id = $1`, [G]);
+        await pool.query(`DELETE FROM groupes_parlementaires WHERE id = $1`, [G]);
+        await pool.query(`DELETE FROM mandats WHERE uid LIKE 'PM_IT_RM%'`);
+        await pool.query(`DELETE FROM organes WHERE uid = $1`, [BUREAU]);
+        await pool.query(`DELETE FROM deputes WHERE id = ANY($1)`, [DEPUTES]);
+        await pool.query(`DELETE FROM acteurs WHERE uid = ANY($1)`, [DEPUTES]);
+    }
+
+    const mandat = (uid: string, acteur: string, typeOrgane: string, qualite: string, organe: string, debut: string, fin: string) =>
+        pool.query(
+            `INSERT INTO mandats (uid, acteur_uid, legislature, type_organe, date_debut, date_fin, mandature_date_prise_fonction,
+                                  preseance, nomin_principale, code_qualite, lib_qualite, lib_qualite_sex, organe_uid,
+                                  row_hash, legislature_snapshot)
+             VALUES ($1, $2, $3, $4, $5, $6, $5, 0, 0, $7, $7, $7, $8, $9, $3)`,
+            [uid, acteur, LEG, typeOrgane, debut, fin, qualite, organe, h(uid)]);
+
+    const scrutin = (uid: string, date: string, type: string) =>
+        pool.query(`INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, row_hash, legislature_snapshot) VALUES ($1, $2, $3, $4, $5)`,
+            [uid, date, type, h(uid), LEG]);
+
+    const vote = (scrutinUid: string, acteur: string, position: string) =>
+        pool.query(
+            `INSERT INTO votes_deputes (scrutin_uid, depute_id, groupe_id, groupe_legislature, position, row_hash, legislature_snapshot)
+             VALUES ($1, $2, $3, $4, $5, $6, $4)`,
+            [scrutinUid, acteur, G, LEG, position, h(`${scrutinUid}-${acteur}`)]);
+
+    beforeAll(async () => {
+        pool = createTestPool();
+        await nettoyer();
+        await runSqlFile(pool, REFERENTIEL);
+
+        await pool.query(`INSERT INTO groupes_parlementaires (id, row_hash, legislature_snapshot) VALUES ($1, $2, $3)`, [G, h(G), LEG]);
+        await pool.query(`INSERT INTO ref_groupes (groupe_id, groupe_legislature, code, libelle) VALUES ($1, $2, 'GRM', 'Groupe RM')`, [G, LEG]);
+        await pool.query(`INSERT INTO organes (uid, code_type, libelle_abrev, row_hash, legislature_snapshot) VALUES ($1, 'BUREAU', 'BURAN', $2, $3)`,
+            [BUREAU, h(BUREAU), LEG]);
+        for (const d of DEPUTES) {
+            await pool.query(`INSERT INTO acteurs (uid, row_hash, legislature_snapshot) VALUES ($1, $2, $3)`, [d, h(d), LEG]);
+            await pool.query(`INSERT INTO deputes (id, row_hash, legislature_snapshot) VALUES ($1, $2, $3)`, [d, h(`d-${d}`), LEG]);
+            await pool.query(
+                `INSERT INTO acteurs_groupes (acteur_uid, groupe_id, groupe_legislature, date_debut, date_fin, legislature_snapshot, row_hash)
+                 VALUES ($1, $2, $3, '2025-01-01', NULL, $3, $4)`, [d, G, LEG, h(`ag-${d}`)]);
+        }
+        // D1 et D3 : janvier-février 2025 ; D1 questeur en février. D2 : à partir du 16 janvier.
+        await mandat('PM_IT_RM_1', D1, 'ASSEMBLEE', 'membre', 'PO_IT_RM_AN', '2025-01-01', '2025-02-28');
+        await mandat('PM_IT_RM_2', D2, 'ASSEMBLEE', 'membre', 'PO_IT_RM_AN', '2025-01-16', '2025-02-28');
+        await mandat('PM_IT_RM_3', D3, 'ASSEMBLEE', 'membre', 'PO_IT_RM_AN', '2025-01-01', '2025-02-28');
+        await mandat('PM_IT_RM_Q', D1, 'BUREAU', 'Questeur', BUREAU, '2025-02-01', '2025-02-28');
+
+        // Trois scrutins solennels et une motion de censure (session 2024-2025).
+        await scrutin('VT_IT_RM_1', '2025-01-20', 'SPS');
+        await scrutin('VT_IT_RM_2', '2025-02-05', 'SPS');
+        await scrutin('VT_IT_RM_3', '2025-02-10', 'SPS');
+        await scrutin('VT_IT_RM_M', '2025-02-12', 'MOC');
+        // D1 : les trois. D2 : un sur trois (< 1/2 : retenue de 2/3). D3 : deux sur trois (= 2/3 : pas de retenue).
+        for (const s of ['VT_IT_RM_1', 'VT_IT_RM_2', 'VT_IT_RM_3']) await vote(s, D1, 'pour');
+        await vote('VT_IT_RM_1', D2, 'contre');
+        await vote('VT_IT_RM_1', D3, 'pour');
+        await vote('VT_IT_RM_2', D3, 'abstention');
+        // Motion de censure : seul D1 vote « pour » ; ne compte pas.
+        await vote('VT_IT_RM_M', D1, 'pour');
+
+        for (const vue of VIEWS) await runSqlFile(pool, path.join(aggregationScriptsDir('remuneration'), `${vue}.sql`));
+    });
+
+    afterAll(async () => {
+        await nettoyer();
+        await pool.end();
+    });
+
+    const session = async (depute: string) =>
+        (await pool.query(
+            `SELECT scrutins_solennels, participations, taux_participation::float, fraction_retenue::float
+             FROM mv_deputes_scrutins_solennels_sessions WHERE depute_uid = $1 AND legislature = $2`, [depute, LEG])).rows;
+
+    const mois = async (depute: string, m: string) =>
+        (await pool.query(
+            `SELECT jours_mandat, indemnite_fonction::float, indemnites_speciales::float, retenue_scrutins::float, brut::float
+             FROM agg_deputes_remuneration_mensuelle WHERE depute_uid = $1 AND legislature = $2 AND mois = $3`, [depute, LEG, m])).rows[0];
+
+    it('palier de retenue sur les seuls scrutins solennels (motion de censure exclue)', async () => {
+        expect(await session(D1)).toEqual([{ scrutins_solennels: 3, participations: 3, taux_participation: 100, fraction_retenue: 0 }]);
+        expect(await session(D2)).toEqual([{ scrutins_solennels: 3, participations: 1, taux_participation: 33.3, fraction_retenue: expect.closeTo(2 / 3, 6) }]);
+        // Exactement 2/3 : pas de retenue (il faut moins des deux tiers).
+        expect(await session(D3)).toEqual([{ scrutins_solennels: 3, participations: 2, taux_participation: 66.7, fraction_retenue: 0 }]);
+    });
+
+    it('mois complet : barème, indemnité spéciale de questeur', async () => {
+        expect(await mois(D1, '2025-01-01')).toEqual({ jours_mandat: 31, indemnite_fonction: 1527.48, indemnites_speciales: 0, retenue_scrutins: 0, brut: 7637.39 });
+        expect(await mois(D1, '2025-02-01')).toEqual({ jours_mandat: 28, indemnite_fonction: 1527.48, indemnites_speciales: 5300.36, retenue_scrutins: 0, brut: 12937.75 });
+    });
+
+    it('retenue de deux tiers de l\'indemnité de fonction ; mois partiel proratisé', async () => {
+        expect(await mois(D2, '2025-02-01')).toEqual({ jours_mandat: 28, indemnite_fonction: 1527.48, indemnites_speciales: 0, retenue_scrutins: 1018.32, brut: 6619.07 });
+        const janvier = await mois(D2, '2025-01-01');
+        expect(janvier.jours_mandat).toBe(16);
+        expect(janvier.brut).toBeCloseTo(6619.07 * 16 / 31, 0);
+    });
+
+    it('synthèse député : cumul, moyenne mensuelle, montant au dernier jour, fonctions', async () => {
+        const { rows: [d1] } = await pool.query(
+            `SELECT mois_mandat::float, brut_total::float, brut_mensuel_moyen::float, brut_mensuel::float, fonctions_actuelles, fonctions_exercees, en_mandat
+             FROM agg_deputes_remuneration WHERE depute_uid = $1 AND legislature = $2`, [D1, LEG]);
+        expect(d1).toEqual({
+            mois_mandat: 2, brut_total: 20575.14, brut_mensuel_moyen: 10287.57, brut_mensuel: 12937.75,
+            fonctions_actuelles: ['questeur'], fonctions_exercees: ['questeur'], en_mandat: false,
+        });
+    });
+
+    it('répartition autour du seuil : sessions de moins de 10 votes solennels écartées', async () => {
+        const { rows } = await pool.query(`SELECT ecart FROM agg_assemblee_remuneration_seuil WHERE legislature = $1`, [LEG]);
+        expect(rows).toEqual([]);
+    });
+
+    it('groupe : députés passés par le groupe, dont un avec retenue', async () => {
+        const { rows: [g] } = await pool.query(
+            `SELECT code, nb_deputes, nb_deputes_avec_retenue FROM agg_groupes_remuneration WHERE groupe_id = $1 AND legislature = $2`, [G, LEG]);
+        expect(g).toEqual({ code: 'GRM', nb_deputes: 3, nb_deputes_avec_retenue: 1 });
+    });
+});
