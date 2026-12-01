@@ -14,8 +14,10 @@
 --   - indemnites_speciales_total, retenues_total, brut_total
 --   - brut_mensuel_moyen            : brut_total ÷ mois_mandat
 --   - brut_annuel_moyen             : brut_mensuel_moyen × 12
---   - indemnite_parlementaire_mensuelle, indemnites_speciales_mensuelles,
---     retenue_mensuelle, brut_mensuel : montants mensuels au dernier jour
+--   - indemnite_base_mensuelle, indemnite_residence_mensuelle,
+--     indemnite_fonction_mensuelle, indemnite_parlementaire_mensuelle,
+--     indemnites_speciales_mensuelles, retenue_mensuelle, brut_mensuel :
+--     montants mensuels au dernier jour
 --   - fonctions_actuelles           : fonctions rémunérées au dernier jour
 --   - fonctions_exercees            : fonctions rémunérées tenues sur la législature
 --   - sessions_avec_retenue         : sessions où une retenue s'applique
@@ -66,6 +68,9 @@ SELECT c.depute_uid,
                  / NULLIF(c.mois_mandat, 0), 2)                                                 AS brut_mensuel_moyen,
        ROUND((c.indemnite_parlementaire_total + c.indemnites_speciales_total - c.retenues_total)
                  / NULLIF(c.mois_mandat, 0) * 12, 2)                                            AS brut_annuel_moyen,
+       ROUND(d.indemnite_base * d.jours_mois, 2)                                                AS indemnite_base_mensuelle,
+       ROUND(d.indemnite_residence * d.jours_mois, 2)                                           AS indemnite_residence_mensuelle,
+       ROUND(d.indemnite_fonction * d.jours_mois, 2)                                            AS indemnite_fonction_mensuelle,
        ROUND((d.indemnite_base + d.indemnite_residence + d.indemnite_fonction) * d.jours_mois, 2) AS indemnite_parlementaire_mensuelle,
        ROUND(d.indemnites_speciales * d.jours_mois, 2)                                          AS indemnites_speciales_mensuelles,
        ROUND(d.retenue_scrutins * d.jours_mois, 2)                                              AS retenue_mensuelle,

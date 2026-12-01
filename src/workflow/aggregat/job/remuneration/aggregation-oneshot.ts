@@ -23,6 +23,8 @@ export const VIEWS = [
     "agg_groupes_remuneration",
     // Lit agg_deputes_remuneration : après elle.
     "agg_assemblee_remuneration",
+    // Lit agg_deputes_remuneration_sessions : après elle.
+    "agg_assemblee_remuneration_sessions",
 ];
 
 export const main = (): Promise<void> => runDomainAggregation("create", "remuneration", VIEWS);
