@@ -51,10 +51,18 @@ describe('domaine remuneration', () => {
 
     it('chaque vue est créée après celles qu\'elle lit', () => {
         const rang = (v: string) => REMUNERATION_VIEWS.indexOf(v);
-        expect(rang('mv_deputes_scrutins_solennels_sessions')).toBeLessThan(rang('mv_deputes_remuneration_jour'));
-        for (const v of REMUNERATION_VIEWS.filter((x) => x.startsWith('agg_'))) {
+        const premiere = rang('mv_deputes_scrutins_solennels_sessions');
+        for (const v of REMUNERATION_VIEWS.filter((x) => x !== 'mv_deputes_scrutins_solennels_sessions')) {
+            expect(premiere).toBeLessThan(rang(v));
+        }
+        const lecteursDuJour = [
+            'agg_deputes_remuneration_mensuelle', 'agg_deputes_remuneration_sessions', 'agg_deputes_remuneration',
+            'agg_groupes_remuneration', 'agg_assemblee_remuneration',
+        ];
+        for (const v of lecteursDuJour) {
             expect(rang('mv_deputes_remuneration_jour')).toBeLessThan(rang(v));
         }
+        expect(rang('agg_deputes_remuneration_sessions')).toBeLessThan(rang('agg_assemblee_remuneration_sessions'));
         expect(rang('agg_deputes_remuneration')).toBeLessThan(rang('agg_assemblee_remuneration'));
     });
 });

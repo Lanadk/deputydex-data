@@ -137,6 +137,11 @@ describe('domaine remuneration (integration)', () => {
         });
     });
 
+    it('répartition autour du seuil : sessions de moins de 10 votes solennels écartées', async () => {
+        const { rows } = await pool.query(`SELECT ecart FROM agg_assemblee_remuneration_seuil WHERE legislature = $1`, [LEG]);
+        expect(rows).toEqual([]);
+    });
+
     it('groupe : députés passés par le groupe, dont un avec retenue', async () => {
         const { rows: [g] } = await pool.query(
             `SELECT code, nb_deputes, nb_deputes_avec_retenue FROM agg_groupes_remuneration WHERE groupe_id = $1 AND legislature = $2`, [G, LEG]);

@@ -15,7 +15,8 @@ import { runAsCli, runDomainAggregation } from "../domainAggregation";
 // liste des vues du domaine. L'ordre compte : une vue après celles qu'elle lit.
 export const VIEWS = [
     "mv_deputes_scrutins_solennels_sessions",
-    // Lit mv_deputes_scrutins_solennels_sessions.
+    // Lisent mv_deputes_scrutins_solennels_sessions.
+    "agg_assemblee_remuneration_seuil",
     "mv_deputes_remuneration_jour",
     "agg_deputes_remuneration_mensuelle",
     "agg_deputes_remuneration_sessions",
