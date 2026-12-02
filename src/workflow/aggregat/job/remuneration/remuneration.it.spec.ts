@@ -26,6 +26,7 @@ describe('domaine remuneration (integration)', () => {
     async function nettoyer() {
         await pool.query(`DROP MATERIALIZED VIEW IF EXISTS mv_deputes_scrutins_solennels_sessions CASCADE`);
         await pool.query(`DROP MATERIALIZED VIEW IF EXISTS mv_deputes_remuneration_jour CASCADE`);
+        await pool.query(`DROP MATERIALIZED VIEW IF EXISTS mv_deputes_scrutins_sessions CASCADE`);
         await pool.query(`DELETE FROM votes_deputes WHERE scrutin_uid LIKE 'VT_IT_RM%'`);
         await pool.query(`DELETE FROM scrutins WHERE uid LIKE 'VT_IT_RM%'`);
         await pool.query(`DELETE FROM acteurs_groupes WHERE acteur_uid = ANY($1)`, [DEPUTES]);
@@ -89,6 +90,13 @@ describe('domaine remuneration (integration)', () => {
         await vote('VT_IT_RM_2', D3, 'abstention');
         // Motion de censure : seul D1 vote « pour » ; ne compte pas.
         await vote('VT_IT_RM_M', D1, 'pour');
+        // Trois scrutins ordinaires, comptés par la seule simulation (tous les scrutins : 6).
+        // D1 : 3 votes sur 6 (< 2/3 : 1/3). D2 : les trois ordinaires, 4 sur 6 (= 2/3 : rien).
+        // D3 : 2 sur 6 (< 1/2 : 2/3).
+        await scrutin('VT_IT_RM_O1', '2025-01-21', 'SPO');
+        await scrutin('VT_IT_RM_O2', '2025-02-06', 'SPO');
+        await scrutin('VT_IT_RM_O3', '2025-02-11', 'SPO');
+        for (const s of ['VT_IT_RM_O1', 'VT_IT_RM_O2', 'VT_IT_RM_O3']) await vote(s, D2, 'pour');
 
         for (const vue of VIEWS) await runSqlFile(pool, path.join(aggregationScriptsDir('remuneration'), `${vue}.sql`));
     });
@@ -140,6 +148,26 @@ describe('domaine remuneration (integration)', () => {
     it('répartition autour du seuil : sessions de moins de 10 votes solennels écartées', async () => {
         const { rows } = await pool.query(`SELECT ecart FROM agg_assemblee_remuneration_seuil WHERE legislature = $1`, [LEG]);
         expect(rows).toEqual([]);
+    });
+
+    it('simulation sur tous les scrutins publics : palier et montant, à côté du réel', async () => {
+        const { rows } = await pool.query(
+            `SELECT depute_uid, votes, participations, fraction_retenue::float AS reel, fraction_retenue_simulee::float AS simule,
+                    retenue_simulee::float, perimetre_seuil
+             FROM agg_deputes_remuneration_simulation WHERE legislature = $1 ORDER BY depute_uid`, [LEG]);
+        const fonction = 1527.48 * 2;
+        expect(rows).toEqual([
+            { depute_uid: D1, votes: 6, participations: 3, reel: 0, simule: expect.closeTo(1 / 3, 6), retenue_simulee: expect.closeTo(fonction / 3, 0), perimetre_seuil: false },
+            { depute_uid: D2, votes: 6, participations: 4, reel: expect.closeTo(2 / 3, 6), simule: 0, retenue_simulee: 0, perimetre_seuil: false },
+            { depute_uid: D3, votes: 6, participations: 2, reel: 0, simule: expect.closeTo(2 / 3, 6), retenue_simulee: expect.closeTo(fonction * 2 / 3, 0), perimetre_seuil: false },
+        ]);
+    });
+
+    it('synthèse de la simulation : députés concernés et montants ; sessions de moins de 10 votes solennels hors des cas', async () => {
+        const { rows: [a] } = await pool.query(
+            `SELECT nb_cas, nb_deputes_avec_retenue, nb_deputes_avec_retenue_simulee, retenues_simulees_total::float
+             FROM agg_assemblee_remuneration_simulation WHERE legislature = $1`, [LEG]);
+        expect(a).toEqual({ nb_cas: 0, nb_deputes_avec_retenue: 1, nb_deputes_avec_retenue_simulee: 2, retenues_simulees_total: expect.closeTo(1527.48 * 2, 0) });
     });
 
     it('groupe : députés passés par le groupe, dont un avec retenue', async () => {
