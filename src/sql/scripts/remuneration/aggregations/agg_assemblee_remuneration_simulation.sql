@@ -6,10 +6,8 @@
 -- règle réelle (scrutins solennels).
 --
 -- Deux périmètres :
---   - Cas (député × session) : sessions terminées et d'au moins 10 votes
---     solennels pour le député, comme agg_assemblee_remuneration_seuil (une
---     session en cours n'a pas fini de compter ; sous 10 votes, un vote pèse
---     plus de 10 points). Base des parts et des nuages de points.
+--   - Cas (député × session) : perimetre_seuil de agg_deputes_remuneration_simulation
+--     (sessions terminées, au moins 10 votes solennels). Base des parts et des nuages de points.
 --   - Montants et députés concernés : toutes les sessions de la législature,
 --     session en cours comprise (provisoire), comme agg_assemblee_remuneration.
 --
@@ -34,8 +32,7 @@ WITH cas AS (
            ROUND(AVG(s.taux_solennels), 1)                                AS taux_solennels_moyen,
            ROUND(AVG(s.taux_participation), 1)                            AS taux_participation_moyen
     FROM agg_deputes_remuneration_simulation s
-    WHERE NOT s.session_en_cours
-      AND s.votes_solennels >= 10
+    WHERE s.perimetre_seuil
     GROUP BY s.legislature
 ),
      montants AS (

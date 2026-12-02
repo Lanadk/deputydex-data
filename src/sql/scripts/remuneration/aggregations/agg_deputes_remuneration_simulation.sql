@@ -21,6 +21,10 @@
 --   - taux_participation        : en %, NULL sans scrutin
 --   - fraction_retenue_simulee  : 0, 1/3 ou 2/3
 --   - retenue_simulee           : montant simulé sur la session, en euros
+--   - perimetre_seuil           : session terminée et au moins 10 votes solennels
+--                                 (périmètre de agg_assemblee_remuneration_seuil : une session
+--                                 en cours n'a pas fini de compter ; sous 10 votes, un vote pèse
+--                                 plus de 10 points)
 -- ============================================================
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_deputes_remuneration_simulation AS
@@ -47,7 +51,8 @@ SELECT r.depute_uid,
        COALESCE(s.participations, 0)                                                      AS participations,
        s.taux_participation,
        COALESCE(s.fraction_retenue, 0)                                                    AS fraction_retenue_simulee,
-       ROUND(f.indemnite_fonction * COALESCE(s.fraction_retenue, 0), 2)                  AS retenue_simulee
+       ROUND(f.indemnite_fonction * COALESCE(s.fraction_retenue, 0), 2)                  AS retenue_simulee,
+       (NOT r.session_en_cours AND r.scrutins_solennels - r.non_votes_statutaires >= 10) AS perimetre_seuil
 FROM agg_deputes_remuneration_sessions r
          JOIN fonction f
               ON f.depute_uid = r.depute_uid

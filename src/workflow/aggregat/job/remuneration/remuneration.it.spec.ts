@@ -153,13 +153,13 @@ describe('domaine remuneration (integration)', () => {
     it('simulation sur tous les scrutins publics : palier et montant, à côté du réel', async () => {
         const { rows } = await pool.query(
             `SELECT depute_uid, votes, participations, fraction_retenue::float AS reel, fraction_retenue_simulee::float AS simule,
-                    retenue_simulee::float
+                    retenue_simulee::float, perimetre_seuil
              FROM agg_deputes_remuneration_simulation WHERE legislature = $1 ORDER BY depute_uid`, [LEG]);
         const fonction = 1527.48 * 2;
         expect(rows).toEqual([
-            { depute_uid: D1, votes: 6, participations: 3, reel: 0, simule: expect.closeTo(1 / 3, 6), retenue_simulee: expect.closeTo(fonction / 3, 0) },
-            { depute_uid: D2, votes: 6, participations: 4, reel: expect.closeTo(2 / 3, 6), simule: 0, retenue_simulee: 0 },
-            { depute_uid: D3, votes: 6, participations: 2, reel: 0, simule: expect.closeTo(2 / 3, 6), retenue_simulee: expect.closeTo(fonction * 2 / 3, 0) },
+            { depute_uid: D1, votes: 6, participations: 3, reel: 0, simule: expect.closeTo(1 / 3, 6), retenue_simulee: expect.closeTo(fonction / 3, 0), perimetre_seuil: false },
+            { depute_uid: D2, votes: 6, participations: 4, reel: expect.closeTo(2 / 3, 6), simule: 0, retenue_simulee: 0, perimetre_seuil: false },
+            { depute_uid: D3, votes: 6, participations: 2, reel: 0, simule: expect.closeTo(2 / 3, 6), retenue_simulee: expect.closeTo(fonction * 2 / 3, 0), perimetre_seuil: false },
         ]);
     });
 
