@@ -5,7 +5,8 @@ import { runAsCli, runDomainAggregation } from "../domainAggregation";
 // Rémunération brute estimée des députés : barème ref_indemnites_parlementaires
 // (job referentials), jours de mandat, fonctions rémunérées, retenues pour
 // participation insuffisante aux scrutins solennels (art. 159) ; puis synthèses
-// député, groupe et Assemblée. Lit mandats, scrutins, votes_deputes,
+// député, groupe et Assemblée ; enfin la simulation de cette retenue sur tous les
+// scrutins publics. Lit mandats, scrutins, votes_deputes,
 // acteurs_groupes : à exécuter après les imports et les référentiels.
 // CREATE ... IF NOT EXISTS (vues + index) : idempotent, rejouable sans risque. Ne
 // modifie PAS une vue déjà créée dont le .sql a changé : voir recreateView.ts.
@@ -26,6 +27,11 @@ export const VIEWS = [
     "agg_assemblee_remuneration",
     // Lit agg_deputes_remuneration_sessions : après elle.
     "agg_assemblee_remuneration_sessions",
+    // Simulation : participation à tous les scrutins publics, puis la retenue simulée
+    // à côté de la réelle (lit agg_deputes_remuneration_sessions et mv_deputes_remuneration_jour).
+    "mv_deputes_scrutins_sessions",
+    "agg_deputes_remuneration_simulation",
+    "agg_assemblee_remuneration_simulation",
 ];
 
 export const main = (): Promise<void> => runDomainAggregation("create", "remuneration", VIEWS);

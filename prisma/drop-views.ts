@@ -65,6 +65,9 @@ async function main() {
         DROP MATERIALIZED VIEW IF EXISTS agg_assemblee_remuneration CASCADE;
         DROP MATERIALIZED VIEW IF EXISTS agg_assemblee_remuneration_sessions CASCADE;
         DROP MATERIALIZED VIEW IF EXISTS agg_assemblee_remuneration_seuil CASCADE;
+        DROP MATERIALIZED VIEW IF EXISTS mv_deputes_scrutins_sessions CASCADE;
+        DROP MATERIALIZED VIEW IF EXISTS agg_deputes_remuneration_simulation CASCADE;
+        DROP MATERIALIZED VIEW IF EXISTS agg_assemblee_remuneration_simulation CASCADE;
     `);
 
     console.log('✅ Vues matérialisées supprimées');
