@@ -9,7 +9,8 @@ import { Logger, LogLevel } from "../../utils/logger";
 // Enchaîne download → parse → import (--auto-cleanup) → purge des anciens
 // téléchargements (7 derniers gardés) → referentials →
 // enrichment → refresh des vues matérialisées → log de monitoring → vidage du
-// cache du front (revalidateFrontCache.ts), et s'arrête
+// cache du front (revalidateFrontCache.ts) → préchauffage du cache du front
+// (warmFrontCache.ts), et s'arrête
 // à la première étape en échec (code de sortie non nul -> visible dans le log
 // du cron).
 //
@@ -38,6 +39,8 @@ export const UPDATE_STEPS: UpdateStep[] = [
     { label: "Dataset update monitoring", script: "workflow/_common/job/logDatasetUpdate.ts" },
     // En dernier : le front relit la base (données ET date de mise à jour ci-dessus).
     { label: "Front cache revalidation", script: "workflow/_common/job/revalidateFrontCache.ts" },
+    // Juste après le vidage : le front recharge ses pages principales. Non bloquant.
+    { label: "Front cache warm-up", script: "workflow/_common/job/warmFrontCache.ts" },
 ];
 
 const srcDir = path.resolve(__dirname, "../..");
