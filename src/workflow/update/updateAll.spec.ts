@@ -17,8 +17,11 @@ describe("updateAll", () => {
         expect(importStep?.args).toContain("--auto-cleanup");
     });
 
-    it("revalidates the front cache last, once the data and the update date are in the DB", () => {
-        expect(UPDATE_STEPS[UPDATE_STEPS.length - 1].script).toBe("workflow/_common/job/revalidateFrontCache.ts");
+    it("revalidates then warms the front cache last, once the data and the update date are in the DB", () => {
+        expect(UPDATE_STEPS.slice(-2).map(step => step.script)).toEqual([
+            "workflow/_common/job/revalidateFrontCache.ts",
+            "workflow/_common/job/warmFrontCache.ts",
+        ]);
     });
 
     it("refreshes views instead of the non-idempotent one-shot creation", () => {
