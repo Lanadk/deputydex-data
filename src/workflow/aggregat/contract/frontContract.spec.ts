@@ -1,3 +1,6 @@
+// Le registre importe les jobs d'aggregat, qui ouvrent le pool : pas de base en test unitaire.
+jest.mock("../../_common/infrastructure/db/pool", () => ({ writerPool: {} }));
+
 import { VIEW_REGISTRY } from "../registry";
 import contract from "./front-views.contract.json";
 import { contractViolations } from "./frontContract";
