@@ -16,9 +16,13 @@ const LEG = 99;
 // tester les lignes « toutes législatures » (legislature IS NULL) des vues de
 // l'Assemblée : l'année parlementaire 2000-2001 est à cheval sur 98 et 99.
 const LEG_PRECEDENTE = 98;
+// Législature fictive 97, en 1999 : un seul député, D, nommé au Gouvernement en
+// cours de mandat — à part pour ne rien changer aux totaux des législatures 98 / 99.
+const LEG_MINISTRE = 97;
 const A = 'PA_IT_PRES_A';
 const B = 'PA_IT_PRES_B';
 const C = 'PA_IT_PRES_C';
+const D = 'PA_IT_PRES_D';
 const G1 = 'PO_IT_PRES_G1';
 const G2 = 'PO_IT_PRES_G2';
 const COM = 'PO_IT_PRES_COM';
@@ -41,9 +45,9 @@ describe('présence : briques par source → mv_deputes_presence_jour → taux (
         await pool.query(`DELETE FROM reunions WHERE uid LIKE 'RU_IT_PRES%'`);
         await pool.query(`DELETE FROM votes_deputes WHERE scrutin_uid LIKE 'VT_IT_PRES%'`);
         await pool.query(`DELETE FROM scrutins WHERE uid LIKE 'VT_IT_PRES%'`);
-        await pool.query(`DELETE FROM deputes WHERE id IN ($1, $2, $3)`, [A, B, C]);
+        await pool.query(`DELETE FROM deputes WHERE id IN ($1, $2, $3, $4)`, [A, B, C, D]);
         await pool.query(`DELETE FROM mandats WHERE uid LIKE 'PM_IT_PRES%'`);
-        await pool.query(`DELETE FROM acteurs WHERE uid IN ($1, $2, $3)`, [A, B, C]);
+        await pool.query(`DELETE FROM acteurs WHERE uid IN ($1, $2, $3, $4)`, [A, B, C, D]);
     }
 
     const mandat = (uid: string, acteur: string, type: string, organe: string, debut: string, fin: string | null, leg = LEG) =>
@@ -104,6 +108,10 @@ describe('présence : briques par source → mv_deputes_presence_jour → taux (
         await reunion('RU_IT_PRES_C21', 'commission', 'Confirmé', '2001-01-21 10:00', COM, null);
         await participant('RU_IT_PRES_C21', A, 'présent');
         await participant('RU_IT_PRES_C21', B, 'présent');
+        // La même réunion publiée deux fois (même organe, même heure, autre uid) : comptée une fois.
+        await reunion('RU_IT_PRES_C21_BIS', 'commission', 'Confirmé', '2001-01-21 10:00', COM, null);
+        await participant('RU_IT_PRES_C21_BIS', A, 'présent');
+        await participant('RU_IT_PRES_C21_BIS', B, 'présent');
         await reunion('RU_IT_PRES_C_FUTUR', 'commission', 'Confirmé', '2099-02-01 10:00', COM, null);
         await participant('RU_IT_PRES_C_FUTUR', A, 'absent');
 
@@ -135,6 +143,18 @@ describe('présence : briques par source → mv_deputes_presence_jour → taux (
         await scrutin('VT_IT_PRES_98B', '2000-12-18', LEG_PRECEDENTE);
         await vote('VT_IT_PRES_98A', C, false, LEG_PRECEDENTE);
 
+        // D (législature 97) : député du 1er janvier au 15 février 1999 (fin de mandat un mois
+        // après sa nomination au Gouvernement le 18 janvier). Un ancien mandat GOUVERNEMENT,
+        // commencé avant son élection et sans date de fin, ne coupe rien. Scrutins le 7 et le 20,
+        // il ne vote à aucun : attendu le 7 (absent), plus attendu le 20 (ministre).
+        await pool.query(`INSERT INTO acteurs (uid, row_hash, legislature_snapshot) VALUES ($1, $2, $3)`, [D, h(D), LEG_MINISTRE]);
+        await pool.query(`INSERT INTO deputes (id, row_hash, legislature_snapshot) VALUES ($1, $2, $3)`, [D, h(`d-${D}`), LEG_MINISTRE]);
+        await mandat('PM_IT_PRES_D_AN', D, 'ASSEMBLEE', 'PO_IT_PRES_AN97', '1999-01-01', '1999-02-15', LEG_MINISTRE);
+        await mandat('PM_IT_PRES_D_GOUV_ANCIEN', D, 'GOUVERNEMENT', 'PO_IT_PRES_GOUV', '1998-06-01', null, LEG_MINISTRE);
+        await mandat('PM_IT_PRES_D_GOUV', D, 'GOUVERNEMENT', 'PO_IT_PRES_GOUV', '1999-01-18', null, LEG_MINISTRE);
+        await scrutin('VT_IT_PRES_97A', '1999-01-07', LEG_MINISTRE);
+        await scrutin('VT_IT_PRES_97B', '1999-01-20', LEG_MINISTRE);
+
         for (const [domain, views] of CHAINE) {
             for (const view of views) await runSqlFile(pool, path.join(aggregationScriptsDir(domain), `${view}.sql`));
         }
@@ -162,6 +182,17 @@ describe('présence : briques par source → mv_deputes_presence_jour → taux (
             { acteur_uid: B, jour: '01-20', groupe_uid: G1, seance_observable: true, attendu: true, present: true, present_seance: true, present_commission: false, votes_personnels: 1, votes_par_delegation: 0, convocations: 0, presences_hors_mandat: 0 },
             { acteur_uid: B, jour: '01-21', groupe_uid: G1, seance_observable: false, attendu: false, present: true, present_seance: false, present_commission: true, votes_personnels: 0, votes_par_delegation: 0, convocations: 0, presences_hors_mandat: 1 },
         ]);
+    });
+
+    it('ministre : plus attendu dès sa nomination au Gouvernement, pas un mois plus tard', async () => {
+        const jours = (await pool.query(
+            `SELECT to_char(jour, 'YYYY-MM-DD') AS jour, attendu, present
+             FROM mv_deputes_presence_jour WHERE acteur_uid = $1 ORDER BY jour`, [D])).rows;
+        expect(jours).toEqual([{ jour: '1999-01-07', attendu: true, present: false }]);
+
+        const { rows } = await pool.query(
+            `SELECT jours_attendus, scrutins FROM agg_deputes_presence WHERE acteur_uid = $1 AND legislature = $2`, [D, LEG_MINISTRE]);
+        expect(rows).toEqual([{ jours_attendus: 1, scrutins: 1 }]);
     });
 
     it('agg_deputes_presence : taux global, séance, commission, scrutins', async () => {
@@ -270,6 +301,21 @@ describe('présence : briques par source → mv_deputes_presence_jour → taux (
         expect(rows).toEqual([
             { groupe_uid: G1, nb_deputes: 2, jours_attendus: 2, jours_presents: 2, taux_presence: 100 }, // A le 7, B le 20
             { groupe_uid: G2, nb_deputes: 1, jours_attendus: 2, jours_presents: 1, taux_presence: 50 }, // A le 20 (délégation), le 21
+        ]);
+    });
+
+    it('agg_groupes_presence_mensuelle : groupe du député ce jour-là, par mois', async () => {
+        const rows = (await pool.query(
+            `SELECT groupe_uid, to_char(mois, 'YYYY-MM') AS mois, nb_deputes, effectif_moyen::float, jours_attendus, jours_presents,
+                    taux_presence::float, convocations, taux_presence_commission::float, jours_presence, jours_presence_par_depute::float
+             FROM agg_groupes_presence_mensuelle WHERE legislature = $1 ORDER BY groupe_uid, mois`, [LEG])).rows;
+
+        expect(rows).toEqual([
+            // G1 : A le 7 (vote) et le 8 (parole, non attendu) ; B le 20 (vote) et le 21 (commission hors mandat).
+            // Effectif moyen : 1 député le 7, 1 le 20 (A est passé en G2) ; actifs : A et B → 4 / 2.
+            { groupe_uid: G1, mois: '2001-01', nb_deputes: 2, effectif_moyen: 1, jours_attendus: 2, jours_presents: 2, taux_presence: 100, convocations: 0, taux_presence_commission: null, jours_presence: 4, jours_presence_par_depute: 2 },
+            // G2 : A le 20 (délégation, absent) et le 21 (commission, présent).
+            { groupe_uid: G2, mois: '2001-01', nb_deputes: 1, effectif_moyen: 1, jours_attendus: 2, jours_presents: 1, taux_presence: 50, convocations: 1, taux_presence_commission: 100, jours_presence: 1, jours_presence_par_depute: 1 },
         ]);
     });
 

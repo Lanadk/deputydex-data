@@ -16,6 +16,9 @@
 --     peuvent garder une liste résiduelle), et déjà tenues : une
 --     réunion à venir peut avoir une liste pré-remplie (tous
 --     « absents ») qui n'est pas une absence
+--   - réunions en double (même organe, même heure de début, uid
+--     différents, ~5 en législature 17) : une seule est retenue, sinon
+--     la convocation compterait deux fois
 --   - jour = date de début de la réunion, heure de Paris
 --   - membre = le député a un mandat dans l'organe réuni à cette
 --     date (mandats.organe_uid). C'est le dénominateur du taux de
@@ -35,7 +38,17 @@
 -- ============================================================
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS mv_reunions_presence_jour AS
-WITH lignes AS (
+WITH reunions_tenues AS (
+    -- Une réunion par (organe, heure de début), parmi celles qui ont une liste.
+    SELECT DISTINCT ON (r.organe_uid, r.date_debut)
+        r.uid, r.organe_uid, r.date_debut, r.legislature_snapshot
+    FROM reunions r
+    WHERE r.etat = 'Confirmé'
+      AND r.date_debut <= now()
+      AND EXISTS (SELECT 1 FROM reunions_participants p WHERE p.reunion_uid = r.uid)
+    ORDER BY r.organe_uid, r.date_debut, r.uid
+),
+lignes AS (
     SELECT
         r.legislature_snapshot                               AS legislature,
         p.acteur_uid,
@@ -49,11 +62,9 @@ WITH lignes AS (
               AND m.date_debut <= (r.date_debut AT TIME ZONE 'Europe/Paris')::date
               AND (m.date_fin IS NULL OR m.date_fin >= (r.date_debut AT TIME ZONE 'Europe/Paris')::date)
         )                                                    AS membre
-    FROM reunions r
+    FROM reunions_tenues r
              JOIN reunions_participants p
                   ON p.reunion_uid = r.uid
-    WHERE r.etat = 'Confirmé'
-      AND r.date_debut <= now()
 )
 SELECT
     legislature,
