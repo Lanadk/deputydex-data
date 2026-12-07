@@ -25,5 +25,6 @@ FROM (
 WHERE rn = 1
 ON CONFLICT (amendement_uid, acteur_uid)
     DO UPDATE SET
-    row_hash = EXCLUDED.row_hash
+    row_hash = EXCLUDED.row_hash,
+    legislature_snapshot = EXCLUDED.legislature_snapshot
 WHERE amendements_co_auteurs_snapshot.row_hash != EXCLUDED.row_hash;
