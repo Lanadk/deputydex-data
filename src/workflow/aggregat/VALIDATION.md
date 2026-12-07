@@ -171,19 +171,22 @@ La ligne `legislature IS NULL` cumule toutes les législatures du député.
 
 ### Contrôles sur la base (niveau 3)
 
-Base locale, toutes législatures, 2026-12-07.
+Base locale, toutes législatures, 2026-12-07 (données jusqu'au 2026-12-06,
+10 363 scrutins en L17), vues recréées avec les règles 6 et 9.
 
 | Contrôle | Résultat |
 |---|---|
+| aucun jour attendu après une nomination au Gouvernement (règle 6) | 0 ligne |
+| réunions publiées deux fois (règle 9) : convocations comptées sur les 125 couples (député, jour) concernés | 430, contre 536 sans la règle |
 | `jours_presents ≤ jours_attendus` | 0 violation |
 | `votes_personnels + votes_par_delegation ≤ scrutins` | 0 violation |
 | `presences + excuses + absences = convocations` | 0 violation |
 | aucun taux > 100 | 0 violation |
-| députés en mandat un jour observable de L17 | entre 569 et 577 (≤ 577) |
+| députés en mandat un jour observable de L17 | au plus 577 |
 | doublons (réunion, député) dans `reunions_participants` | 0 |
 | doublons (scrutin, député) dans `votes_deputes` | 0 |
 | doublons de (législature, numéro) dans `scrutins` | 1 seul, et ce n'en est pas un : `VTCGR5L16V1` est le scrutin n° 1 du Congrès (révision constitutionnelle de mars 2024), à côté du n° 1 de l'AN. |
-| distribution de `taux_presence` en L17 (655 députés, remplaçants inclus) | min 0, p10 37,4, médiane 57, p90 73,2, max 100 |
+| distribution de `taux_presence` en L17 (657 députés, remplaçants inclus) | p10 37,5, médiane 56,8, p90 72,9 |
 
 ### Reste à faire
 
