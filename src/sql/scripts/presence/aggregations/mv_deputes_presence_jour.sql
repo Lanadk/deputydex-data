@@ -17,7 +17,14 @@
 --
 -- Règles :
 --   - période de mandat : mandats ASSEMBLEE, de la prise de fonction à
---     la fin de mandat. Un député devenu ministre n'est plus attendu.
+--     la fin de mandat. Un député devenu ministre n'est plus attendu dès
+--     sa nomination : son mandat ne prend fin qu'un mois plus tard
+--     (art. 23 de la Constitution, art. LO 153 du code électoral), mais
+--     il ne siège plus comme député. On coupe la période la veille du
+--     premier mandat GOUVERNEMENT qui commence pendant le mandat (date
+--     de début seulement : une partie des mandats GOUVERNEMENT n'ont
+--     pas de date de fin). Un mandat GOUVERNEMENT commencé avant la
+--     prise de fonction (ministre élu, ou retour au siège) ne coupe rien.
 --   - jour de séance : une séance s'est réellement tenue, prouvée par un
 --     compte rendu publié ou au moins un scrutin public. Pas l'agenda,
 --     qui marque « Confirmé » des séances annulées et contient les
@@ -76,7 +83,16 @@ WITH mandats_depute AS (
         m.acteur_uid,
         m.legislature,
         COALESCE(m.mandature_date_prise_fonction, m.date_debut) AS debut,
-        COALESCE(m.date_fin, 'infinity'::date)                  AS fin
+        -- LEAST ignore le NULL (pas de nomination au Gouvernement pendant le mandat).
+        LEAST(
+            COALESCE(m.date_fin, 'infinity'::date),
+            (SELECT MIN(g.date_debut) - 1
+             FROM mandats g
+             WHERE g.acteur_uid = m.acteur_uid
+               AND g.type_organe = 'GOUVERNEMENT'
+               AND g.date_debut > COALESCE(m.mandature_date_prise_fonction, m.date_debut)
+               AND g.date_debut <= COALESCE(m.date_fin, 'infinity'::date))
+        )                                                       AS fin
     FROM mandats m
     WHERE m.type_organe = 'ASSEMBLEE'
 ),
