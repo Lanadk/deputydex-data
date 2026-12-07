@@ -135,6 +135,22 @@ describe('AmendementExtractor', () => {
         expect(extractor.getErrors()).toEqual([{ file: expect.stringContaining('.json'), error: 'Missing uid' }]);
     });
 
+    it('ignores an amendement from another legislature than the archive, and records why', async () => {
+        const extractor = new AmendementExtractor(16);
+        const data = baseAmendement();
+        data.amendement.signataires.cosignataires = { acteurRef: 'PA2' };
+        const { filePath, cleanup: c } = writeTempJsonFile(data);
+        cleanup = c;
+
+        await extractor.processFile(filePath);
+
+        expect(extractor.getTables()).toEqual({ amendements: [], amendementsCoAuteurs: [] });
+        expect(extractor.getErrors()).toEqual([{
+            file: expect.stringContaining('.json'),
+            error: "Amendement de la législature 17 dans l'archive 16 : ignoré",
+        }]);
+    });
+
     it('records a parse error for malformed JSON without throwing', async () => {
         const extractor = new AmendementExtractor(17);
         const { filePath, cleanup: c } = writeTempJsonFile('{{{', { raw: true });

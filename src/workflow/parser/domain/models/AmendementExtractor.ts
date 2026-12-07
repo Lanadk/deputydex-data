@@ -44,6 +44,13 @@ export class AmendementExtractor implements IExtractor {
     private extractData(data: any): void {
         const amend = data.amendement || data;
         if (!amend.uid) throw new Error('Missing uid');
+        // Une archive ne contient que les amendements de sa législature. Un fichier
+        // d'une autre législature est un reliquat (ancienne extraction dans le même
+        // dossier) : le garder recopierait ses lignes avec une législature d'archive
+        // fausse, et ses co-signatures périmées.
+        if (amend.legislature && Number(amend.legislature) !== this.legislatureSnapshot) {
+            throw new Error(`Amendement de la législature ${amend.legislature} dans l'archive ${this.legislatureSnapshot} : ignoré`);
+        }
 
         const identification = amend.identification || {};
         const auteur = amend.signataires?.auteur || {};
