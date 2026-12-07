@@ -67,8 +67,8 @@ demande une confirmation explicite avant tout job « One shot ».
 
 ## Vérifier que les vues sont à jour
 
-À la création d'une vue (one-shot ou `recreateView.ts`), le md5 de son `.sql` est enregistré en commentaire de
-la vue : `COMMENT ON MATERIALIZED VIEW agg_x IS 'sql-md5:<md5>'` (`_common/infrastructure/db/viewFingerprint.ts`).
+À la création d'une vue (one-shot ou `recreateView.ts`), le SHA-256 de son `.sql` est enregistré en commentaire
+de la vue : `COMMENT ON MATERIALIZED VIEW agg_x IS 'sql-sha256:<hash>'` (`_common/infrastructure/db/viewFingerprint.ts`).
 Une vue déjà existante, ignorée par `IF NOT EXISTS`, garde l'empreinte de sa définition réelle.
 
 `checkViews.ts` compare, pour chaque vue du registre, cette empreinte au `.sql` du repo (lecture seule) :

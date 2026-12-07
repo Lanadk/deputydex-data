@@ -2,8 +2,8 @@ import { sqlFingerprint, stampView } from "./viewFingerprint";
 
 describe("viewFingerprint", () => {
     describe("sqlFingerprint", () => {
-        it("préfixe le md5 du SQL", () => {
-            expect(sqlFingerprint("SELECT 1;")).toMatch(/^sql-md5:[0-9a-f]{32}$/);
+        it("préfixe le SHA-256 du SQL", () => {
+            expect(sqlFingerprint("SELECT 1;")).toMatch(/^sql-sha256:[0-9a-f]{64}$/);
         });
 
         it("ignore les fins de ligne : un checkout CRLF donne la même empreinte qu'en LF", () => {

@@ -4,7 +4,7 @@ jest.mock("../registry", () => ({ VIEW_REGISTRY: {} }));
 import { classifyView, fixCommands, ViewCheck, ViewStatus } from "./checkViews";
 
 describe("checkViews", () => {
-    const expected = "sql-md5:0123456789abcdef0123456789abcdef";
+    const expected = `sql-sha256:${"0".repeat(64)}`;
 
     describe("classifyView", () => {
         it("absente : la vue n'existe pas en base", () => {
@@ -22,7 +22,7 @@ describe("checkViews", () => {
         });
 
         it("en retard : l'empreinte en base est celle d'un ancien .sql", () => {
-            expect(classifyView(expected, { exists: true, comment: "sql-md5:ffffffffffffffffffffffffffffffff" })).toBe("stale");
+            expect(classifyView(expected, { exists: true, comment: `sql-sha256:${"f".repeat(64)}` })).toBe("stale");
         });
     });
 

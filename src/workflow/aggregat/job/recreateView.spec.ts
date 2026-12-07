@@ -3,7 +3,7 @@ jest.mock("../../_common/infrastructure/db/sqlRunner", () => ({ runSqlFile: jest
 jest.mock("../../_common/infrastructure/db/viewFingerprint", () => ({
     readViewStates: jest.fn(),
     stampView: jest.fn(),
-    fileFingerprint: jest.fn(() => "sql-md5:0123456789abcdef0123456789abcdef"),
+    fileFingerprint: jest.fn(() => `sql-sha256:${"0".repeat(64)}`),
 }));
 jest.mock("../../_common/job/revalidateFrontCache", () => ({ revalidateFrontCacheFromEnv: jest.fn() }));
 jest.mock("../registry", () => ({

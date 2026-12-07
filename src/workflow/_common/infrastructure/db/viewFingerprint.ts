@@ -5,17 +5,17 @@ import { SqlExecutor } from "./sqlRunner";
 // ==============================================================================
 // EMPREINTE DES VUES MATÉRIALISÉES
 // ==============================================================================
-// À la création d'une vue, on enregistre le md5 de son .sql dans le commentaire
-// de la vue (COMMENT ON MATERIALIZED VIEW ... IS 'sql-md5:<md5>'). checkViews.ts
+// À la création d'une vue, on enregistre le SHA-256 de son .sql dans le commentaire
+// de la vue (COMMENT ON MATERIALIZED VIEW ... IS 'sql-sha256:<hash>'). checkViews.ts
 // compare ensuite ce commentaire au .sql du repo pour repérer une vue dont la
 // définition en base est en retard sur le code (deputydex-data#91).
 // ==============================================================================
 
-export const FINGERPRINT_PREFIX = "sql-md5:";
+export const FINGERPRINT_PREFIX = "sql-sha256:";
 
 /** Fins de ligne normalisées : un checkout CRLF (Windows) donne la même empreinte qu'en LF. */
 export function sqlFingerprint(sql: string): string {
-    return FINGERPRINT_PREFIX + createHash("md5").update(sql.replace(/\r\n/g, "\n")).digest("hex");
+    return FINGERPRINT_PREFIX + createHash("sha256").update(sql.replace(/\r\n/g, "\n")).digest("hex");
 }
 
 export function fileFingerprint(filePath: string): string {
@@ -51,7 +51,7 @@ export async function stampView(executor: SqlExecutor, viewName: string, fingerp
     if (!IDENTIFIER.test(viewName)) {
         throw new Error(`Nom de vue invalide : ${viewName}`);
     }
-    if (!/^sql-md5:[0-9a-f]{32}$/.test(fingerprint)) {
+    if (!/^sql-sha256:[0-9a-f]{64}$/.test(fingerprint)) {
         throw new Error(`Empreinte invalide : ${fingerprint}`);
     }
     await executor.query(`COMMENT ON MATERIALIZED VIEW ${viewName} IS '${fingerprint}';`);
