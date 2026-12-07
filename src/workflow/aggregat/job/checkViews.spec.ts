@@ -33,15 +33,18 @@ describe("checkViews", () => {
             expect(fixCommands([check("agg_a", "up_to_date")])).toEqual([]);
         });
 
-        it("recrée en une commande les vues en retard et d'empreinte inconnue, dans l'ordre du registre", () => {
-            expect(fixCommands([check("agg_a", "stale"), check("agg_b", "up_to_date"), check("agg_c", "unknown")])).toEqual([
-                "npx ts-node src/workflow/aggregat/job/recreateView.ts agg_a agg_c --yes",
+        it("recrée les vues en retard et d'empreinte inconnue avec recreateView --stale", () => {
+            expect(fixCommands([check("agg_a", "stale"), check("agg_b", "up_to_date")])).toEqual([
+                "npx ts-node src/workflow/aggregat/job/recreateView.ts --stale --yes",
+            ]);
+            expect(fixCommands([check("agg_c", "unknown")])).toEqual([
+                "npx ts-node src/workflow/aggregat/job/recreateView.ts --stale --yes",
             ]);
         });
 
         it("crée les vues absentes avec le one-shot", () => {
             expect(fixCommands([check("agg_a", "missing"), check("agg_b", "stale")])).toEqual([
-                "npx ts-node src/workflow/aggregat/job/recreateView.ts agg_b --yes",
+                "npx ts-node src/workflow/aggregat/job/recreateView.ts --stale --yes",
                 "npx ts-node src/workflow/aggregat/job/trtAggregatCollecte-oneshot.ts",
             ]);
         });

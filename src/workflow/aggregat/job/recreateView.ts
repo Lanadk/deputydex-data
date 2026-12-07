@@ -5,6 +5,7 @@ import { runSqlFile } from "../../_common/infrastructure/db/sqlRunner";
 import { fileFingerprint, readViewStates, stampView } from "../../_common/infrastructure/db/viewFingerprint";
 import { revalidateFrontCacheFromEnv } from "../../_common/job/revalidateFrontCache";
 import { VIEW_REGISTRY, ViewEntry } from "../registry";
+import { checkViews, ViewCheck } from "./checkViews";
 
 // ==============================================================================
 // RECREATE VIEW(S) — DROP + CREATE À LA DEMANDE
@@ -31,6 +32,8 @@ import { VIEW_REGISTRY, ViewEntry } from "../registry";
 // confirmer.
 //
 // Usage : npx ts-node src/workflow/aggregat/job/recreateView.ts <vue> [<vue> ...] --yes
+//         npx ts-node src/workflow/aggregat/job/recreateView.ts --stale --yes
+//           (toutes les vues signalées par checkViews, une transaction par domaine)
 // ==============================================================================
 
 /**
@@ -85,10 +88,21 @@ async function main(): Promise<void> {
     const logger = new Logger(LogLevel.INFO);
     const args = process.argv.slice(2);
     const confirmed = args.includes("--yes");
-    const viewNames = args.filter(arg => arg !== "--yes");
+    const stale = args.includes("--stale");
+    const viewNames = args.filter(arg => arg !== "--yes" && arg !== "--stale");
+
+    if (stale) {
+        if (viewNames.length > 0) {
+            logger.error("--stale recrée les vues signalées par checkViews : ne pas nommer de vue en plus.");
+            process.exitCode = 1;
+            return;
+        }
+        await recreateStaleViews(logger, confirmed);
+        return;
+    }
 
     if (viewNames.length === 0) {
-        logger.error("Usage: recreateView.ts <viewName> [<viewName> ...] --yes");
+        logger.error("Usage: recreateView.ts <viewName> [<viewName> ...] --yes   |   recreateView.ts --stale --yes");
         logger.info(`Vues connues : ${Object.keys(VIEW_REGISTRY).sort((a, b) => a.localeCompare(b)).join(", ")}`);
         process.exitCode = 1;
         return;
@@ -115,6 +129,63 @@ async function main(): Promise<void> {
     const recreated = await recreateViews(writerPool, VIEW_REGISTRY, viewNames, logger);
     recreated.forEach(viewName => logger.success(`✓ ${viewName} recreated`));
 
+    await finish(logger);
+}
+
+const needsRecreate = (check: ViewCheck) => check.status === "stale" || check.status === "unknown";
+
+/**
+ * --stale : recrée les vues que checkViews signale en retard ou d'empreinte
+ * inconnue, domaine par domaine dans l'ordre du registre (une transaction par
+ * domaine, pour ne pas bloquer les lectures du front sur toutes les vues à la
+ * fois). Avant chaque domaine, l'état est relu : une vue déjà recréée par le
+ * CASCADE d'un domaine précédent est sautée. Les vues absentes relèvent du
+ * one-shot.
+ */
+async function recreateStaleViews(logger: Logger, confirmed: boolean): Promise<void> {
+    const checks = await checkViews(writerPool, VIEW_REGISTRY);
+    const late = checks.filter(needsRecreate);
+    const missing = checks.filter(check => check.status === "missing");
+    if (missing.length > 0) {
+        logger.warn(`${missing.length} vue(s) absente(s), non traitée(s) ici : trtAggregatCollecte-oneshot.ts les crée.`);
+    }
+    if (late.length === 0) {
+        logger.success("✅ Aucune vue en retard ni d'empreinte inconnue : rien à recréer");
+        return;
+    }
+
+    const domains = [...new Set(late.map(check => check.domain))];
+    logger.info("==============================================");
+    logger.info(`⚠️  RECREATE --stale — ${late.length} vue(s), ${domains.length} domaine(s), DROP CASCADE + CREATE`);
+    logger.info("==============================================");
+    for (const domain of domains) {
+        logger.info(`  ${domain} : ${late.filter(check => check.domain === domain).map(check => check.viewName).join(", ")}`);
+    }
+
+    if (!confirmed) {
+        logger.warn("Dry-run (pas de --yes) : aucune action effectuée. Relancer avec --yes pour confirmer le DROP.");
+        return;
+    }
+
+    for (const [index, domain] of domains.entries()) {
+        const todo = (await checkViews(writerPool, VIEW_REGISTRY))
+            .filter(check => check.domain === domain && needsRecreate(check))
+            .map(check => check.viewName);
+        logger.info(`▶ [${index + 1}/${domains.length}] ${domain}`);
+        if (todo.length === 0) {
+            logger.info("  déjà recréées par le CASCADE d'un domaine précédent");
+            continue;
+        }
+        const startedAt = Date.now();
+        const recreated = await recreateViews(writerPool, VIEW_REGISTRY, todo, logger);
+        const duration = Math.round((Date.now() - startedAt) / 1000);
+        logger.success(`✓ ${domain} : ${recreated.length} vue(s) recréée(s) en ${duration}s (${recreated.join(", ")})`);
+    }
+
+    await finish(logger);
+}
+
+async function finish(logger: Logger): Promise<void> {
     if (!(await revalidateFrontCacheFromEnv(logger))) {
         process.exitCode = 1;
     }

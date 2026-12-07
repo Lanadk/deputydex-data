@@ -76,8 +76,8 @@ Une vue déjà existante, ignorée par `IF NOT EXISTS`, garde l'empreinte de sa 
 | État | Signification | Correction |
 |---|---|---|
 | à jour | la vue a été créée depuis le `.sql` actuel | — |
-| en retard | le `.sql` a changé depuis la création de la vue | `recreateView.ts <vue> --yes` |
-| empreinte inconnue | vue créée avant ce mécanisme, ou à la main | `recreateView.ts <vue> --yes`, une fois |
+| en retard | le `.sql` a changé depuis la création de la vue | `recreateView.ts --stale --yes` (ou `<vue> --yes`) |
+| empreinte inconnue | vue créée avant ce mécanisme, ou à la main | `recreateView.ts --stale --yes`, une fois |
 | absente | vue jamais créée | `trtAggregatCollecte-oneshot.ts` |
 
 Si une vue n'est pas à jour, le job sort en code 1 et affiche les commandes à lancer. Il tourne en dernière
@@ -89,8 +89,11 @@ Views*.
 npx ts-node src/workflow/aggregat/job/checkViews.ts
 ```
 
-Les vues créées avant ce mécanisme sont toutes « empreinte inconnue » : les recréer une fois (par exemple
-domaine par domaine) avec la commande affichée par le check.
+`recreateView.ts --stale` recrée toutes les vues en retard ou d'empreinte inconnue : il relit l'état du check,
+puis traite les domaines dans l'ordre du registre, **une transaction par domaine** (les lectures du front ne
+sont bloquées que sur les vues du domaine en cours). Avant chaque domaine, il relit l'état et saute les vues
+déjà recréées par le `CASCADE` d'un domaine précédent. Sans `--yes`, il liste seulement les vues par domaine.
+Les vues créées avant ce mécanisme sont toutes « empreinte inconnue » : un `--stale --yes` les initialise.
 
 ## Modifier la définition d'une vue déjà créée
 

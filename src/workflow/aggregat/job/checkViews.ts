@@ -50,10 +50,9 @@ export async function checkViews(executor: SqlExecutor, registry: Record<string,
 /** Commandes à lancer pour remettre les vues à jour (vide si tout est à jour). */
 export function fixCommands(checks: readonly ViewCheck[]): string[] {
     const commands: string[] = [];
-    const toRecreate = checks.filter(check => check.status === "stale" || check.status === "unknown");
-    if (toRecreate.length > 0) {
-        const names = toRecreate.map(check => check.viewName).join(" ");
-        commands.push(`npx ts-node src/workflow/aggregat/job/recreateView.ts ${names} --yes`);
+    if (checks.some(check => check.status === "stale" || check.status === "unknown")) {
+        // --stale relit ce même état et recrée ces vues, une transaction par domaine.
+        commands.push("npx ts-node src/workflow/aggregat/job/recreateView.ts --stale --yes");
     }
     if (checks.some(check => check.status === "missing")) {
         commands.push("npx ts-node src/workflow/aggregat/job/trtAggregatCollecte-oneshot.ts");
