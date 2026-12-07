@@ -6,6 +6,7 @@ jest.mock("../../_common/infrastructure/db/viewFingerprint", () => ({
     fileFingerprint: jest.fn(() => `sql-sha256:${"0".repeat(64)}`),
 }));
 jest.mock("../../_common/job/revalidateFrontCache", () => ({ revalidateFrontCacheFromEnv: jest.fn() }));
+jest.mock("./checkViews", () => ({ checkViews: jest.fn() }));
 jest.mock("../registry", () => ({
     VIEW_REGISTRY: {
         mv_zeta: { domain: "groups", sqlPath: "zeta.sql" },
@@ -19,6 +20,7 @@ import { writerPool } from "../../_common/infrastructure/db/pool";
 import { runSqlFile } from "../../_common/infrastructure/db/sqlRunner";
 import { readViewStates } from "../../_common/infrastructure/db/viewFingerprint";
 import { revalidateFrontCacheFromEnv } from "../../_common/job/revalidateFrontCache";
+import { checkViews, ViewCheck, ViewStatus } from "./checkViews";
 import { main } from "./recreateView";
 
 describe("recreateView (arguments)", () => {
@@ -99,6 +101,79 @@ describe("recreateView (arguments)", () => {
             await run("agg_alpha", "--yes");
 
             expect(process.exitCode).toBe(1);
+        });
+    });
+
+    describe("--stale", () => {
+        const client = { query: jest.fn(), release: jest.fn() };
+        const check = (viewName: string, domain: string, status: ViewStatus): ViewCheck => ({ viewName, domain, status });
+        const allExist = () => new Map(["mv_zeta", "agg_alpha", "Agg_beta"].map(name => [name, { exists: true, comment: null }]));
+        const without = (viewName: string) => {
+            const states = allExist();
+            states.set(viewName, { exists: false, comment: null });
+            return states;
+        };
+        const initial = [
+            check("mv_zeta", "groups", "unknown"),
+            check("agg_alpha", "acteurs", "unknown"),
+            check("Agg_beta", "acteurs", "stale"),
+        ];
+
+        beforeEach(() => {
+            (writerPool.connect as jest.Mock).mockResolvedValue(client);
+            (revalidateFrontCacheFromEnv as jest.Mock).mockResolvedValue(true);
+        });
+
+        it("refuse un nom de vue en plus de --stale", async () => {
+            await run("--stale", "agg_alpha", "--yes");
+
+            expect(process.exitCode).toBe(1);
+            expect(checkViews).not.toHaveBeenCalled();
+        });
+
+        it("sans --yes : liste les vues à recréer par domaine, ne touche à rien", async () => {
+            (checkViews as jest.Mock).mockResolvedValueOnce(initial);
+
+            await run("--stale");
+
+            expect(info).toHaveBeenCalledWith("  groups : mv_zeta");
+            expect(info).toHaveBeenCalledWith("  acteurs : agg_alpha, Agg_beta");
+            expect(writerPool.connect).not.toHaveBeenCalled();
+        });
+
+        it("rien à recréer : ne touche à rien", async () => {
+            (checkViews as jest.Mock).mockResolvedValueOnce([check("mv_zeta", "groups", "up_to_date")]);
+
+            await run("--stale", "--yes");
+
+            expect(writerPool.connect).not.toHaveBeenCalled();
+            expect(revalidateFrontCacheFromEnv).not.toHaveBeenCalled();
+        });
+
+        it("--yes : une transaction par domaine, saute une vue déjà recréée par le CASCADE, vide le cache une fois", async () => {
+            (checkViews as jest.Mock)
+                .mockResolvedValueOnce(initial) // état initial
+                .mockResolvedValueOnce(initial) // avant le domaine groups
+                .mockResolvedValueOnce([ // avant acteurs : agg_alpha recréée par le CASCADE de mv_zeta
+                    check("mv_zeta", "groups", "up_to_date"),
+                    check("agg_alpha", "acteurs", "up_to_date"),
+                    check("Agg_beta", "acteurs", "stale"),
+                ]);
+            (readViewStates as jest.Mock)
+                .mockResolvedValueOnce(allExist()).mockResolvedValueOnce(without("mv_zeta"))
+                .mockResolvedValueOnce(allExist()).mockResolvedValueOnce(without("Agg_beta"));
+
+            await run("--stale", "--yes");
+
+            const drops = client.query.mock.calls.map(call => call[0]).filter(sql => sql.startsWith("DROP"));
+            expect(drops).toEqual([
+                "DROP MATERIALIZED VIEW IF EXISTS mv_zeta CASCADE;",
+                "DROP MATERIALIZED VIEW IF EXISTS Agg_beta CASCADE;",
+            ]);
+            expect(client.query.mock.calls.filter(call => call[0] === "COMMIT")).toHaveLength(2);
+            expect((runSqlFile as jest.Mock).mock.calls.map(call => call[1])).toEqual(["zeta.sql", "beta.sql"]);
+            expect(revalidateFrontCacheFromEnv).toHaveBeenCalledTimes(1);
+            expect(process.exitCode).toBeUndefined();
         });
     });
 });
