@@ -59,9 +59,13 @@ function loadEnv(): void {
     else if (existsSync(fallbackEnvPath)) config({ path: fallbackEnvPath });
 }
 
-async function main(): Promise<void> {
+/**
+ * Vide le cache du front d'après la configuration de l'environnement et journalise
+ * le résultat. Renvoie false si le front a refusé ou n'a pas répondu.
+ * Réutilisé par recreateView.ts après une recréation de vue.
+ */
+export async function revalidateFrontCacheFromEnv(logger: Logger): Promise<boolean> {
     loadEnv();
-    const logger = new Logger(LogLevel.INFO);
     const outcome = await revalidateFrontCache({
         url: process.env.FRONT_REVALIDATE_URL,
         secret: process.env.REVALIDATE_SECRET,
@@ -70,13 +74,19 @@ async function main(): Promise<void> {
     switch (outcome.status) {
         case "skipped":
             logger.warn(`Cache du front non vidé : ${outcome.reason} (il expirera de lui-même sous 1 jour)`);
-            return;
+            return true;
         case "done":
             logger.success("🧹 Cache du front vidé : les nouvelles données sont en ligne");
-            return;
+            return true;
         case "failed":
             logger.error(`✗ Cache du front non vidé : ${outcome.reason} (il expirera de lui-même sous 1 jour)`);
-            process.exitCode = 1;
+            return false;
+    }
+}
+
+async function main(): Promise<void> {
+    if (!(await revalidateFrontCacheFromEnv(new Logger(LogLevel.INFO)))) {
+        process.exitCode = 1;
     }
 }
 

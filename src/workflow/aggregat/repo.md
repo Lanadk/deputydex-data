@@ -57,12 +57,40 @@ demande une confirmation explicite avant tout job « One shot ».
 ## ⚠️ Attention
 
 - Idempotence = protège uniquement le cas **« nouvelle vue »**. Si la définition SQL d'une vue **déjà créée**
-  est modifiée, `IF NOT EXISTS` l'ignorera silencieusement — la prod garde l'ancienne définition sans erreur
-  ni log visible. Pour propager un changement de définition, utiliser `recreateView.ts` (voir
-  « Modifier la définition d'une vue déjà créée » ci-dessous) plutôt qu'un `DROP` à la main.
+  est modifiée, `IF NOT EXISTS` l'ignore : la base garde l'ancienne définition. `checkViews.ts` le détecte
+  (voir « Vérifier que les vues sont à jour » ci-dessous) et fait échouer le cron `updateAll.ts` ; pour
+  propager le changement, utiliser `recreateView.ts` (voir « Modifier la définition d'une vue déjà créée »)
+  plutôt qu'un `DROP` à la main.
 - Toujours ajouter une nouvelle vue aux **deux** jobs du domaine concerné (`VIEWS` dans `aggregation.ts` et
   `aggregation-oneshot.ts`, cette dernière exportée pour alimenter `registry.ts`) ainsi qu'au fichier `.sql`
   correspondant dans `aggregations/`, pour que création, refresh et recréation restent synchronisés.
+
+## Vérifier que les vues sont à jour
+
+À la création d'une vue (one-shot ou `recreateView.ts`), le SHA-256 de son `.sql` est enregistré en commentaire
+de la vue : `COMMENT ON MATERIALIZED VIEW agg_x IS 'sql-sha256:<hash>'` (`_common/infrastructure/db/viewFingerprint.ts`).
+Une vue déjà existante, ignorée par `IF NOT EXISTS`, garde l'empreinte de sa définition réelle.
+
+`checkViews.ts` compare, pour chaque vue du registre, cette empreinte au `.sql` du repo (lecture seule) :
+
+| État | Signification | Correction |
+|---|---|---|
+| à jour | la vue a été créée depuis le `.sql` actuel | — |
+| en retard | le `.sql` a changé depuis la création de la vue | `recreateView.ts <vue> --yes` |
+| empreinte inconnue | vue créée avant ce mécanisme, ou à la main | `recreateView.ts <vue> --yes`, une fois |
+| absente | vue jamais créée | `trtAggregatCollecte-oneshot.ts` |
+
+Si une vue n'est pas à jour, le job sort en code 1 et affiche les commandes à lancer. Il tourne en dernière
+étape du cron `updateAll.ts` (après l'import et le vidage du cache du front, qu'il ne retarde pas) : le run
+du cron échoue tant qu'une vue est en retard. Aussi disponible via `menu.sh` → *Aggregation Jobs* → *Check
+Views*.
+
+```bash
+npx ts-node src/workflow/aggregat/job/checkViews.ts
+```
+
+Les vues créées avant ce mécanisme sont toutes « empreinte inconnue » : les recréer une fois (par exemple
+domaine par domaine) avec la commande affichée par le check.
 
 ## Modifier la définition d'une vue déjà créée
 
@@ -70,6 +98,11 @@ demande une confirmation explicite avant tout job « One shot ».
 (résolu via `registry.ts`, construit à partir des `VIEWS` exportées des `aggregation-oneshot.ts`) — pour une
 ou plusieurs vues nommées explicitement. C'est le seul chemin qui propage un changement de définition SQL sur
 une vue déjà en prod ; ni le one-shot (`IF NOT EXISTS`) ni le refresh (`REFRESH MATERIALIZED VIEW`) ne le font.
+
+Tout se fait dans une transaction : DROP, recréation des vues nommées **et** des vues du registre emportées par
+le `CASCADE` (une vue qui lit la vue recréée), dans l'ordre du registre, puis enregistrement de leur empreinte.
+Si un `.sql` échoue, rien n'est modifié. Pendant la transaction, les lectures du front sur ces vues attendent
+au lieu d'échouer. Le job vide ensuite le cache du front (`POST /api/revalidate`, comme `updateAll.ts`).
 
 ```bash
 # Dry-run par défaut : liste ce qui serait droppé/recréé, ne fait rien sans --yes
@@ -82,11 +115,10 @@ npx ts-node src/workflow/aggregat/job/recreateView.ts agg_groupes_effectifs_curr
 npx ts-node src/workflow/aggregat/job/recreateView.ts agg_deputes_cards agg_deputes_stats_age --yes
 ```
 
-⚠️ `CASCADE` peut emporter d'autres objets qui dépendent de la vue (une autre vue matérialisée, un index...) —
-le job affiche la liste des vues ciblées avant d'agir, mais ne détaille pas les dépendances en cascade.
-Vérifier `pg_depend`/tester en dev si un doute. Disponible aussi via `menu.sh` → *Aggregation Jobs* → option
-*« Recreate View(s) »*, qui ajoute une confirmation `y/N` avant de passer `--yes`. Après recréation, rien
-d'autre à faire : le prochain passage du refresh (cron `updateAll.ts`) reprend le rafraîchissement des
+⚠️ `CASCADE` peut aussi emporter des objets **hors registre** (vue créée à la main...), qui ne sont pas
+recréés. Vérifier `pg_depend`/tester en dev si un doute. Disponible aussi via `menu.sh` → *Aggregation Jobs* →
+option *« Recreate View(s) »*, qui ajoute une confirmation `y/N` avant de passer `--yes`. Après recréation,
+rien d'autre à faire : le prochain passage du refresh (cron `updateAll.ts`) reprend le rafraîchissement des
 données normalement.
 
 ## Créer une vue manquante en prod (déploiement en attendant l'automatisation complète)

@@ -2,6 +2,7 @@ import { Pool } from "pg";
 import { Logger } from "../../../utils/logger";
 import { runSqlFile, refreshMaterializedView } from "../infrastructure/db/sqlRunner";
 import { importJsonLinesToRaw } from "../infrastructure/db/copyJsonLinesToRaw";
+import { fileFingerprint, stampView, viewExists } from "../infrastructure/db/viewFingerprint";
 
 export type Step =
     | { kind: "sqlFile"; label: string; path: string }
@@ -42,11 +43,22 @@ export class PipelineJob {
 
     private async runStep(step: Step): Promise<void> {
         switch (step.kind) {
-            case "sqlFile":
-            case "createView": {
+            case "sqlFile": {
                 const result = await runSqlFile(this.pool, step.path);
                 if (result.rows.length > 0) {
                     console.table(result.rows);
+                }
+                return;
+            }
+            case "createView": {
+                // Le .sql fait CREATE ... IF NOT EXISTS : une vue existante n'est
+                // pas modifiée, elle garde donc son empreinte (celle de sa
+                // définition réelle). Seule une vue créée ici reçoit l'empreinte
+                // du .sql courant.
+                const existed = await viewExists(this.pool, step.viewName);
+                await runSqlFile(this.pool, step.path);
+                if (!existed) {
+                    await stampView(this.pool, step.viewName, fileFingerprint(step.path));
                 }
                 return;
             }
