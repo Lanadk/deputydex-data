@@ -121,6 +121,22 @@ option *« Recreate View(s) »*, qui ajoute une confirmation `y/N` avant de pass
 rien d'autre à faire : le prochain passage du refresh (cron `updateAll.ts`) reprend le rafraîchissement des
 données normalement.
 
+## Contrat avec le front
+
+Le front lit les vues `agg_*` / `mv_*` en SQL brut (`prisma.$queryRaw`), hors de `schema.prisma` : renommer
+une colonne ou changer son type ne casse ni la CI data ni le build front, seulement l'affichage.
+`contract/front-views.contract.json` liste, pour chaque vue lue par le front, les colonnes qu'il lit et leur
+type Postgres (sans longueur ni précision : `character varying`, `numeric`...).
+
+`contract/frontContract.it.spec.ts` (CI, job `test-integration`) recrée toutes les vues depuis leur `.sql`
+actuel, sur des copies vides des tables, dans un schéma jetable annulé à la fin : la base n'est pas modifiée.
+Il échoue si une colonne du contrat manque ou a changé de type. Les colonnes en plus sont libres.
+
+**Règle** : supprimer, renommer ou changer le type d'une colonne du contrat se fait en coordination avec le
+front. On ajoute d'abord la nouvelle colonne, on adapte le front, puis on retire l'ancienne. Le contrat est mis
+à jour dans la même PR que le `.sql`. Quand le front se met à lire une nouvelle vue ou une nouvelle colonne,
+on l'ajoute au contrat.
+
 ## Créer une vue manquante en prod (déploiement en attendant l'automatisation complète)
 
 Le déploiement (`prisma migrate deploy`, voir le rôle `deploy-etl` de `deputydex-cd`) ne crée **aucune** vue
