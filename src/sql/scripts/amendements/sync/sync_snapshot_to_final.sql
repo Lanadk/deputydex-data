@@ -149,7 +149,10 @@ FROM amendements_co_auteurs_snapshot
 ON CONFLICT (amendement_uid, acteur_uid) DO UPDATE SET
     row_hash = EXCLUDED.row_hash,
     legislature_snapshot = EXCLUDED.legislature_snapshot
-WHERE amendements_co_auteurs.row_hash IS DISTINCT FROM EXCLUDED.row_hash;
+-- La législature est comparée en plus du hash : d'anciennes synchros ont
+-- laissé des lignes au hash à jour mais à la législature d'archive fausse.
+WHERE (amendements_co_auteurs.row_hash, amendements_co_auteurs.legislature_snapshot)
+      IS DISTINCT FROM (EXCLUDED.row_hash, EXCLUDED.legislature_snapshot);
 
 -- Co-signatures retirées : un amendement importé arrive avec sa liste complète
 -- de co-signataires, donc un couple absent du snapshot n'existe plus à la

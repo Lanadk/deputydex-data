@@ -92,6 +92,18 @@ describe('import des co-auteurs d\'amendement : raw → snapshot → amendements
         )).rows).toEqual([{ acteur_uid: 'PA_IT_9' }]);
     });
 
+    it('une ligne au hash à jour mais à la législature d\'archive fausse est corrigée', async () => {
+        await pool.query(
+            `UPDATE amendements_co_auteurs SET legislature_snapshot = 16 WHERE amendement_uid = $1`, [AMENDEMENT],
+        );
+
+        await importer([coAuteur('PA_IT_1', 17)], 17);
+
+        expect(await lire()).toEqual([
+            { acteur_uid: 'PA_IT_1', row_hash: `${AMENDEMENT}-PA_IT_1-17`, legislature_snapshot: 17 },
+        ]);
+    });
+
     it('sans aucun co-auteur importé (fichier vide), rien n\'est supprimé', async () => {
         await importer([], 17);
 
