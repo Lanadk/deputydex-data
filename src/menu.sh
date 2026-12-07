@@ -88,6 +88,10 @@ run_aggregate_recreate_view() {
     fi
 }
 
+# Liste les vues en base dont la définition est en retard sur leur .sql (lecture
+# seule), avec la commande recreateView.ts à lancer.
+run_aggregate_check_views() { "$TS_NODE" ./workflow/aggregat/job/checkViews.ts; }
+
 # -- Referentiels  ---------------------------------------------------------------
 run_update_all_referentials_tables() { "$TS_NODE" ./workflow/referentials/job/trtUpdateReferentials.ts; }
 
@@ -246,6 +250,7 @@ aggregate_menu() {
         echo "13) Aggregate Présence (Create - One shot)"
         echo "14) Aggregate Rémunération (Refresh)"
         echo "15) Aggregate Rémunération (Create - One shot)"
+        echo "16) Check Views (vues en retard sur leur .sql)"
         echo "0) Back"
         echo ""
         echo "=============================================="
@@ -267,6 +272,7 @@ aggregate_menu() {
             13) run_aggregate_presence_one_shot ;;
             14) run_aggregate_remuneration_refresh ;;
             15) run_aggregate_remuneration_one_shot ;;
+            16) run_aggregate_check_views ;;
             0) return ;;
             *) echo "⚠️  Invalid option, please try again." ;;
         esac

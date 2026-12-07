@@ -10,7 +10,8 @@ import { Logger, LogLevel } from "../../utils/logger";
 // téléchargements (7 derniers gardés) → referentials →
 // enrichment → refresh des vues matérialisées → log de monitoring → vidage du
 // cache du front (revalidateFrontCache.ts) → préchauffage du cache du front
-// (warmFrontCache.ts), et s'arrête
+// (warmFrontCache.ts) → contrôle des vues en retard sur leur .sql
+// (checkViews.ts), et s'arrête
 // à la première étape en échec (code de sortie non nul -> visible dans le log
 // du cron).
 //
@@ -41,6 +42,9 @@ export const UPDATE_STEPS: UpdateStep[] = [
     { label: "Front cache revalidation", script: "workflow/_common/job/revalidateFrontCache.ts" },
     // Juste après le vidage : le front recharge ses pages principales. Non bloquant.
     { label: "Front cache warm-up", script: "workflow/_common/job/warmFrontCache.ts" },
+    // Tout à la fin, pour ne retarder ni les données ni le front : fait échouer le
+    // run si une vue en base est en retard sur son .sql, avec la commande à lancer.
+    { label: "Check views", script: "workflow/aggregat/job/checkViews.ts" },
 ];
 
 const srcDir = path.resolve(__dirname, "../..");
