@@ -11,6 +11,7 @@ const DROP_SNAPSHOTS = path.join(SQL, 'scripts', 'amendements', 'cleanup', 'drop
 const DROP_RAW = path.join(SQL, 'scripts', 'amendements', 'cleanup', 'drop_raw_tables.sql');
 
 const AMENDEMENT = 'AM_IT_COAUT';
+const AUTRE_AMENDEMENT = 'AM_IT_COAUT_AUTRE';
 
 /** Ligne telle qu'écrite par AmendementExtractor (le row_hash change avec la législature d'archive). */
 const coAuteur = (acteur_uid: string, legislature_snapshot: number) => ({
@@ -25,13 +26,13 @@ describe('import des co-auteurs d\'amendement : raw → snapshot → amendements
 
     beforeAll(async () => {
         pool = createTestPool();
-        await pool.query('DELETE FROM amendements_co_auteurs WHERE amendement_uid = $1', [AMENDEMENT]);
-        await pool.query('DELETE FROM amendements WHERE uid = $1', [AMENDEMENT]);
+        await pool.query('DELETE FROM amendements_co_auteurs WHERE amendement_uid = ANY($1)', [[AMENDEMENT, AUTRE_AMENDEMENT]]);
+        await pool.query('DELETE FROM amendements WHERE uid = ANY($1)', [[AMENDEMENT, AUTRE_AMENDEMENT]]);
     });
 
     afterAll(async () => {
-        await pool.query('DELETE FROM amendements_co_auteurs WHERE amendement_uid = $1', [AMENDEMENT]);
-        await pool.query('DELETE FROM amendements WHERE uid = $1', [AMENDEMENT]);
+        await pool.query('DELETE FROM amendements_co_auteurs WHERE amendement_uid = ANY($1)', [[AMENDEMENT, AUTRE_AMENDEMENT]]);
+        await pool.query('DELETE FROM amendements WHERE uid = ANY($1)', [[AMENDEMENT, AUTRE_AMENDEMENT]]);
         await runSqlFile(pool, DROP_SNAPSHOTS);
         await runSqlFile(pool, DROP_RAW);
         await pool.end();
@@ -69,6 +70,32 @@ describe('import des co-auteurs d\'amendement : raw → snapshot → amendements
         await importer([coAuteur('PA_IT_1', 17), coAuteur('PA_IT_2', 17)], 17);
 
         expect(await lire()).toHaveLength(2);
+    });
+
+    it('un co-signataire retiré à la source est supprimé ; les amendements non importés ne sont pas touchés', async () => {
+        await pool.query(
+            `INSERT INTO amendements (uid, row_hash, legislature_snapshot) VALUES ($1, 'hors-import', 17)`,
+            [AUTRE_AMENDEMENT],
+        );
+        await pool.query(
+            `INSERT INTO amendements_co_auteurs (amendement_uid, acteur_uid, row_hash, legislature_snapshot)
+             VALUES ($1, 'PA_IT_9', 'hors-import', 17)`, [AUTRE_AMENDEMENT],
+        );
+
+        await importer([coAuteur('PA_IT_1', 17)], 17);
+
+        expect(await lire()).toEqual([
+            { acteur_uid: 'PA_IT_1', row_hash: `${AMENDEMENT}-PA_IT_1-17`, legislature_snapshot: 17 },
+        ]);
+        expect((await pool.query(
+            'SELECT acteur_uid FROM amendements_co_auteurs WHERE amendement_uid = $1', [AUTRE_AMENDEMENT],
+        )).rows).toEqual([{ acteur_uid: 'PA_IT_9' }]);
+    });
+
+    it('sans aucun co-auteur importé (fichier vide), rien n\'est supprimé', async () => {
+        await importer([], 17);
+
+        expect(await lire()).toHaveLength(1);
     });
 
     it('la base refuse un second couple (amendement, co-auteur), quel que soit son row_hash', async () => {
