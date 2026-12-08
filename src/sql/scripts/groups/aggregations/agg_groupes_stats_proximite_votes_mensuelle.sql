@@ -1,25 +1,48 @@
--- PAS ENCORE VALIDE
-
+-- OK VALIDE (2026-12-08, fixtures proximite.it.spec.ts + invariants sur la base, voir aggregat/VALIDATION.md)
 -- ============================================================
 -- VIEW : agg_groupes_stats_proximite_votes_mensuelle
 -- ============================================================
--- Proximité mensuelle de vote entre groupes parlementaires
+-- Proximité de vote entre groupes parlementaires, par mois
+--
+-- Même définition que agg_groupes_stats_proximite_votes_legislature
+-- (position recalculée depuis les décomptes, égalités et groupes sans
+-- vote exprimé exclus, scrutins SPO / SPS seulement, aucun seuil de
+-- votants), découpée par mois du scrutin. La somme des mois redonne la
+-- ligne de la législature.
+--
+-- Colonnes : celles de la vue législature, plus
+--   - mois                         : premier jour du mois du scrutin
 -- ============================================================
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_groupes_stats_proximite_votes_mensuelle AS
-WITH positions_politiques AS (
+WITH decomptes AS (
     SELECT
-        sg.scrutin_uid,
-        sg.groupe_id,
-        sg.groupe_legislature AS legislature,
-        sg.position_majoritaire,
-        date_trunc('month', s.date_scrutin)::date AS mois
-    FROM scrutins_groupes sg
+        sga.scrutin_uid,
+        sga.groupe_id,
+        sga.groupe_legislature AS legislature,
+        date_trunc('month', s.date_scrutin)::date AS mois,
+        COALESCE(sga.pour, 0)        AS pour,
+        COALESCE(sga.contre, 0)      AS contre,
+        COALESCE(sga.abstentions, 0) AS abstentions
+    FROM scrutins_groupes_agregats sga
              INNER JOIN scrutins s
-                        ON s.uid = sg.scrutin_uid
-    WHERE sg.position_majoritaire IN ('pour', 'contre', 'abstention')
+                        ON s.uid = sga.scrutin_uid
+    WHERE s.type_scrutin_code IN ('SPO', 'SPS')
       AND s.date_scrutin IS NOT NULL
 ),
+     positions_politiques AS (
+         SELECT
+             d.scrutin_uid,
+             d.groupe_id,
+             d.legislature,
+             d.mois,
+             CASE
+                 WHEN d.pour > d.contre AND d.pour > d.abstentions THEN 'pour'
+                 WHEN d.contre > d.pour AND d.contre > d.abstentions THEN 'contre'
+                 WHEN d.abstentions > d.pour AND d.abstentions > d.contre THEN 'abstention'
+             END AS position_majoritaire
+         FROM decomptes d
+     ),
      paires_groupes AS (
          SELECT
              a.legislature,
@@ -34,6 +57,8 @@ WITH positions_politiques AS (
                              ON b.scrutin_uid = a.scrutin_uid
                                  AND b.legislature = a.legislature
                                  AND a.groupe_id < b.groupe_id
+         WHERE a.position_majoritaire IS NOT NULL
+           AND b.position_majoritaire IS NOT NULL
      ),
      proximite_base AS (
          SELECT
