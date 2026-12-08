@@ -29,23 +29,23 @@ Ordre de travail : présence, puis rémunération (art. 159), puis votes (partic
 
 | Domaine | Vue | Front | Test it | Statut |
 |---|---|:-:|:-:|:-:|
-| presence | mv_deputes_presence_jour | ✔ | ✔ | 🔎 |
-| presence | agg_deputes_presence | ✔ | ✔ | 🔎 |
-| presence | agg_deputes_presence_mensuelle | ✔ | ✔ | — |
-| presence | agg_deputes_presence_annuelle | ✔ | ✔ | — |
-| presence | agg_groupes_presence | ✔ | ✔ | — |
-| presence | agg_groupes_presence_mensuelle | ✔ | ✔ | — |
-| presence | agg_groupes_presence_annuelle | ✔ | ✔ | — |
-| presence | agg_assemblee_presence | ✔ | ✔ | — |
-| presence | agg_assemblee_presence_mensuelle | ✔ | ✔ | — |
-| presence | agg_assemblee_presence_annuelle | ✔ | ✔ | — |
-| presence | agg_assemblee_presence_jour | ✔ | ✔ | — |
-| presence | agg_assemblee_presence_jour_semaine | ✔ | ✔ | — |
-| reunions | mv_reunions_presence_jour | – | – | 🔎 |
-| debats | mv_debats_presence_jour | – | – | 🔎 |
-| debats | mv_debats_seances_jours | – | – | 🔎 |
-| scrutins | mv_scrutins_presence_jour | – | – | 🔎 |
-| scrutins | mv_scrutins_jours | – | – | 🔎 |
+| presence | mv_deputes_presence_jour | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
+| presence | agg_deputes_presence | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
+| presence | agg_deputes_presence_mensuelle | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
+| presence | agg_deputes_presence_annuelle | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
+| presence | agg_groupes_presence | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
+| presence | agg_groupes_presence_mensuelle | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
+| presence | agg_groupes_presence_annuelle | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
+| presence | agg_assemblee_presence | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
+| presence | agg_assemblee_presence_mensuelle | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
+| presence | agg_assemblee_presence_annuelle | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
+| presence | agg_assemblee_presence_jour | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
+| presence | agg_assemblee_presence_jour_semaine | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
+| reunions | mv_reunions_presence_jour | – | – | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
+| debats | mv_debats_presence_jour | – | – | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
+| debats | mv_debats_seances_jours | – | – | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
+| scrutins | mv_scrutins_presence_jour | – | – | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
+| scrutins | mv_scrutins_jours | – | – | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
 | remuneration | mv_deputes_scrutins_solennels_sessions | – | ✔ | — |
 | remuneration | agg_assemblee_remuneration_seuil | ✔ | ✔ | — |
 | remuneration | mv_deputes_remuneration_jour | – | ✔ | — |
@@ -104,7 +104,7 @@ Ordre de travail : présence, puis rémunération (art. 159), puis votes (partic
 
 ## Fiche : présence d'un député (`agg_deputes_presence` et sa chaîne)
 
-Statut : 🔎 niveaux 1, 2 et 3 ✔ (2026-12-07), niveau 4 à faire.
+Statut : ✅ validée le 2026-12-08, les 17 vues de la chaîne portent l'en-tête `OK VALIDE`. Niveaux 1, 2 et 3 ✔. Niveau 4 ✔ pour les scrutins et les commissions. Le calendrier des séances n'a pas été comparé au site de l'AN, seulement recoupé entre nos deux sources open data (décision du 2026-12-08 : suffisant).
 
 ### Question
 
@@ -161,7 +161,7 @@ La ligne `legislature IS NULL` cumule toutes les législatures du député.
 9. **Une réunion publiée deux fois compte une fois.** Une seule réunion est retenue par (organe, heure de début), parmi celles qui ont une liste de présence (5 paires en L17, `uid` différents).
 10. **Toutes législatures : somme des jours.** La ligne `legislature IS NULL` additionne les jours des mandats successifs, sans pondération.
 11. **Une motion de censure ne rend pas une séance observable** (2026-12-08). Seuls les votes « pour » sont enregistrés (art. 49, al. 2 de la Constitution : « Seuls sont recensés les votes favorables à la motion de censure ») : un jour où l'on n'a voté que des censures, les députés qui ne la soutiennent pas sont invisibles. Ces jours ne sont pas « attendus » (même logique que la règle 4). Voter une censure reste une présence en séance (`votes_censure`). 19 jours concernés (13 en L16, 6 en L17).
-12. **Les motions de censure sortent de la participation aux scrutins** (2026-12-08). Ne pas voter une censure est un choix politique, pas une absence : elles ne comptent ni dans `scrutins` ni dans `votes_personnels` / `votes_par_delegation`. 57 scrutins sur environ 14 400. Même choix que la rémunération (art. 159, scrutins `SPO` / `SPS`). **À expliquer dans le front**, voir « Reste à faire ».
+12. **Les motions de censure sortent de la participation aux scrutins** (2026-12-08). Ne pas voter une censure est un choix politique, pas une absence : elles ne comptent ni dans `scrutins` ni dans `votes_personnels` / `votes_par_delegation`. 57 scrutins sur environ 14 400. Même choix que la rémunération (art. 159, scrutins `SPO` / `SPS`). Expliqué dans le front (deputydex#242 : légende des formules et textes de méthode).
 
 ### Tests (niveau 2)
 
@@ -231,9 +231,25 @@ repassent. Effet :
 | participation aux scrutins L16 / L17 | 23,2 / 21,3 % | 23,1 / 21,2 % |
 | écart par député en L17 (présence) | | jusqu'à ±2,7 points |
 
+### Recoupement avec le site de l'AN (niveau 4, 2026-12-08)
+
+Pour chaque brique de la présence, des cas réels L17 ont été comparés à la page publique correspondante sur assemblee-nationale.fr.
+
+| Cas | Site de l'AN | Base | Résultat |
+|---|---|---|---|
+| Scrutin n° 3709 (13/11/2025, amendement PLF 2026) | 41 pour, 176 contre, 50 abstentions, 2 non-votants (présidente de séance, Présidente de l'AN) | 41 / 176 / 50 / 2 | ✔ |
+| Scrutin n° 10363 (07/12/2026, ensemble CMP) | 124 / 22 / 29, 2 non-votants (président de séance, Présidente de l'AN) | 124 / 22 / 29 / 2 | ✔ |
+| Commission des finances, 13/11/2025 14 h (CR n° 38) | 35 présents, 4 excusés, 6 « assistaient également » | 41 « présent » : les 35 membres et les 6 non-membres (`presences_hors_mandat`), 4 excusés, mêmes noms | ✔ |
+| Commission des affaires étrangères, 05/11/2025 16 h 30 (CR n° 14) | 22 présents, 14 excusés, 1 « assistait également » (Cathala) | 23 « présent » dont Cathala non-membre, 14 excusés, mêmes noms | ✔ |
+
+Observations :
+
+- **Les « absents » ne figurent pas dans le compte rendu.** Le CR ne liste que les présents et les excusés. Les absents de l'open data (34 et 35 ici) sont les autres membres, ce qui est cohérent avec `convocations`.
+- **Les homonymes sont bien distingués.** Arnaud Bonnet (PA841885, non-membre présent) et Nicolas Bonnet (PA841507, membre absent) sont deux personnes distinctes, de même que Jean-René Cazeneuve (présent) et Pierre Cazeneuve (absent). La jointure se fait par `acteur_uid`, jamais par nom.
+- **Les mises au point ne changent pas le vote.** Exemple sur le 10363 : 4 députés disent avoir voulu voter « pour », mais l'AN ne modifie pas le décompte. Nous reproduisons le décompte officiel. Un député qui n'apparaît que par une mise au point reste invisible ce jour-là, ce qui va dans le sens de la règle 5 (borne basse).
+- **Calendrier des séances : pas comparé au site.** La page de session des comptes rendus de séance dépasse la taille lisible et la pagination n'a pas pu être parcourue. Recoupement interne en novembre 2025 : les 17 jours de scrutin ont tous un compte rendu (`mv_debats_seances_jours`), et un jour a un compte rendu sans scrutin (25/11), donc jour de séance non observable. Ces deux sources open data sont indépendantes l'une de l'autre.
+
 ### Reste à faire
 
-0. Front : les textes de méthode expliquent les règles 11 et 12 (légende `L_S`, `L_PS`, `L_VP`, `L_N`, `NOTE_CENSURE`, méthodologies). C'est fait en local dans deputydex-front, mais rien n'est encore committé.
-1. Niveau 4 : recouper quelques cas réels avec le site de l'AN (liste de présence d'une réunion de commission comparée à son compte rendu).
+1. (Facultatif) Niveau 4, calendrier : comparer une liste de jours de séance (ex. novembre 2025) avec le site de l'AN ou le JO Débats, depuis un navigateur.
 2. Front : préciser le libellé du taux, par exemple « Présence minimale constatée : part des jours attendus (séance avec vote, ou réunion d'un organe dont le député est membre) où un vote, une prise de parole ou une présence en commission est enregistré. »
-3. Ajouter l'en-tête `OK VALIDE (date, méthode)` dans les 17 vues de la chaîne.

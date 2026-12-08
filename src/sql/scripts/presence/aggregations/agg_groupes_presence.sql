@@ -1,3 +1,4 @@
+-- OK VALIDE (2026-12-08, fixtures presence.it.spec.ts + invariants sur la base + recoupement site AN, voir aggregat/VALIDATION.md)
 -- ============================================================
 -- VIEW : agg_groupes_presence
 -- ============================================================
