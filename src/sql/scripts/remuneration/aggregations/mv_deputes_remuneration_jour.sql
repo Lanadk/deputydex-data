@@ -1,3 +1,4 @@
+-- OK VALIDE (2026-12-08, fixtures remuneration.it.spec.ts + invariants sur la base + barème fiche n° 7 AN, voir aggregat/VALIDATION.md)
 -- ============================================================
 -- VIEW : mv_deputes_remuneration_jour
 -- ============================================================
@@ -15,10 +16,15 @@
 --     Bureau (Président, questeurs, vice-présidents, secrétaires ; pas les
 --     fonctions « d'âge » de la séance d'installation), présidents de
 --     commission permanente, rapporteurs généraux des commissions des finances
---     et des affaires sociales, président de l'OPECST. Une même fonction
---     comptée une fois par jour.
+--     et des affaires sociales, président de la commission spéciale chargée de
+--     vérifier et d'apurer les comptes (même montant qu'un président de
+--     commission), président de l'OPECST (fiche n° 7 de l'AN). Une même
+--     fonction comptée une fois par jour.
 --   - Retenue (art. 159) : fraction de mv_deputes_scrutins_solennels_sessions
---     appliquée à l'indemnité de fonction de chaque jour de la session.
+--     appliquée à l'indemnité de fonction de chaque jour de la session, une
+--     fois la session terminée seulement (décision du 2026-12-08) : en cours
+--     de session, le palier n'est que provisoire (quelques scrutins suffisent
+--     à le franchir) et n'est pas déduit.
 --   - fonctions : composantes du barème des fonctions tenues ce jour-là
 --     (ex. {questeur}), vide sans fonction rémunérée.
 --   - Groupe : groupe parlementaire du député ce jour-là (le plus récent en cas
@@ -61,6 +67,7 @@ WITH mandat_jours AS (
                     WHEN m.type_organe = 'BUREAU' AND m.code_qualite = 'Vice-Président' THEN 'vice_president'
                     WHEN m.type_organe = 'BUREAU' AND m.code_qualite = 'Secrétaire' THEN 'secretaire_bureau'
                     WHEN m.type_organe = 'COMPER' AND m.code_qualite = 'Président' THEN 'president_commission'
+                    WHEN m.type_organe = 'COMNL' AND m.code_qualite = 'Président' THEN 'president_commission'
                     WHEN m.type_organe = 'COMPER' AND m.code_qualite = 'Rapporteur général' THEN 'rapporteur_general'
                     WHEN m.type_organe = 'OFFPAR' AND m.code_qualite = 'Président' THEN 'president_opecst'
                     END                                          AS composante,
@@ -73,6 +80,7 @@ WITH mandat_jours AS (
             OR (m.type_organe = 'COMPER' AND m.code_qualite = 'Président')
             OR (m.type_organe = 'COMPER' AND m.code_qualite = 'Rapporteur général'
                     AND o.libelle_abrev IN ('CION_FIN', 'CION-SOC'))
+            OR (m.type_organe = 'COMNL' AND m.code_qualite = 'Président' AND o.libelle_abrev = 'COMP')
             OR (m.type_organe = 'OFFPAR' AND m.code_qualite = 'Président' AND o.libelle_abrev = 'OTS')
      ),
      fonction_jours AS (
@@ -122,7 +130,8 @@ FROM jours j
          LEFT JOIN mv_deputes_scrutins_solennels_sessions ss
                    ON ss.depute_uid = j.depute_uid
                        AND ss.legislature = j.legislature
-                       AND ss.session_debut = j.session_debut;
+                       AND ss.session_debut = j.session_debut
+                       AND NOT ss.session_en_cours;
 
 CREATE UNIQUE INDEX IF NOT EXISTS mv_deputes_remuneration_jour_uq ON mv_deputes_remuneration_jour (depute_uid, legislature, jour);
 CREATE INDEX IF NOT EXISTS mv_deputes_remuneration_jour_legislature_idx ON mv_deputes_remuneration_jour (legislature);

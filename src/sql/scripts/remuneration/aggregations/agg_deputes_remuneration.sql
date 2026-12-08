@@ -1,3 +1,4 @@
+-- OK VALIDE (2026-12-08, fixtures remuneration.it.spec.ts + invariants sur la base + barème fiche n° 7 AN, voir aggregat/VALIDATION.md)
 -- ============================================================
 -- VIEW : agg_deputes_remuneration
 -- ============================================================
@@ -20,7 +21,7 @@
 --     montants mensuels au dernier jour
 --   - fonctions_actuelles           : fonctions rémunérées au dernier jour
 --   - fonctions_exercees            : fonctions rémunérées tenues sur la législature
---   - sessions_avec_retenue         : sessions où une retenue s'applique
+--   - sessions_avec_retenue         : sessions terminées où une retenue s'applique
 -- ============================================================
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_deputes_remuneration AS
@@ -48,7 +49,7 @@ WITH dernier AS (
          GROUP BY j.depute_uid, j.legislature
      ),
      sessions AS (
-         SELECT s.depute_uid, s.legislature, COUNT(*) FILTER (WHERE s.fraction_retenue > 0) AS sessions_avec_retenue
+         SELECT s.depute_uid, s.legislature, COUNT(*) FILTER (WHERE s.fraction_retenue > 0 AND NOT s.session_en_cours) AS sessions_avec_retenue
          FROM mv_deputes_scrutins_solennels_sessions s
          GROUP BY s.depute_uid, s.legislature
      )

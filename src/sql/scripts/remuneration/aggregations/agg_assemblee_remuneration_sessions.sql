@@ -1,3 +1,4 @@
+-- OK VALIDE (2026-12-08, fixtures remuneration.it.spec.ts + invariants sur la base + barème fiche n° 7 AN, voir aggregat/VALIDATION.md)
 -- ============================================================
 -- VIEW : agg_assemblee_remuneration_sessions
 -- ============================================================
@@ -12,6 +13,9 @@
 --   - nb_deputes_retenue_deux_tiers: retenue de deux tiers (participation sous la moitié)
 --   - taux_participation_moyen     : moyenne des taux individuels, en %
 --   - retenues_total               : montant total retenu sur la session, en euros
+--
+-- Session en cours : les nombres de députés par palier sont provisoires et
+-- retenues_total vaut 0 (retenue déduite seulement en fin de session).
 -- ============================================================
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_assemblee_remuneration_sessions AS
