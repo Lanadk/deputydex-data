@@ -48,7 +48,7 @@ SELECT
     SUM(scrutins_jour)::bigint                                                              AS scrutins,
     SUM(votes_personnels)::bigint                                                           AS votes_personnels,
     SUM(votes_par_delegation)::bigint                                                       AS votes_par_delegation,
-    ROUND(100.0 * SUM(votes_personnels) / NULLIF(SUM(scrutins_jour), 0), 1)                 AS taux_participation_scrutins,
+    ROUND(100.0 * SUM(votes_personnels) / NULLIF(SUM(scrutins_jour - non_votants_statutaires), 0), 1)                 AS taux_participation_scrutins,
     SUM(prises_de_parole)::int                                                              AS prises_de_parole,
     SUM(interruptions)::int                                                                 AS interruptions,
     COUNT(*) FILTER (WHERE present AND NOT attendu)::int                                    AS jours_presence_non_attendus,

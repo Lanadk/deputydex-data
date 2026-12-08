@@ -19,8 +19,11 @@ INSERT INTO acteurs_groupes (acteur_uid, groupe_id, groupe_legislature, date_deb
 -- Étape 1 : Extraction des mandats GP depuis la table mandats
 -- DISTINCT ON (acteur_uid, organe_uid, date_debut) : on garde une seule
 -- ligne par combinaison acteur + groupe + date_debut.
--- Le ORDER BY avec date_fin NULLS LAST permet de prioriser les lignes
--- avec date_fin NULL (groupe encore actif) sur celles avec une date_fin.
+-- Le ORDER BY date_fin DESC NULLS FIRST garde la ligne qui va le plus
+-- loin : date_fin NULL (groupe encore actif) d'abord, sinon la sortie la
+-- plus tardive. Cas réel : un président de groupe a deux mandats GP de
+-- même date d'entrée, « Président » (clos quand il quitte la présidence)
+-- et « Membre » (toujours en cours) — c'est l'appartenance qui compte.
 WITH mandats_gp AS (
     SELECT DISTINCT ON (acteur_uid, organe_uid, date_debut)
         acteur_uid,
@@ -34,7 +37,7 @@ WITH mandats_gp AS (
     WHERE type_organe = 'GP'
       -- Filtre uniquement les législatures configurées dans param_legislatures
       AND legislature IN (SELECT number FROM param_legislatures)
-    ORDER BY acteur_uid, organe_uid, date_debut, date_fin NULLS LAST
+    ORDER BY acteur_uid, organe_uid, date_debut, date_fin DESC NULLS FIRST
 )
 SELECT * FROM mandats_gp
 -- Étape 2 : Upsert — si la combinaison (acteur, groupe, date_debut)

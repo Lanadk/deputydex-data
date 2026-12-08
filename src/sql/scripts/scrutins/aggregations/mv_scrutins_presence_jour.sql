@@ -28,6 +28,10 @@
 --   - votes_par_delegation : votes pour / contre / abstention par délégation, hors censure
 --   - votes_censure        : votes personnels sur une motion de censure
 --   - non_votants          : positions « non votant »
+--   - non_votants_statutaires : non-votants qui ne pouvaient pas voter (MG membre du
+--                            Gouvernement, PAN présidence de l'Assemblée, PSE présidence
+--                            de séance), hors censure : retirés du dénominateur de la
+--                            participation
 -- ============================================================
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS mv_scrutins_presence_jour AS
@@ -44,7 +48,10 @@ SELECT
     COUNT(*) FILTER (WHERE vd.position IN ('pour', 'contre', 'abstention')
                         AND vd.par_delegation IS NOT TRUE
                         AND s.type_scrutin_code = 'MOC')::int                                    AS votes_censure,
-    COUNT(*) FILTER (WHERE vd.position = 'non_votant')::int                                      AS non_votants
+    COUNT(*) FILTER (WHERE vd.position = 'non_votant')::int                                      AS non_votants,
+    COUNT(*) FILTER (WHERE vd.position = 'non_votant'
+                        AND vd.cause_position IN ('MG', 'PAN', 'PSE')
+                        AND s.type_scrutin_code IS DISTINCT FROM 'MOC')::int                     AS non_votants_statutaires
 FROM votes_deputes vd
          JOIN scrutins s
               ON s.uid = vd.scrutin_uid
