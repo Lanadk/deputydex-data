@@ -5,9 +5,9 @@ import { createTestPool } from '../../../_common/infrastructure/db/test-helpers/
 import { aggregationScriptsDir } from '../domainAggregation';
 
 // agg_groupes_stats_proximite_votes_legislature / _mensuelle : position d'un
-// groupe recalculÃ©e depuis les dÃ©comptes ; Ã©galitÃ©s, groupes sans vote exprimÃ©
-// et motions de censure exclus ; aucun seuil de votants.
-// LÃ©gislature fictive 92, janvier et fÃ©vrier 2001.
+// groupe recalculée depuis les décomptes ; égalités, groupes sans vote exprimé,
+// motions de censure et Congrès exclus ; aucun seuil de votants.
+// Législature fictive 92, janvier et février 2001.
 const LEG = 92;
 const GA = 'PO_IT_PX_A';
 const GB = 'PO_IT_PX_B';
@@ -34,8 +34,8 @@ describe('agg_groupes_stats_proximite_votes (integration)', () => {
             `INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, row_hash, legislature_snapshot) VALUES ($1, $2, $3, $4, $5)`,
             [uid, date, type, h(uid), LEG]);
 
-    // DÃ©compte du groupe, et position publiÃ©e par l'AN, volontairement fausse
-    // (Â« pour Â» partout, comme quand aucun membre ne vote) : la vue doit l'ignorer.
+    // Décompte du groupe, et position publiée par l'AN, volontairement fausse
+    // (« pour » partout, comme quand aucun membre ne vote) : la vue doit l'ignorer.
     const decompte = async (scrutinUid: string, groupe: string, pour: number, contre: number, abstentions: number) => {
         await pool.query(
             `INSERT INTO scrutins_groupes_agregats (scrutin_uid, groupe_id, groupe_legislature, pour, contre, abstentions, non_votants, non_votants_volontaires, row_hash, legislature_snapshot)
@@ -61,12 +61,12 @@ describe('agg_groupes_stats_proximite_votes (integration)', () => {
         await decompte('VT_IT_PX_1', GA, 10, 2, 0);
         await decompte('VT_IT_PX_1', GB, 8, 1, 0);
         await decompte('VT_IT_PX_1', GC, 0, 5, 0);
-        // 2 (janvier) : A pour sur un seul vote (aucun seuil), B contre, C sans vote exprimÃ©.
+        // 2 (janvier) : A pour sur un seul vote (aucun seuil), B contre, C sans vote exprimé.
         await scrutin('VT_IT_PX_2', '2001-01-10');
         await decompte('VT_IT_PX_2', GA, 1, 0, 0);
         await decompte('VT_IT_PX_2', GB, 0, 3, 1);
         await decompte('VT_IT_PX_2', GC, 0, 0, 0);
-        // 3 (janvier) : A Ã  Ã©galitÃ© (pas de position), B et C abstention.
+        // 3 (janvier) : A à égalité (pas de position), B et C abstention.
         await scrutin('VT_IT_PX_3', '2001-01-15');
         await decompte('VT_IT_PX_3', GA, 2, 2, 0);
         await decompte('VT_IT_PX_3', GB, 0, 0, 4);
@@ -75,12 +75,12 @@ describe('agg_groupes_stats_proximite_votes (integration)', () => {
         await scrutin('VT_IT_PX_4', '2001-01-20', 'MOC');
         await decompte('VT_IT_PX_4', GA, 5, 0, 0);
         await decompte('VT_IT_PX_4', GB, 3, 0, 0);
-        // 5 (fÃ©vrier) : A contre (2 pour, 13 contre), B contre, C pour.
+        // 5 (février) : A contre (2 pour, 13 contre), B contre, C pour.
         await scrutin('VT_IT_PX_5', '2001-02-07');
         await decompte('VT_IT_PX_5', GA, 2, 13, 0);
         await decompte('VT_IT_PX_5', GB, 0, 4, 0);
         await decompte('VT_IT_PX_5', GC, 4, 0, 0);
-        // 6 (fÃ©vrier) : CongrÃ¨s, exclu.
+        // 6 (février) : Congrès, exclu.
         await scrutin('VT_IT_PX_6', '2001-02-12', 'SSG');
         await decompte('VT_IT_PX_6', GA, 6, 0, 0);
         await decompte('VT_IT_PX_6', GC, 3, 0, 0);
@@ -94,7 +94,7 @@ describe('agg_groupes_stats_proximite_votes (integration)', () => {
         await pool.end();
     });
 
-    it('lÃ©gislature : positions recalculÃ©es, Ã©galitÃ©s, groupes muets, censures et Congrès exclus', async () => {
+    it('législature : positions recalculées, égalités, groupes muets, censures et Congr�s exclus', async () => {
         const rows = (await pool.query(
             `SELECT groupe_a_code a, groupe_b_code b, nb_scrutins_communs::int communs, nb_scrutins_alignes::int alignes, taux_proximite::float taux
              FROM agg_groupes_stats_proximite_votes_legislature WHERE legislature = $1 ORDER BY 1, 2`, [LEG])).rows;
@@ -108,7 +108,7 @@ describe('agg_groupes_stats_proximite_votes (integration)', () => {
         ]);
     });
 
-    it('mensuelle : dÃ©coupage par mois, la somme redonne la lÃ©gislature', async () => {
+    it('mensuelle : découpage par mois, la somme redonne la législature', async () => {
         const rows = (await pool.query(
             `SELECT to_char(mois, 'YYYY-MM') mois, groupe_a_code a, groupe_b_code b,
                     nb_scrutins_communs::int communs, nb_scrutins_alignes::int alignes, taux_proximite::float taux
