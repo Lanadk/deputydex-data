@@ -13,10 +13,13 @@ import { VIEWS } from './aggregation-oneshot';
 const LEG = 95;
 const G = 'PO_IT_RM_G';
 const BUREAU = 'PO_IT_RM_BUR';
+const APUREMENT = 'PO_IT_RM_COMP';
 const D1 = 'PA_IT_RM_1';
 const D2 = 'PA_IT_RM_2';
 const D3 = 'PA_IT_RM_3';
-const DEPUTES = [D1, D2, D3];
+// D4 : en mandat dans la session en cours (dates relatives à aujourd'hui).
+const D4 = 'PA_IT_RM_4';
+const DEPUTES = [D1, D2, D3, D4];
 const REFERENTIEL = path.resolve(__dirname, '../../../../sql/scripts/institutions/referentials/ref_indemnites_parlementaires.sql');
 
 describe('domaine remuneration (integration)', () => {
@@ -33,12 +36,12 @@ describe('domaine remuneration (integration)', () => {
         await pool.query(`DELETE FROM ref_groupes WHERE groupe_id = $1`, [G]);
         await pool.query(`DELETE FROM groupes_parlementaires WHERE id = $1`, [G]);
         await pool.query(`DELETE FROM mandats WHERE uid LIKE 'PM_IT_RM%'`);
-        await pool.query(`DELETE FROM organes WHERE uid = $1`, [BUREAU]);
+        await pool.query(`DELETE FROM organes WHERE uid = ANY($1)`, [[BUREAU, APUREMENT]]);
         await pool.query(`DELETE FROM deputes WHERE id = ANY($1)`, [DEPUTES]);
         await pool.query(`DELETE FROM acteurs WHERE uid = ANY($1)`, [DEPUTES]);
     }
 
-    const mandat = (uid: string, acteur: string, typeOrgane: string, qualite: string, organe: string, debut: string, fin: string) =>
+    const mandat = (uid: string, acteur: string, typeOrgane: string, qualite: string, organe: string, debut: string, fin: string | null) =>
         pool.query(
             `INSERT INTO mandats (uid, acteur_uid, legislature, type_organe, date_debut, date_fin, mandature_date_prise_fonction,
                                   preseance, nomin_principale, code_qualite, lib_qualite, lib_qualite_sex, organe_uid,
@@ -65,6 +68,8 @@ describe('domaine remuneration (integration)', () => {
         await pool.query(`INSERT INTO ref_groupes (groupe_id, groupe_legislature, code, libelle) VALUES ($1, $2, 'GRM', 'Groupe RM')`, [G, LEG]);
         await pool.query(`INSERT INTO organes (uid, code_type, libelle_abrev, row_hash, legislature_snapshot) VALUES ($1, 'BUREAU', 'BURAN', $2, $3)`,
             [BUREAU, h(BUREAU), LEG]);
+        await pool.query(`INSERT INTO organes (uid, code_type, libelle_abrev, row_hash, legislature_snapshot) VALUES ($1, 'COMNL', 'COMP', $2, $3)`,
+            [APUREMENT, h(APUREMENT), LEG]);
         for (const d of DEPUTES) {
             await pool.query(`INSERT INTO acteurs (uid, row_hash, legislature_snapshot) VALUES ($1, $2, $3)`, [d, h(d), LEG]);
             await pool.query(`INSERT INTO deputes (id, row_hash, legislature_snapshot) VALUES ($1, $2, $3)`, [d, h(`d-${d}`), LEG]);
@@ -77,6 +82,8 @@ describe('domaine remuneration (integration)', () => {
         await mandat('PM_IT_RM_2', D2, 'ASSEMBLEE', 'membre', 'PO_IT_RM_AN', '2025-01-16', '2025-02-28');
         await mandat('PM_IT_RM_3', D3, 'ASSEMBLEE', 'membre', 'PO_IT_RM_AN', '2025-01-01', '2025-02-28');
         await mandat('PM_IT_RM_Q', D1, 'BUREAU', 'Questeur', BUREAU, '2025-02-01', '2025-02-28');
+        // D3 : président de la commission d'apurement des comptes en janvier (fiche n° 7 : 931,76 €).
+        await mandat('PM_IT_RM_A', D3, 'COMNL', 'Président', APUREMENT, '2025-01-01', '2025-01-31');
 
         // Trois scrutins solennels et une motion de censure (session 2024-2025).
         await scrutin('VT_IT_RM_1', '2025-01-20', 'SPS');
@@ -97,6 +104,15 @@ describe('domaine remuneration (integration)', () => {
         await scrutin('VT_IT_RM_O2', '2025-02-06', 'SPO');
         await scrutin('VT_IT_RM_O3', '2025-02-11', 'SPO');
         for (const s of ['VT_IT_RM_O1', 'VT_IT_RM_O2', 'VT_IT_RM_O3']) await vote(s, D2, 'pour');
+
+        // D4 : depuis le début de la session en cours, n'a pas voté l'unique scrutin
+        // solennel (aujourd'hui) : palier provisoire de 2/3, rien de déduit.
+        const { rows: [auj] } = await pool.query(
+            `SELECT CURRENT_DATE::text AS jour,
+                    make_date(CASE WHEN EXTRACT(MONTH FROM CURRENT_DATE) >= 10 THEN EXTRACT(YEAR FROM CURRENT_DATE)::int
+                                   ELSE EXTRACT(YEAR FROM CURRENT_DATE)::int - 1 END, 10, 1)::text AS session_debut`);
+        await mandat('PM_IT_RM_4', D4, 'ASSEMBLEE', 'membre', 'PO_IT_RM_AN', auj.session_debut, null);
+        await scrutin('VT_IT_RM_C', auj.jour, 'SPS');
 
         for (const vue of VIEWS) await runSqlFile(pool, path.join(aggregationScriptsDir('remuneration'), `${vue}.sql`));
     });
@@ -126,6 +142,23 @@ describe('domaine remuneration (integration)', () => {
     it('mois complet : barème, indemnité spéciale de questeur', async () => {
         expect(await mois(D1, '2025-01-01')).toEqual({ jours_mandat: 31, indemnite_fonction: 1527.48, indemnites_speciales: 0, retenue_scrutins: 0, brut: 7637.39 });
         expect(await mois(D1, '2025-02-01')).toEqual({ jours_mandat: 28, indemnite_fonction: 1527.48, indemnites_speciales: 5300.36, retenue_scrutins: 0, brut: 12937.75 });
+    });
+
+    it('session en cours : palier provisoire, retenue déduite seulement en fin de session', async () => {
+        expect(await session(D4)).toEqual([{ scrutins_solennels: 1, participations: 0, taux_participation: 0, fraction_retenue: expect.closeTo(2 / 3, 6) }]);
+        const { rows: [s] } = await pool.query(
+            `SELECT session_en_cours, fraction_retenue::float, retenue_scrutins::float FROM agg_deputes_remuneration_sessions
+             WHERE depute_uid = $1 AND legislature = $2`, [D4, LEG]);
+        expect(s).toEqual({ session_en_cours: true, fraction_retenue: expect.closeTo(2 / 3, 6), retenue_scrutins: 0 });
+        const { rows: [d] } = await pool.query(
+            `SELECT retenues_total::float, retenue_mensuelle::float, sessions_avec_retenue FROM agg_deputes_remuneration
+             WHERE depute_uid = $1 AND legislature = $2`, [D4, LEG]);
+        expect(d).toEqual({ retenues_total: 0, retenue_mensuelle: 0, sessions_avec_retenue: 0 });
+    });
+
+    it('président de la commission d\'apurement des comptes : indemnité spéciale d\'un président de commission', async () => {
+        expect(await mois(D3, '2025-01-01')).toEqual({ jours_mandat: 31, indemnite_fonction: 1527.48, indemnites_speciales: 931.76, retenue_scrutins: 0, brut: 8569.15 });
+        expect((await mois(D3, '2025-02-01')).indemnites_speciales).toBe(0);
     });
 
     it('retenue de deux tiers de l\'indemnité de fonction ; mois partiel proratisé', async () => {
@@ -160,6 +193,8 @@ describe('domaine remuneration (integration)', () => {
             { depute_uid: D1, votes: 6, participations: 3, reel: 0, simule: expect.closeTo(1 / 3, 6), retenue_simulee: expect.closeTo(fonction / 3, 0), perimetre_seuil: false },
             { depute_uid: D2, votes: 6, participations: 4, reel: expect.closeTo(2 / 3, 6), simule: 0, retenue_simulee: 0, perimetre_seuil: false },
             { depute_uid: D3, votes: 6, participations: 2, reel: 0, simule: expect.closeTo(2 / 3, 6), retenue_simulee: expect.closeTo(fonction * 2 / 3, 0), perimetre_seuil: false },
+            // Session en cours : paliers provisoires, montant simulé nul comme le réel.
+            { depute_uid: D4, votes: 1, participations: 0, reel: expect.closeTo(2 / 3, 6), simule: expect.closeTo(2 / 3, 6), retenue_simulee: 0, perimetre_seuil: false },
         ]);
     });
 
@@ -173,6 +208,7 @@ describe('domaine remuneration (integration)', () => {
     it('groupe : députés passés par le groupe, dont un avec retenue', async () => {
         const { rows: [g] } = await pool.query(
             `SELECT code, nb_deputes, nb_deputes_avec_retenue FROM agg_groupes_remuneration WHERE groupe_id = $1 AND legislature = $2`, [G, LEG]);
-        expect(g).toEqual({ code: 'GRM', nb_deputes: 3, nb_deputes_avec_retenue: 1 });
+        // D4 (palier provisoire, rien de déduit) ne compte pas parmi les députés avec retenue.
+        expect(g).toEqual({ code: 'GRM', nb_deputes: 4, nb_deputes_avec_retenue: 1 });
     });
 });

@@ -46,18 +46,18 @@ Ordre de travail : présence, puis rémunération (art. 159), puis votes (partic
 | debats | mv_debats_seances_jours | – | – | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
 | scrutins | mv_scrutins_presence_jour | – | – | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
 | scrutins | mv_scrutins_jours | – | – | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
-| remuneration | mv_deputes_scrutins_solennels_sessions | – | ✔ | — |
-| remuneration | agg_assemblee_remuneration_seuil | ✔ | ✔ | — |
-| remuneration | mv_deputes_remuneration_jour | – | ✔ | — |
-| remuneration | agg_deputes_remuneration_mensuelle | ✔ | ✔ | — |
-| remuneration | agg_deputes_remuneration_sessions | ✔ | – | — |
-| remuneration | agg_deputes_remuneration | ✔ | ✔ | — |
-| remuneration | agg_groupes_remuneration | ✔ | ✔ | — |
-| remuneration | agg_assemblee_remuneration | ✔ | – | — |
-| remuneration | agg_assemblee_remuneration_sessions | ✔ | – | — |
-| remuneration | mv_deputes_scrutins_sessions | – | ✔ | — |
-| remuneration | agg_deputes_remuneration_simulation | ✔ | ✔ | — |
-| remuneration | agg_assemblee_remuneration_simulation | ✔ | ✔ | — |
+| remuneration | mv_deputes_scrutins_solennels_sessions | – | ✔ | ✅ |
+| remuneration | agg_assemblee_remuneration_seuil | ✔ | ✔ | ✅ |
+| remuneration | mv_deputes_remuneration_jour | – | ✔ | ✅ |
+| remuneration | agg_deputes_remuneration_mensuelle | ✔ | ✔ | ✅ |
+| remuneration | agg_deputes_remuneration_sessions | ✔ | – | ✅ |
+| remuneration | agg_deputes_remuneration | ✔ | ✔ | ✅ |
+| remuneration | agg_groupes_remuneration | ✔ | ✔ | ✅ |
+| remuneration | agg_assemblee_remuneration | ✔ | – | ✅ |
+| remuneration | agg_assemblee_remuneration_sessions | ✔ | – | ✅ |
+| remuneration | mv_deputes_scrutins_sessions | – | ✔ | ✅ |
+| remuneration | agg_deputes_remuneration_simulation | ✔ | ✔ | ✅ |
+| remuneration | agg_assemblee_remuneration_simulation | ✔ | ✔ | ✅ |
 | groups | agg_groupes_stats_cohesion_legislature | ✔ | – | ✅ (2026-09-22, recoupement externe) |
 | groups | agg_groupes_stats_cohesion_mensuelle | ✔ | – | ✅ (2026-09-22, recoupement externe) |
 | groups | agg_groupes_stats_participation_legislature | ✔ | – | ☑️ |
@@ -253,3 +253,114 @@ Observations :
 
 1. (Facultatif) Niveau 4, calendrier : comparer une liste de jours de séance (ex. novembre 2025) avec le site de l'AN ou le JO Débats, depuis un navigateur.
 2. Front : préciser le libellé du taux, par exemple « Présence minimale constatée : part des jours attendus (séance avec vote, ou réunion d'un organe dont le député est membre) où un vote, une prise de parole ou une présence en commission est enregistré. »
+
+---
+
+## Fiche : rémunération estimée (`mv_deputes_remuneration_jour` et sa chaîne)
+
+Statut : ✅ validée (2026-12-08). Niveaux 1 à 4 ✔. Niveau 4 limité au barème : l'AN ne publie pas les retenues individuelles. Deux approximations sont documentées : les bornes de session (règle A) et le cumul de spéciales.
+
+### Question
+
+Combien un député touche-t-il en brut, indemnités spéciales comprises, et a-t-il subi la retenue de l'art. 159 du Règlement pour participation insuffisante aux scrutins ? C'est une **estimation** : les excuses ne sont pas publiées et la retenue de commission (art. 42) n'est pas calculée.
+
+### Chaîne de calcul
+
+```
+ref_indemnites_parlementaires ─┐
+mandats (ASSEMBLEE, BUREAU, COMPER, COMNL, OFFPAR) ─┤
+mv_deputes_scrutins_solennels_sessions (SPS) ──────┴─> mv_deputes_remuneration_jour ─> agg_deputes_remuneration[_mensuelle|_sessions]
+                                                                                    ─> agg_groupes_remuneration, agg_assemblee_remuneration[_sessions]
+mv_deputes_scrutins_solennels_sessions ─> agg_assemblee_remuneration_seuil
+mv_deputes_scrutins_sessions (SPO + SPS) ─> agg_deputes_remuneration_simulation ─> agg_assemblee_remuneration_simulation
+```
+
+### Sources (textes lus le 2026-12-08)
+
+- **Règlement de l'AN, art. 159 al. 4**. Le texte retient trois points :
+  - la délégation de vote, les votes sur les motions de censure et les excuses sont pris en compte ;
+  - le fait d'avoir pris part, pendant une session, à moins des deux tiers des scrutins publics « en application du 3° de l'article 65, ou de l'article 65-1 » entraîne une retenue du tiers de l'indemnité de fonction pour une durée égale à celle de la session ;
+  - la retenue est doublée sous la moitié.
+- **Art. 65 3°** : scrutins de droit (majorité qualifiée constitutionnelle, art. 49 et 50-1 de la Constitution). **Art. 65-1** : votes solennels.
+- **Art. 42 al. 3** : retenue de 25 % par absence en commission le mercredi matin, au-delà de deux par mois. Non calculée.
+- **Constitution, art. 28** : la session ordinaire va du premier jour ouvrable d'octobre au dernier jour ouvrable de juin. Les sessions extraordinaires sont distinctes.
+- **Fiche n° 7 de l'AN, « La situation matérielle du député »**, janvier 2026 : barème et indemnités spéciales.
+
+### Règles et vérification de la définition (niveau 1)
+
+| Règle de la vue | Texte | Résultat |
+|---|---|---|
+| Barème : base 5 931,95, résidence 3 % = 177,96, fonction 25 % de (base + résidence) = 1 527,48, depuis le 01/01/2024 | Fiche 7 | ✔ identique |
+| Spéciales : Président 7 698,50, questeur 5 300,36, vice-président 1 099,79, président de commission permanente, rapporteur général (Finances, Affaires sociales) et président de l'OPECST 931,76, secrétaire du Bureau 733,19 | Fiche 7 | ✔ identique |
+| Président de la commission spéciale d'apurement des comptes : 931,76 | Fiche 7 | ❌ → ✔ corrigé le 2026-12-08 (organe `COMNL` / `COMP`, 3 présidents : Dalloz L16, Chenu et Bilde L17) |
+| Seuils : retenue d'⅓ sous ⅔, de ⅔ sous ½ ; pile ⅔ = pas de retenue | art. 159 « moins des deux tiers », « moins de la moitié » | ✔ |
+| Délégations comptées comme participation | « compte tenu des cas où la délégation de vote a été donnée » | ✔ |
+| Motions de censure (`MOC`) exclues | « compte tenu… des votes sur les motions de censure » | ✔ |
+| Scrutins comptés : `SPS` seuls | art. 65 3° + 65-1 | ✔ Les votes art. 49 al. 1 et 50-1 sont codés `SPS` dans l'open data (5 en L16–L17 : déclarations du Gouvernement et la DPG Bayrou du 08/09/2025). Aucun scrutin à majorité qualifiée hors `SPS` / `SSG` / `MOC` n'a été trouvé. |
+| Non-votants MG / PAN / PSE retirés du dénominateur | excuse de droit (ne peuvent pas voter) | ✔ |
+| Session = 1er octobre → 30 septembre | art. 159 « pendant une session… durée égale à celle de la session » | ⚠️ approximation assumée : les sessions extraordinaires de l'été sont rattachées à la session ordinaire qui précède (règle A) |
+| Retenue déduite seulement une fois la session terminée | « pour une durée égale à celle de la session » : le palier n'est connu qu'en fin de session | ✔ depuis le 2026-12-08 (règle B) |
+| Cumul de deux indemnités spéciales (somme) | non précisé par la fiche 7 | ⚠️ 1 cas sur la base (OPECST + secrétaire du Bureau, 49 jours en L17) |
+| Retenue art. 42 (commission), sanctions art. 73, excuses écrites | non publiés dans l'open data | hors champ, documenté dans la vue : la retenue est une estimation maximale |
+
+### Tests (niveau 2)
+
+`remuneration.it.spec.ts` contient 10 tests. Tous passent le 2026-12-08. Ils couvrent :
+
+- le palier sur les seuls `SPS`, avec la motion de censure exclue et le cas pile ⅔ ;
+- un mois complet au barème ;
+- le questeur ;
+- le président d'apurement (test ajouté le 2026-12-08) ;
+- la session en cours : palier provisoire, rien de déduit (test ajouté le 2026-12-08) ;
+- la retenue de ⅔ ;
+- le mois partiel proratisé ;
+- la synthèse par député ;
+- le seuil ;
+- la simulation et sa synthèse ;
+- le groupe.
+
+Pas de test direct pour `agg_assemblee_remuneration` et `agg_assemblee_remuneration_sessions` : ces deux vues sont couvertes par les invariants ci-dessous.
+
+### Contrôles sur la base (niveau 3, 2026-12-08)
+
+Script : `check_remu.js` (scratchpad de la session).
+
+| Invariant | Résultat |
+|---|---|
+| Mois complet L17 (nov. 2026) = barème | ✔ 572 députés à 5 931,95 / 177,96 / 1 527,48 |
+| Indemnité spéciale sur un mois complet, par fonction | ✔ montants de la fiche 7 |
+| Retenue d'un jour entre 0 et l'indemnité de fonction du jour, égale à la fraction × l'indemnité de fonction (sessions terminées) | ✔ 0 écart |
+| Session en cours : aucune retenue déduite | ✔ 0 jour |
+| Fraction ⇔ taux (< ½ → ⅔ ; [½, ⅔[ → ⅓ ; sinon 0) ; participations ≤ votes possibles | ✔ 0 écart |
+| Σ mensuelle = total député ; Σ sessions = retenues du député | ✔ écart ≤ 0,05 € (arrondis) |
+| Σ députés = assemblée ; Σ sessions députés = assemblée sessions | ✔ |
+| Σ groupes ≤ assemblée | ✔ L16 : 589 jours hors groupe, L17 : 695 (arrivée avant l'inscription à un groupe) |
+| Seuil : Σ cas = cas de la législature = cas de la simulation ; écart < 0 ⇔ retenue | ✔ L16 : 1 137 cas, dont 62 retenues ; L17 : 1 178 cas, dont 16 |
+| Pas de jour compté deux fois | ✔ |
+| Début de mandat | ✔ l'AN date la prise de fonction au lendemain de l'élection (L17 : 08/07/2024, ou 01/07 pour les élus du 1er tour) |
+
+Retenues L17, sessions terminées :
+
+- 2024-2025 : 30 SPS, 12 retenues dont 4 de ⅔ ;
+- 2025-2026 : 42 SPS, 8 retenues dont 1 de ⅔.
+
+Session en cours 2026-2027 : 7 SPS, 117 paliers provisoires dont 19 de ⅔, rien de déduit (règle B).
+
+### Recoupement (niveau 4, 2026-12-08)
+
+- Barème et indemnités spéciales : identiques au centime à la fiche n° 7 de l'AN (janvier 2026).
+- Décomptes de scrutins (base des retenues) : déjà recoupés avec le site de l'AN dans la fiche présence (scrutins 3709 et 10363).
+- Retenues individuelles : l'AN ne les publie pas, aucun recoupement possible. Le chiffre reste une estimation maximale.
+
+### Règles retenues (2026-12-08)
+
+- **A. Bornes de session : approximation gardée et documentée.** Une session va du 1er octobre au 30 septembre. Les sessions extraordinaires de l'été sont rattachées à la session ordinaire qui précède. Exemple : la DPG du 08/09/2025 compte dans la session 2024-2025.
+  - Au sens strict, chaque session extraordinaire est une session distincte, avec son propre seuil.
+  - Leurs bornes (décrets de convocation) ne sont pas dans l'open data.
+  - L'approximation est écrite dans l'en-tête de `mv_deputes_scrutins_solennels_sessions`.
+- **B. Retenue déduite seulement en fin de session.** Pendant la session, le palier est calculé (`fraction_retenue`, avec `session_en_cours = true`) mais rien n'est déduit :
+  - `retenue_scrutins` vaut 0 dans `mv_deputes_remuneration_jour` et dans les vues qui en dépendent ;
+  - `sessions_avec_retenue` et `nb_deputes_avec_retenue[_simulee]` ne comptent que les sessions terminées ;
+  - `retenue_simulee` vaut 0 sur la session en cours.
+
+  Le 2026-12-08, sur la session 2026-2027 (7 SPS), 117 paliers provisoires, dont 19 de ⅔, et 0 € déduit. Test : « session en cours » dans `remuneration.it.spec.ts`. Invariant : aucune retenue déduite sur la session en cours.

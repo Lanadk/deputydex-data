@@ -1,3 +1,4 @@
+-- OK VALIDE (2026-12-08, fixtures remuneration.it.spec.ts + invariants sur la base + barème fiche n° 7 AN, voir aggregat/VALIDATION.md)
 -- ============================================================
 -- VIEW : agg_assemblee_remuneration_simulation
 -- ============================================================
@@ -8,8 +9,8 @@
 -- Deux périmètres :
 --   - Cas (député × session) : perimetre_seuil de agg_deputes_remuneration_simulation
 --     (sessions terminées, au moins 10 votes solennels). Base des parts et des nuages de points.
---   - Montants et députés concernés : toutes les sessions de la législature,
---     session en cours comprise (provisoire), comme agg_assemblee_remuneration.
+--   - Montants et députés concernés : sessions terminées de la législature
+--     (la retenue n'est déduite qu'en fin de session, réelle comme simulée).
 --
 -- Colonnes :
 --   - legislature
@@ -37,8 +38,8 @@ WITH cas AS (
 ),
      montants AS (
          SELECT s.legislature,
-                COUNT(DISTINCT s.depute_uid) FILTER (WHERE s.fraction_retenue > 0)          AS nb_deputes_avec_retenue,
-                COUNT(DISTINCT s.depute_uid) FILTER (WHERE s.fraction_retenue_simulee > 0)  AS nb_deputes_avec_retenue_simulee,
+                COUNT(DISTINCT s.depute_uid) FILTER (WHERE s.fraction_retenue > 0 AND NOT s.session_en_cours)         AS nb_deputes_avec_retenue,
+                COUNT(DISTINCT s.depute_uid) FILTER (WHERE s.fraction_retenue_simulee > 0 AND NOT s.session_en_cours) AS nb_deputes_avec_retenue_simulee,
                 ROUND(SUM(s.retenue_scrutins), 2)                                           AS retenues_total,
                 ROUND(SUM(s.retenue_simulee), 2)                                            AS retenues_simulees_total
          FROM agg_deputes_remuneration_simulation s

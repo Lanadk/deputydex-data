@@ -1,3 +1,4 @@
+-- OK VALIDE (2026-12-08, fixtures remuneration.it.spec.ts + invariants sur la base + barème fiche n° 7 AN, voir aggregat/VALIDATION.md)
 -- ============================================================
 -- VIEW : mv_deputes_scrutins_solennels_sessions
 -- ============================================================
@@ -14,7 +15,10 @@
 --     autres députés passeraient pour absents.
 --   - Session : du 1er octobre au 30 septembre (session ordinaire et sessions
 --     extraordinaires de l'été qui la suivent). Une session à cheval sur deux
---     législatures a une ligne par législature.
+--     législatures a une ligne par législature. Approximation assumée
+--     (décision du 2026-12-08) : au sens de l'art. 159, chaque session
+--     extraordinaire est une session distincte, mais ses bornes (décrets de
+--     convocation) ne figurent pas dans l'open data.
 --   - Scrutins comptés : ceux tenus pendant le mandat du député (mandat
 --     ASSEMBLEE, prise de fonction → fin de mandat).
 --   - Participation : pour, contre ou abstention, délégations comprises (la
@@ -24,7 +28,9 @@
 --     voter, retirés du dénominateur.
 --   - Les autres excuses légales (maladie, mission…) ne figurent pas dans
 --     l'open data : la retenue est une estimation maximale.
---   - Session en cours : calculée sur les scrutins tenus à ce jour.
+--   - Session en cours : calculée sur les scrutins tenus à ce jour ; palier
+--     provisoire, déduit des montants (mv_deputes_remuneration_jour) seulement
+--     à la fin de la session.
 --
 -- Colonnes :
 --   - depute_uid, legislature, session_debut (1er octobre), session_libelle
