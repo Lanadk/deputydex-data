@@ -19,10 +19,14 @@ const LEG_PRECEDENTE = 98;
 // Législature fictive 97, en 1999 : un seul député, D, nommé au Gouvernement en
 // cours de mandat — à part pour ne rien changer aux totaux des législatures 98 / 99.
 const LEG_MINISTRE = 97;
+// Législature fictive 96, en 1998 : un seul député, E, et des motions de censure
+// (règle 11) — à part, comme D.
+const LEG_CENSURE = 96;
 const A = 'PA_IT_PRES_A';
 const B = 'PA_IT_PRES_B';
 const C = 'PA_IT_PRES_C';
 const D = 'PA_IT_PRES_D';
+const E = 'PA_IT_PRES_E';
 const G1 = 'PO_IT_PRES_G1';
 const G2 = 'PO_IT_PRES_G2';
 const COM = 'PO_IT_PRES_COM';
@@ -45,9 +49,9 @@ describe('présence : briques par source → mv_deputes_presence_jour → taux (
         await pool.query(`DELETE FROM reunions WHERE uid LIKE 'RU_IT_PRES%'`);
         await pool.query(`DELETE FROM votes_deputes WHERE scrutin_uid LIKE 'VT_IT_PRES%'`);
         await pool.query(`DELETE FROM scrutins WHERE uid LIKE 'VT_IT_PRES%'`);
-        await pool.query(`DELETE FROM deputes WHERE id IN ($1, $2, $3, $4)`, [A, B, C, D]);
+        await pool.query(`DELETE FROM deputes WHERE id IN ($1, $2, $3, $4, $5)`, [A, B, C, D, E]);
         await pool.query(`DELETE FROM mandats WHERE uid LIKE 'PM_IT_PRES%'`);
-        await pool.query(`DELETE FROM acteurs WHERE uid IN ($1, $2, $3, $4)`, [A, B, C, D]);
+        await pool.query(`DELETE FROM acteurs WHERE uid IN ($1, $2, $3, $4, $5)`, [A, B, C, D, E]);
     }
 
     const mandat = (uid: string, acteur: string, type: string, organe: string, debut: string, fin: string | null, leg = LEG) =>
@@ -69,9 +73,9 @@ describe('présence : briques par source → mv_deputes_presence_jour → taux (
             `INSERT INTO reunions_participants (reunion_uid, acteur_uid, presence, row_hash, legislature_snapshot)
              VALUES ($1, $2, $3, $4, $5)`, [reunionUid, acteur, presence, h(`${reunionUid}-${acteur}`), LEG]);
 
-    const scrutin = (uid: string, date: string, leg = LEG) =>
-        pool.query(`INSERT INTO scrutins (uid, date_scrutin, row_hash, legislature_snapshot) VALUES ($1, $2, $3, $4)`,
-            [uid, date, h(uid), leg]);
+    const scrutin = (uid: string, date: string, leg = LEG, type: string | null = null) =>
+        pool.query(`INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, row_hash, legislature_snapshot) VALUES ($1, $2, $3, $4, $5)`,
+            [uid, date, type, h(uid), leg]);
 
     const vote = (scrutinUid: string, acteur: string, delegation: boolean, leg = LEG) =>
         pool.query(
@@ -155,6 +159,23 @@ describe('présence : briques par source → mv_deputes_presence_jour → taux (
         await scrutin('VT_IT_PRES_97A', '1999-01-07', LEG_MINISTRE);
         await scrutin('VT_IT_PRES_97B', '1999-01-20', LEG_MINISTRE);
 
+        // E (législature 96) : député en janvier 1998. Une motion de censure n'enregistre que
+        // les « pour » : elle ne rend pas la séance observable et sort de la participation,
+        // mais la voter reste une présence.
+        //   - le 6 : un scrutin ordinaire et une censure, il vote aux deux ;
+        //   - le 13 : une censure seule, il la vote (présent, non attendu) ;
+        //   - le 14 : une censure seule, il ne la vote pas (séance tenue, non attendu).
+        await pool.query(`INSERT INTO acteurs (uid, row_hash, legislature_snapshot) VALUES ($1, $2, $3)`, [E, h(E), LEG_CENSURE]);
+        await pool.query(`INSERT INTO deputes (id, row_hash, legislature_snapshot) VALUES ($1, $2, $3)`, [E, h(`d-${E}`), LEG_CENSURE]);
+        await mandat('PM_IT_PRES_E_AN', E, 'ASSEMBLEE', 'PO_IT_PRES_AN96', '1998-01-01', '1998-01-31', LEG_CENSURE);
+        await scrutin('VT_IT_PRES_96_SPO', '1998-01-06', LEG_CENSURE, 'SPO');
+        await scrutin('VT_IT_PRES_96_MOC1', '1998-01-06', LEG_CENSURE, 'MOC');
+        await scrutin('VT_IT_PRES_96_MOC2', '1998-01-13', LEG_CENSURE, 'MOC');
+        await scrutin('VT_IT_PRES_96_MOC3', '1998-01-14', LEG_CENSURE, 'MOC');
+        await vote('VT_IT_PRES_96_SPO', E, false, LEG_CENSURE);
+        await vote('VT_IT_PRES_96_MOC1', E, false, LEG_CENSURE);
+        await vote('VT_IT_PRES_96_MOC2', E, false, LEG_CENSURE);
+
         for (const [domain, views] of CHAINE) {
             for (const view of views) await runSqlFile(pool, path.join(aggregationScriptsDir(domain), `${view}.sql`));
         }
@@ -193,6 +214,26 @@ describe('présence : briques par source → mv_deputes_presence_jour → taux (
         const { rows } = await pool.query(
             `SELECT jours_attendus, scrutins FROM agg_deputes_presence WHERE acteur_uid = $1 AND legislature = $2`, [D, LEG_MINISTRE]);
         expect(rows).toEqual([{ jours_attendus: 1, scrutins: 1 }]);
+    });
+
+    it('motion de censure : ne rend pas la séance observable, hors participation, mais la voter est une présence', async () => {
+        const jours = (await pool.query(
+            `SELECT to_char(jour, 'MM-DD') AS jour, jour_seance, seance_observable, attendu, present, present_seance,
+                    scrutins_jour, votes_personnels, votes_censure
+             FROM mv_deputes_presence_jour WHERE acteur_uid = $1 ORDER BY jour`, [E])).rows;
+        expect(jours).toEqual([
+            { jour: '01-06', jour_seance: true, seance_observable: true, attendu: true, present: true, present_seance: true, scrutins_jour: 1, votes_personnels: 1, votes_censure: 1 },
+            { jour: '01-13', jour_seance: true, seance_observable: false, attendu: false, present: true, present_seance: true, scrutins_jour: 0, votes_personnels: 0, votes_censure: 1 },
+            { jour: '01-14', jour_seance: true, seance_observable: false, attendu: false, present: false, present_seance: false, scrutins_jour: 0, votes_personnels: 0, votes_censure: 0 },
+        ]);
+
+        const { rows } = await pool.query(
+            `SELECT jours_attendus, jours_presents, scrutins, votes_personnels, taux_participation_scrutins::float,
+                    jours_presence_non_attendus, jours_vote
+             FROM agg_deputes_presence WHERE acteur_uid = $1 AND legislature = $2`, [E, LEG_CENSURE]);
+        // Participation : 1 vote sur 1 scrutin (la censure du 6 n'est ni au numérateur ni au dénominateur).
+        expect(rows).toEqual([{ jours_attendus: 1, jours_presents: 1, scrutins: 1, votes_personnels: 1,
+            taux_participation_scrutins: 100, jours_presence_non_attendus: 1, jours_vote: 2 }]);
     });
 
     it('agg_deputes_presence : taux global, séance, commission, scrutins', async () => {

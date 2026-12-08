@@ -34,9 +34,9 @@ source, puis à consolider**, en gardant chaque étape lisible et vérifiable.
 |---|---|
 | Période de mandat | mandats `ASSEMBLEE` (prise de fonction → fin de mandat). Un député devenu ministre n'est plus attendu. |
 | Jour de séance | une séance publique s'est **réellement tenue** : compte rendu publié ou au moins un scrutin public (pas l'agenda). |
-| Séance observable | jour de séance **avec au moins un scrutin public**. |
+| Séance observable | jour de séance **avec au moins un scrutin public** autre qu'une motion de censure. |
 | Jour attendu | séance observable pendant le mandat, **ou** convocation (membre de l'organe à cette date, d'après `mandats`) à une réunion à liste de présence. |
-| Présent en séance | au moins un vote **personnel** (pour / contre / abstention, **hors délégation**), une prise de parole, une interruption ou une présidence de séance. |
+| Présent en séance | au moins un vote **personnel** (pour / contre / abstention, **hors délégation**, censures comprises), une prise de parole, une interruption ou une présidence de séance. |
 | Présent en commission | noté présent à une réunion confirmée et déjà tenue (membre ou non). |
 | Jour présent | présent en séance ou en commission. |
 | **Taux de présence** | jours présents ÷ jours attendus. |
@@ -47,7 +47,7 @@ Composantes publiées à côté du taux principal (mêmes colonnes dans toutes l
 
 - `taux_presence_seance` : jours de séance observables où il est présent en séance ;
 - `taux_presence_commission` / `taux_excuses_commission` : présences / excuses parmi ses convocations ;
-- `taux_participation_scrutins` : votes personnels parmi les scrutins publics de ses jours de mandat ;
+- `taux_participation_scrutins` : votes personnels parmi les scrutins publics de ses jours de mandat, motions de censure exclues ;
 - `jours_presence_non_attendus` : présences un jour où il n'était pas attendu (prise de parole un jour sans
   scrutin, réunion d'un organe dont il n'est pas membre) — non comptées dans le taux ;
 - `effectif_moyen` (groupes, Assemblée) : députés en mandat par jour de séance observable ; `nb_deputes` compte
@@ -102,6 +102,11 @@ mois actifs : comparer `jours_presence_par_mois` plutôt que les totaux.
   mais seuls les orateurs sont visibles : ~60 en moyenne sur 576 députés. Compter ces jours comme attendus
   imputerait ~90 % d'absences fictives ; ils sont donc hors taux, et une prise de parole ces jours-là reste une
   présence (`jours_presence_non_attendus`).
+- **Motions de censure à part** (type `MOC`) : seuls les votes « pour » sont enregistrés (art. 49 de la
+  Constitution). Un jour où l'on n'a voté que des censures (19 jours : 13 en 16, 6 en 17) n'est donc pas observable,
+  donc pas attendu. Voter une censure reste une présence en séance (`votes_censure`). Les censures sortent aussi de la
+  participation aux scrutins (`scrutins`, `votes_personnels`, `votes_par_delegation`) : ne pas la voter est un choix
+  politique, pas une absence.
 - **Réunions futures ignorées** : une réunion à venir peut avoir une liste pré-remplie (tous « absents ») ; seules
   les réunions déjà tenues comptent.
 - **Dénominateur commission = mandats** : la liste de présence de l'open data compte comme « présents » des

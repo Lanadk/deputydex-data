@@ -129,10 +129,10 @@ Toutes les définitions portent sur le jour, pour un député donné.
 
 - **Le député est en mandat** si le jour tombe entre sa prise de fonction et la fin de son mandat de député (mandat `ASSEMBLEE`), ou la veille de sa nomination au Gouvernement si elle vient avant (voir règle 6).
 - **C'est un jour de séance** si une séance s'est réellement tenue ce jour-là : un compte rendu est publié ou au moins un scrutin public a eu lieu. L'agenda ne suffit pas, il marque « Confirmé » des séances annulées.
-- **La séance est observable** si c'est un jour de séance avec au moins un scrutin public.
+- **La séance est observable** si c'est un jour de séance avec au moins un scrutin public autre qu'une motion de censure (voir règle 11).
 - **Il est convoqué** s'il est membre (mandat en cours) de l'organe réuni ce jour-là, pour une réunion confirmée, déjà tenue, et qui a une liste de présence.
 - **Le jour est attendu** s'il est en mandat et que la séance est observable ou qu'il est convoqué.
-- **Il est présent en séance** s'il a émis au moins un vote personnel (pour, contre ou abstention, hors délégation), pris la parole, fait une interruption ou présidé la séance.
+- **Il est présent en séance** s'il a émis au moins un vote personnel (pour, contre ou abstention, hors délégation, motions de censure comprises), pris la parole, fait une interruption ou présidé la séance.
 - **Il est présent en commission** s'il est noté « présent » à une réunion, qu'il soit membre de l'organe ou non.
 - **Le jour est présent** s'il est présent en séance ou en commission.
 
@@ -144,7 +144,7 @@ Indicateurs secondaires, calculés sur les mêmes lignes :
 
 - `taux_presence_seance` : jours observables où il est présent en séance, rapportés aux jours observables ;
 - `taux_presence_commission` : présences rapportées aux convocations, compté en réunions et non en jours ;
-- `taux_participation_scrutins` : votes personnels rapportés aux scrutins publics de ses jours de mandat.
+- `taux_participation_scrutins` : votes personnels rapportés aux scrutins publics de ses jours de mandat, motions de censure exclues des deux côtés (règle 12).
 
 La ligne `legislature IS NULL` cumule toutes les législatures du député.
 
@@ -160,6 +160,8 @@ La ligne `legislature IS NULL` cumule toutes les législatures du député.
 8. **Les convocations de la Présidente de l'Assemblée sont conservées.** `mandats` contient de vrais mandats « Membre » de PA721908 dans les commissions où elle est convoquée (souvent d'un jour), et l'AN la note « excusée ». Le calcul reproduit la source. Son taux n'est pas comparable à celui des autres députés : c'est au front de le signaler.
 9. **Une réunion publiée deux fois compte une fois.** Une seule réunion est retenue par (organe, heure de début), parmi celles qui ont une liste de présence (5 paires en L17, `uid` différents).
 10. **Toutes législatures : somme des jours.** La ligne `legislature IS NULL` additionne les jours des mandats successifs, sans pondération.
+11. **Une motion de censure ne rend pas une séance observable** (2026-12-08). Seuls les votes « pour » sont enregistrés (art. 49, al. 2 de la Constitution : « Seuls sont recensés les votes favorables à la motion de censure ») : un jour où l'on n'a voté que des censures, les députés qui ne la soutiennent pas sont invisibles. Ces jours ne sont pas « attendus » (même logique que la règle 4). Voter une censure reste une présence en séance (`votes_censure`). 19 jours concernés (13 en L16, 6 en L17).
+12. **Les motions de censure sortent de la participation aux scrutins** (2026-12-08). Ne pas voter une censure est un choix politique, pas une absence : elles ne comptent ni dans `scrutins` ni dans `votes_personnels` / `votes_par_delegation`. 57 scrutins sur environ 14 400. Même choix que la rémunération (art. 159, scrutins `SPO` / `SPS`). **À expliquer dans le front**, voir « Reste à faire ».
 
 ### Tests (niveau 2)
 
@@ -167,6 +169,7 @@ La ligne `legislature IS NULL` cumule toutes les législatures du député.
 
 - un ministre nommé en cours de mandat, avec un ancien mandat `GOUVERNEMENT` sans date de fin (règle 6) ;
 - une réunion publiée deux fois (règle 9) ;
+- des motions de censure : un jour avec un scrutin ordinaire et une censure, un jour de censure seule votée, un jour de censure seule non votée (règles 11 et 12) ;
 - `agg_groupes_presence_mensuelle`.
 
 ### Contrôles sur la base (niveau 3)
@@ -188,8 +191,49 @@ Base locale, toutes législatures, 2026-12-07 (données jusqu'au 2026-12-06,
 | doublons de (législature, numéro) dans `scrutins` | 1 seul, et ce n'en est pas un : `VTCGR5L16V1` est le scrutin n° 1 du Congrès (révision constitutionnelle de mars 2024), à côté du n° 1 de l'AN. |
 | distribution de `taux_presence` en L17 (657 députés, remplaçants inclus) | p10 37,5, médiane 56,8, p90 72,9 |
 
+### Vues dérivées : cohérence entre vues (niveau 3, 2026-12-08)
+
+Les 10 vues `agg_{deputes,groupes,assemblee}_presence_{mensuelle,annuelle,jour,jour_semaine}`
+ne font que regrouper `mv_deputes_presence_jour` (même définition, niveau 1).
+Contrôle : la somme des lignes « enfant » redonne la ligne « parent » pour les
+18 colonnes additives (jours, convocations, votes, paroles…).
+
+| Contrôle | Résultat |
+|---|---|
+| `agg_deputes_presence` : ligne `legislature IS NULL` = somme des législatures | ✔ |
+| mensuelle, annuelle civile / parlementaire / mandat → `agg_deputes_presence` | ✔ |
+| `agg_deputes_presence` → `agg_assemblee_presence` (par législature et NULL) | ✔ |
+| mensuelle, annuelle (3 découpages), jour → `agg_assemblee_presence` | ✔ |
+| `agg_groupes_presence` = lignes de la mv avec groupe ; mensuelle, annuelle → groupes | ✔ |
+| `jour_semaine` : somme des jours = jours de `agg_assemblee_presence_jour` | ✔ (768 / 538) |
+| taux dans [0, 100], présents ≤ attendus, taux null ⇔ 0 attendu (9 vues) | ✔ |
+| ≤ 577 députés en mandat / attendus par jour | ✔ |
+| scrutins des jours observables = `mv_scrutins_jours` | ✔ |
+| bornes des années civiles (1er janv.) et parlementaires (1er oct. → 30 sept.) | ✔ |
+| lignes sans groupe | 1 ligne en L16, jamais attendue |
+
+Lectures (L17) : taux Assemblée 56,1 %, en séance 49,9 %. Les 14 groupes vont de
+45,9 % (LIOT, UDR) à 61,9 % (LFI-NFP). Le groupe « À Droite » (PO845520,
+18/07 → 11/09/2024, devenu UDR) n'a aucun jour de séance observable : pas
+d'effectif moyen, seulement les commissions. Les deux UDR (PO847173, PO872880)
+sont deux organes successifs (renommage du 05/09/2025). Le mardi et le mercredi sont les
+jours les plus présents (68 % et 74 %), le vendredi le moins (34 %).
+
+Ces contrôles ont révélé les jours où l'on n'a voté que des motions de censure
+(taux du jour de 14 à 52 %, seuls les « pour » étant visibles) : d'où les règles
+11 et 12. Après recréation des vues (2026-12-08), tous les contrôles ci-dessus
+repassent. Effet :
+
+| | avant | après |
+|---|---|---|
+| taux de présence Assemblée L16 | 59,1 % | 60,6 % |
+| taux de présence Assemblée L17 | 56,1 % | 56,3 % |
+| participation aux scrutins L16 / L17 | 23,2 / 21,3 % | 23,1 / 21,2 % |
+| écart par député en L17 (présence) | | jusqu'à ±2,7 points |
+
 ### Reste à faire
 
+0. Front : les textes de méthode expliquent les règles 11 et 12 (légende `L_S`, `L_PS`, `L_VP`, `L_N`, `NOTE_CENSURE`, méthodologies). C'est fait en local dans deputydex-front, mais rien n'est encore committé.
 1. Niveau 4 : recouper quelques cas réels avec le site de l'AN (liste de présence d'une réunion de commission comparée à son compte rendu).
 2. Front : préciser le libellé du taux, par exemple « Présence minimale constatée : part des jours attendus (séance avec vote, ou réunion d'un organe dont le député est membre) où un vote, une prise de parole ou une présence en commission est enregistré. »
 3. Ajouter l'en-tête `OK VALIDE (date, méthode)` dans les 17 vues de la chaîne.

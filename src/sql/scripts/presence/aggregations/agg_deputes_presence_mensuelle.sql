@@ -44,7 +44,7 @@ SELECT
     -- compté une fois ; et jours avec au moins un vote personnel / une prise de parole
     -- (parole, interruption, présidence) / une présence en commission (se recoupent).
     COUNT(*) FILTER (WHERE present)::int                                                    AS jours_presence,
-    COUNT(*) FILTER (WHERE votes_personnels > 0)::int                                       AS jours_vote,
+    COUNT(*) FILTER (WHERE votes_personnels + votes_censure > 0)::int                       AS jours_vote,
     COUNT(*) FILTER (WHERE prises_de_parole + interruptions + paroles_presidence > 0)::int  AS jours_debat,
     COUNT(*) FILTER (WHERE presences_commission + presences_hors_mandat > 0)::int           AS jours_commission
 FROM mv_deputes_presence_jour
