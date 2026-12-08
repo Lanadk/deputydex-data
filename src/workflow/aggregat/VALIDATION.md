@@ -58,19 +58,19 @@ Ordre de travail : présence, puis rémunération (art. 159), puis votes (partic
 | remuneration | mv_deputes_scrutins_sessions | – | ✔ | ✅ |
 | remuneration | agg_deputes_remuneration_simulation | ✔ | ✔ | ✅ |
 | remuneration | agg_assemblee_remuneration_simulation | ✔ | ✔ | ✅ |
-| groups | agg_groupes_stats_cohesion_legislature | ✔ | – | ✅ (2026-09-22, recoupement externe) |
-| groups | agg_groupes_stats_cohesion_mensuelle | ✔ | – | ✅ (2026-09-22, recoupement externe) |
-| groups | agg_groupes_stats_participation_legislature | ✔ | – | ☑️ |
-| groups | agg_groupes_stats_participation_mensuelle | ✔ | – | ☑️ |
+| groups | agg_groupes_stats_cohesion_legislature | ✔ | – | ✅ (2026-09-22, scrutin recalculé à la main) |
+| groups | agg_groupes_stats_cohesion_mensuelle | ✔ | – | ✅ (2026-09-22, scrutin recalculé à la main) |
+| groups | agg_groupes_stats_participation_legislature | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants) |
+| groups | agg_groupes_stats_participation_mensuelle | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants) |
 | groups | agg_groupes_stats_proximite_votes_legislature | ✔ | – | ☑️ |
 | groups | agg_groupes_stats_proximite_votes_mensuelle | – | – | — |
 | groups | agg_groupes_stats_expression_votes | ✔ | – | ☑️ |
 | groups | agg_groupes_stats_couverture_scrutins | ✔ | – | ☑️ |
 | groups | agg_groupes_stats_votes_positions_politiques | ✔ | – | ☑️ |
 | groups | agg_groupes_stats_votes_positions_comptables | – | – | ☑️ |
-| groups | agg_groupes_stats_votes_bilan | ✔ | ✔ | — |
-| groups | agg_assemblee_stats_participation_legislature | – | – | — |
-| deputes | agg_deputes_stats_votes | ✔ | ✔ | — |
+| groups | agg_groupes_stats_votes_bilan | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants) |
+| groups | agg_assemblee_stats_participation_legislature | – | ✔ | ✅ (2026-12-08, fixtures + invariants) |
+| deputes | agg_deputes_stats_votes | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants) |
 | deputes | agg_deputes_cards | ✔ | – | — |
 | deputes | agg_deputes_tendances_recentes | ✔ | – | — |
 | deputes | agg_deputes_dossiers_contributions | ✔ | – | — |
@@ -127,7 +127,7 @@ mandats (ASSEMBLEE, GP, GOUVERNEMENT) ─────────────┴
 
 Toutes les définitions portent sur le jour, pour un député donné.
 
-- **Le député est en mandat** si le jour tombe entre sa prise de fonction et la fin de son mandat de député (mandat `ASSEMBLEE`), ou la veille de sa nomination au Gouvernement si elle vient avant (voir règle 6).
+- **Le député est en mandat** si le jour tombe entre sa prise de fonction et la fin de son mandat de député (mandat `ASSEMBLEE`), hors des jours où il est membre du Gouvernement (voir règle 6).
 - **C'est un jour de séance** si une séance s'est réellement tenue ce jour-là : un compte rendu est publié ou au moins un scrutin public a eu lieu. L'agenda ne suffit pas, il marque « Confirmé » des séances annulées.
 - **La séance est observable** si c'est un jour de séance avec au moins un scrutin public autre qu'une motion de censure (voir règle 11).
 - **Il est convoqué** s'il est membre (mandat en cours) de l'organe réuni ce jour-là, pour une réunion confirmée, déjà tenue, et qui a une liste de présence.
@@ -144,7 +144,7 @@ Indicateurs secondaires, calculés sur les mêmes lignes :
 
 - `taux_presence_seance` : jours observables où il est présent en séance, rapportés aux jours observables ;
 - `taux_presence_commission` : présences rapportées aux convocations, compté en réunions et non en jours ;
-- `taux_participation_scrutins` : votes personnels rapportés aux scrutins publics de ses jours de mandat, motions de censure exclues des deux côtés (règle 12).
+- `taux_participation_scrutins` : votes personnels rapportés aux scrutins publics de ses jours de mandat, motions de censure exclues des deux côtés (règle 12), non-votants statutaires retirés du dénominateur (règle 13).
 
 La ligne `legislature IS NULL` cumule toutes les législatures du député.
 
@@ -155,19 +155,22 @@ La ligne `legislature IS NULL` cumule toutes les législatures du député.
 3. **La position « non-votant » ne compte pas comme présence.** C'est une qualité inscrite d'office (Présidente de l'Assemblée, ministres pendant le mois qui suit leur nomination), pas une preuve de présence.
 4. **Les jours de séance sans scrutin ne sont pas attendus.** Questions au Gouvernement seules, semaines de contrôle, etc. : ces jours-là on ne voit que les orateurs. Une prise de parole ces jours-là reste comptée comme présence « non attendue ».
 5. **Le taux est une borne basse.** Un député présent mais silencieux un jour sans vote est invisible : aucune source publique ne donne de liste de présence en séance.
-6. **Un député nommé au Gouvernement n'est plus attendu dès sa nomination.** Son mandat de député ne prend fin qu'un mois plus tard (art. 23 de la Constitution, art. LO 153 du code électoral), mais il ne siège plus. La période de mandat est coupée la veille du premier mandat `GOUVERNEMENT` qui commence pendant le mandat de député. On utilise la date de début seulement : 43 mandats `GOUVERNEMENT` sur 234 n'ont pas de date de fin. Un mandat `GOUVERNEMENT` commencé avant la prise de fonction ne coupe rien.
+6. **Un député nommé au Gouvernement n'est pas attendu pendant ses fonctions ministérielles.** Son mandat de député ne prend fin qu'un mois plus tard (art. 23 de la Constitution, art. LO 153 du code électoral), mais il ne siège plus. Les jours compris dans un mandat `GOUVERNEMENT` commencé pendant le mandat de député ne sont pas attendus ; sans date de fin (43 mandats `GOUVERNEMENT` sur 234), la fenêtre court jusqu'à la fin du mandat de député. Un mandat `GOUVERNEMENT` commencé avant la prise de fonction ne retire rien. Révisé le 2026-12-08 : la règle coupait auparavant tout le reste du mandat dès la nomination, ce qui retirait à tort les jours d'un ministre redevenu député (PA2960, ministre 5 jours dans le Gouvernement Lecornu I en octobre 2025 : 158 jours attendus avant, 236 après).
 7. **Excusé en commission = non présent.** Le taux mesure une présence brute ; le taux d'excuses est affiché à part (`taux_excuses_commission`).
 8. **Les convocations de la Présidente de l'Assemblée sont conservées.** `mandats` contient de vrais mandats « Membre » de PA721908 dans les commissions où elle est convoquée (souvent d'un jour), et l'AN la note « excusée ». Le calcul reproduit la source. Son taux n'est pas comparable à celui des autres députés : c'est au front de le signaler.
 9. **Une réunion publiée deux fois compte une fois.** Une seule réunion est retenue par (organe, heure de début), parmi celles qui ont une liste de présence (5 paires en L17, `uid` différents).
 10. **Toutes législatures : somme des jours.** La ligne `legislature IS NULL` additionne les jours des mandats successifs, sans pondération.
 11. **Une motion de censure ne rend pas une séance observable** (2026-12-08). Seuls les votes « pour » sont enregistrés (art. 49, al. 2 de la Constitution : « Seuls sont recensés les votes favorables à la motion de censure ») : un jour où l'on n'a voté que des censures, les députés qui ne la soutiennent pas sont invisibles. Ces jours ne sont pas « attendus » (même logique que la règle 4). Voter une censure reste une présence en séance (`votes_censure`). 19 jours concernés (13 en L16, 6 en L17).
 12. **Les motions de censure sortent de la participation aux scrutins** (2026-12-08). Ne pas voter une censure est un choix politique, pas une absence : elles ne comptent ni dans `scrutins` ni dans `votes_personnels` / `votes_par_delegation`. 57 scrutins sur environ 14 400. Même choix que la rémunération (art. 159, scrutins `SPO` / `SPS`). Expliqué dans le front (deputydex#242 : légende des formules et textes de méthode).
+13. **Les non-votants statutaires sortent du dénominateur de la participation aux scrutins** (2026-12-08). Une position « non-votant » de cause `MG` (membre du Gouvernement), `PAN` (Présidente de l'Assemblée) ou `PSE` (président de séance) est imposée par la fonction : le député ne pouvait pas voter. Ces scrutins ne comptent pas dans les scrutins attendus (`scrutins_jour - non_votants_statutaires`). Même règle que la fiche « participation aux votes », qui recoupe ce taux député par député.
 
 ### Tests (niveau 2)
 
 `presence.it.spec.ts` couvre la chaîne, dont :
 
 - un ministre nommé en cours de mandat, avec un ancien mandat `GOUVERNEMENT` sans date de fin (règle 6) ;
+- un ministre quelques jours seulement, de nouveau attendu après la fin de ses fonctions (règle 6 révisée) ;
+- un non-votant statutaire retiré du dénominateur (règle 13) ;
 - une réunion publiée deux fois (règle 9) ;
 - des motions de censure : un jour avec un scrutin ordinaire et une censure, un jour de censure seule votée, un jour de censure seule non votée (règles 11 et 12) ;
 - `agg_groupes_presence_mensuelle`.
@@ -364,3 +367,83 @@ Session en cours 2026-2027 : 7 SPS, 117 paliers provisoires dont 19 de ⅔, rien
   - `retenue_simulee` vaut 0 sur la session en cours.
 
   Le 2026-12-08, sur la session 2026-2027 (7 SPS), 117 paliers provisoires, dont 19 de ⅔, et 0 € déduit. Test : « session en cours » dans `remuneration.it.spec.ts`. Invariant : aucune retenue déduite sur la session en cours.
+
+---
+
+## Fiche : participation aux votes (`agg_deputes_stats_votes` et vues de groupe)
+
+Statut : ✅ validée le 2026-12-08, les 5 vues portent l'en-tête `OK VALIDE`. Niveaux 1, 2 et 3 ✔ ; niveau 4 par les décomptes de scrutins.
+
+Vues : `agg_deputes_stats_votes`, `agg_groupes_stats_participation_legislature`, `agg_groupes_stats_participation_mensuelle`, `agg_groupes_stats_votes_bilan`, `agg_assemblee_stats_participation_legislature`.
+
+### Question
+
+« Sur les scrutins publics auxquels ce député (ce groupe) pouvait prendre part, quelle part a-t-il votée ? » Contrairement à la présence, l'unité est le scrutin, et le vote par délégation compte : il exprime la position du député.
+
+### Définitions et formule
+
+- **Scrutin attendu** : scrutin public tenu pendant le mandat de député (mandat `ASSEMBLEE`), hors motion de censure (`MOC`), hors jours de fonctions ministérielles, et dont le député n'est pas non-votant statutaire.
+- **Scrutin participé** : position pour, contre ou abstention, personnelle ou par délégation.
+
+```
+taux_participation (député)        = participés / attendus
+taux_participation_legislature (groupe) = Σ participés / Σ attendus des membres (ratio des sommes)
+taux_participation_moyen_deputes (groupe, mois) = moyenne des taux individuels du mois
+taux_participation_moyen_assemblee = moyenne non pondérée des taux des groupes
+```
+
+Le bilan (`agg_groupes_stats_votes_bilan`) compte, pour les membres du groupe à la date du scrutin, les positions pour / contre / abstention / non-votant et les absents (scrutins attendus sans ligne de vote).
+
+### Règles retenues (2026-12-08)
+
+1. **Les motions de censure sont exclues** du numérateur et du dénominateur. Seuls les « pour » sont recensés (art. 49, al. 2 de la Constitution) : ne pas voter une censure est un choix, pas une absence. Même règle que la présence (règle 12) et la rémunération.
+2. **Les non-votants statutaires sortent du dénominateur** : causes `MG` (membre du Gouvernement), `PAN` (Présidente de l'Assemblée), `PSE` (président de séance). Le député ne pouvait pas voter.
+3. **Un ministre n'est pas attendu pendant ses fonctions** : les scrutins compris dans un mandat `GOUVERNEMENT` commencé pendant le mandat de député (jusqu'à la fin du mandat de député s'il n'a pas de date de fin) ne sont pas attendus. Il redevient attendu ensuite. Même fenêtre que la présence (règle 6 révisée).
+4. **Groupe à la date du scrutin** : le député est rattaché au groupe dont il est membre ce jour-là (`acteurs_groupes`). En cas de changement de groupe le jour même, seul le groupe le plus récent compte.
+5. **Un vote compte quel que soit le groupe sous lequel il est publié.** `votes_deputes.groupe_id` vient du scrutin, pas de l'appartenance : la jointure se fait par (scrutin, député). Effet : le groupe SOC en L16, dont les votes étaient publiés sous un autre code de groupe, passe de 8,60 % à 18,43 %.
+6. **Délégations comptées comme participation**, comme l'art. 159 du Règlement.
+7. **Moyenne Assemblée non pondérée** (décision du 2026-12-08) : chaque groupe pèse autant, quelle que soit sa taille. C'est écrit dans l'en-tête de `agg_assemblee_stats_participation_legislature`.
+
+### Correction en amont : `acteurs_groupes` (enrichissement)
+
+Un président de groupe a deux mandats `GP` le même jour : « Président » (clos à la fin de la présidence) et « Membre » (en cours). Le tri `date_fin NULLS LAST` retenait le mandat de président, et le député perdait son groupe à la fin de sa présidence. Cinq cas : Bergé et Bayou (L16), Le Pen, Christophe et Lenormand (L17). Le tri est maintenant `date_fin DESC NULLS FIRST`. Les 20 vues qui lisent `acteurs_groupes` (et leurs dépendantes) ont été recréées. Test : `acteursGroupes.it.spec.ts`.
+
+### Tests (niveau 2)
+
+- `stats-votes.it.spec.ts` : ministre quelques jours, motion de censure, vote hors mandat.
+- `participation.it.spec.ts` : taux de groupe (législature et mois) et moyenne Assemblée, valeurs calculées à la main.
+- `votes-bilan.it.spec.ts` : bilan avec ministre, motion de censure et non-votant.
+- `presence.it.spec.ts` : la même fenêtre ministre et les statutaires côté présence.
+- `acteursGroupes.it.spec.ts` : président de groupe gardant son groupe après la présidence.
+
+### Contrôles sur la base (niveau 3, 2026-12-08)
+
+Base locale, L16 et L17, après recréation des vues.
+
+| Contrôle | Résultat |
+|---|---|
+| présence ↔ votes, par député : même dénominateur et mêmes votes (personnels + délégations) | ✔ 0 écart (617 députés L16, 656 L17) |
+| groupes (législature) = somme des députés, éligibles et participés | ✔ 0 écart (L16 2 339 765 / 594 264 ; L17 5 927 122 / 1 489 729) |
+| bilan : absents = attendus sans vote, sommés sur les députés | ✔ 0 écart |
+| bilan : positions = lignes de vote hors censure | ✔ 0 écart |
+| taux dans [0, 100], défini dès qu'un scrutin est attendu (3 vues) | ✔ 0 écart |
+| député attendu sans groupe à la date du scrutin | ✔ 0 |
+
+Effet des règles sur les groupes (ratio des sommes, écart ≥ 0,3 point) :
+
+| Lég. | Groupe | avant | après |
+|---|---|---|---|
+| L16 | SOC | 8,60 | 18,43 |
+| L16 | RE | 30,74 | 31,13 |
+| L16 | HOR | 24,57 | 24,97 |
+| L16 | DEM | 27,22 | 27,63 |
+| L16 | LFI-NUPES | 25,45 | 25,09 |
+| L16 | ECOLO-NUPES | 23,14 | 22,74 |
+| L16 | GDR-NUPES | 12,96 | 12,58 |
+| L17 | EPR | 21,58 | 22,05 |
+
+Bilan L17 : `nb_scrutins` 10 363 → 10 340 (motions de censure retirées).
+
+### Recoupement (niveau 4, 2026-12-08)
+
+Les décomptes de scrutins (base de tous les taux) sont ceux recoupés avec le site de l'AN dans la fiche présence (scrutins 3709 et 10363). L'AN ne publie pas de taux de participation par député ou par groupe : pas d'autre recoupement officiel possible.

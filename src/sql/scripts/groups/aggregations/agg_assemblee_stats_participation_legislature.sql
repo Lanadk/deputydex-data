@@ -1,3 +1,4 @@
+-- OK VALIDE (2026-12-08, fixtures + invariants sur la base, voir aggregat/VALIDATION.md)
 -- ============================================================
 -- VIEW : agg_assemblee_stats_participation_legislature
 -- ============================================================
@@ -5,9 +6,12 @@
 --
 -- Logique :
 --   - On agrège les taux de participation calculés au niveau groupe
---   - Chaque groupe contribue de manière équivalente (moyenne simple)
---   - Le taux groupe est lui-même basé sur :
---       * moyenne des taux individuels par scrutin (logique métier)
+--     (agg_groupes_stats_participation_legislature)
+--   - Chaque groupe contribue de manière équivalente (moyenne simple) :
+--     choix assumé, un petit groupe (ex. NI) pèse autant que le plus grand
+--   - Le taux groupe est lui-même un ratio pondéré : Σ scrutins participés
+--     / Σ scrutins éligibles de ses membres
+--   - Non lu par le front (aucune page ne l'affiche)
 --
 -- Colonnes :
 --   - legislature                               : législature concernée

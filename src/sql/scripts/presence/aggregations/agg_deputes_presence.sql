@@ -17,7 +17,8 @@
 --     taux_excuses_commission : réunions où il est membre de l'organe
 --   - scrutins / votes_personnels / votes_par_delegation /
 --     taux_participation_scrutins : votes personnels parmi les scrutins
---     publics de ses jours de mandat
+--     publics (hors censure) de ses jours de mandat où il pouvait voter
+--     (non-votants statutaires MG / PAN / PSE retirés du dénominateur)
 --   - prises_de_parole / interruptions : volume d'activité en séance
 --   - jours_presence_non_attendus : présences un jour où il n'était pas
 --     attendu (ex. réunion d'un organe dont il n'est pas membre)
@@ -50,7 +51,7 @@ SELECT
     SUM(scrutins_jour)::int                                                                 AS scrutins,
     SUM(votes_personnels)::int                                                              AS votes_personnels,
     SUM(votes_par_delegation)::int                                                          AS votes_par_delegation,
-    ROUND(100.0 * SUM(votes_personnels) / NULLIF(SUM(scrutins_jour), 0), 1)                 AS taux_participation_scrutins,
+    ROUND(100.0 * SUM(votes_personnels) / NULLIF(SUM(scrutins_jour - non_votants_statutaires), 0), 1)                 AS taux_participation_scrutins,
     SUM(prises_de_parole)::int                                                              AS prises_de_parole,
     SUM(interruptions)::int                                                                 AS interruptions,
     COUNT(*) FILTER (WHERE present AND NOT attendu)::int                                    AS jours_presence_non_attendus,

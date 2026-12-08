@@ -21,11 +21,14 @@
 --     la fin de mandat. Un député devenu ministre n'est plus attendu dès
 --     sa nomination : son mandat ne prend fin qu'un mois plus tard
 --     (art. 23 de la Constitution, art. LO 153 du code électoral), mais
---     il ne siège plus comme député. On coupe la période la veille du
---     premier mandat GOUVERNEMENT qui commence pendant le mandat (date
---     de début seulement : une partie des mandats GOUVERNEMENT n'ont
---     pas de date de fin). Un mandat GOUVERNEMENT commencé avant la
---     prise de fonction (ministre élu, ou retour au siège) ne coupe rien.
+--     il ne siège plus comme député. On retire de la période chaque
+--     mandat GOUVERNEMENT qui commence pendant le mandat, de la
+--     nomination à la fin des fonctions (sans date de fin, ce qui arrive
+--     : jusqu'à la fin du mandat). Un ministre qui quitte le Gouvernement
+--     avant de perdre son siège (gouvernement Lecornu I, 5 jours en
+--     octobre 2025) est de nouveau attendu dès le lendemain. Un mandat
+--     GOUVERNEMENT commencé avant la prise de fonction (ministre élu, ou
+--     retour au siège) ne retire rien.
 --   - jour de séance : une séance s'est réellement tenue, prouvée par un
 --     compte rendu publié ou au moins un scrutin public. Pas l'agenda,
 --     qui marque « Confirmé » des séances annulées et contient les
@@ -49,7 +52,10 @@
 --     présidence de séance.
 --   - participation : votes personnels hors censure, rapportés aux
 --     scrutins hors censure (ne pas voter une censure est un choix
---     politique, pas une absence).
+--     politique, pas une absence) où il pouvait voter : les non-votants
+--     statutaires (MG membre du Gouvernement, PAN présidence de
+--     l'Assemblée, PSE présidence de séance) sont retirés du dénominateur
+--     (scrutins_jour − non_votants_statutaires).
 --   - présent en commission : noté présent à une réunion, membre ou non.
 --   - jour présent : présent en séance ou en commission.
 --   - groupe : mandat GP du député ce jour-là (null si aucun).
@@ -75,6 +81,8 @@
 --   - votes_personnels       : votes hors délégation, hors censure
 --   - votes_par_delegation   : votes par délégation, hors censure
 --   - votes_censure          : votes personnels sur une motion de censure
+--   - non_votants_statutaires: scrutins hors censure où il ne pouvait pas voter
+--                              (MG, PAN, PSE) : retirés du dénominateur de la participation
 --   - prises_de_parole       : paragraphes de parole (hors présidence)
 --   - interruptions          : interruptions
 --   - paroles_presidence     : paragraphes en présidant la séance
@@ -92,19 +100,23 @@ WITH mandats_depute AS (
         m.acteur_uid,
         m.legislature,
         COALESCE(m.mandature_date_prise_fonction, m.date_debut) AS debut,
-        -- LEAST ignore le NULL (pas de nomination au Gouvernement pendant le mandat).
-        LEAST(
-            COALESCE(m.date_fin, 'infinity'::date),
-            (SELECT MIN(g.date_debut) - 1
-             FROM mandats g
-             WHERE g.acteur_uid = m.acteur_uid
-               AND g.type_organe = 'GOUVERNEMENT'
-               AND g.date_debut > COALESCE(m.mandature_date_prise_fonction, m.date_debut)
-               AND g.date_debut <= COALESCE(m.date_fin, 'infinity'::date))
-        )                                                       AS fin
+        COALESCE(m.date_fin, 'infinity'::date)                  AS fin
     FROM mandats m
     WHERE m.type_organe = 'ASSEMBLEE'
 ),
+     -- Fonctions au Gouvernement commencées pendant un mandat : de la nomination
+     -- à la fin des fonctions (sans date de fin : jusqu'à la fin du mandat).
+     gouvernement AS (
+         SELECT DISTINCT md.acteur_uid, md.debut AS mandat_debut, md.fin AS mandat_fin,
+                g.date_debut                   AS debut,
+                COALESCE(g.date_fin, md.fin)   AS fin
+         FROM mandats_depute md
+                  JOIN mandats g
+                       ON g.acteur_uid = md.acteur_uid
+                           AND g.type_organe = 'GOUVERNEMENT'
+                           AND g.date_debut > md.debut
+                           AND g.date_debut <= md.fin
+     ),
      -- Première prise de fonction dans la législature : un député qui quitte puis
      -- retrouve son siège (passage au Gouvernement…) garde le même point de départ.
      debuts_mandat AS (
@@ -134,7 +146,8 @@ WITH mandats_depute AS (
          SELECT acteur_uid, jour,
                 SUM(votes_personnels)::int     AS votes_personnels,
                 SUM(votes_par_delegation)::int AS votes_par_delegation,
-                SUM(votes_censure)::int        AS votes_censure
+                SUM(votes_censure)::int        AS votes_censure,
+                SUM(non_votants_statutaires)::int AS non_votants_statutaires
          FROM mv_scrutins_presence_jour
          GROUP BY acteur_uid, jour
      ),
@@ -153,20 +166,29 @@ WITH mandats_depute AS (
      ),
      -- Jours candidats pendant un mandat : séances, et tout jour où une source
      -- a une ligne pour le député.
+     -- Hors fonctions au Gouvernement.
      jours AS (
-         SELECT md.acteur_uid, md.legislature, js.jour
-         FROM mandats_depute md
-                  JOIN jours_seance js
-                       ON js.legislature = md.legislature
-                           AND js.jour BETWEEN md.debut AND md.fin
-         UNION
-         SELECT md.acteur_uid, md.legislature, src.jour
-         FROM mandats_depute md
-                  JOIN (SELECT acteur_uid, jour FROM commission
-                        UNION SELECT acteur_uid, jour FROM votes
-                        UNION SELECT acteur_uid, jour FROM debats) src
-                       ON src.acteur_uid = md.acteur_uid
-                           AND src.jour BETWEEN md.debut AND md.fin
+         SELECT j.acteur_uid, j.legislature, j.jour
+         FROM (SELECT md.acteur_uid, md.legislature, md.debut, md.fin, js.jour
+               FROM mandats_depute md
+                        JOIN jours_seance js
+                             ON js.legislature = md.legislature
+                                 AND js.jour BETWEEN md.debut AND md.fin
+               UNION
+               SELECT md.acteur_uid, md.legislature, md.debut, md.fin, src.jour
+               FROM mandats_depute md
+                        JOIN (SELECT acteur_uid, jour FROM commission
+                              UNION SELECT acteur_uid, jour FROM votes
+                              UNION SELECT acteur_uid, jour FROM debats) src
+                             ON src.acteur_uid = md.acteur_uid
+                                 AND src.jour BETWEEN md.debut AND md.fin) j
+         WHERE NOT EXISTS (SELECT 1
+                           FROM gouvernement g
+                           WHERE g.acteur_uid = j.acteur_uid
+                             AND g.mandat_debut = j.debut
+                             AND g.mandat_fin = j.fin
+                             AND j.jour BETWEEN g.debut AND g.fin)
+         GROUP BY j.acteur_uid, j.legislature, j.jour
      ),
      detail AS (
          SELECT
@@ -178,6 +200,7 @@ WITH mandats_depute AS (
              COALESCE(v.votes_personnels, 0)             AS votes_personnels,
              COALESCE(v.votes_par_delegation, 0)         AS votes_par_delegation,
              COALESCE(v.votes_censure, 0)                AS votes_censure,
+             COALESCE(v.non_votants_statutaires, 0)      AS non_votants_statutaires,
              COALESCE(d.prises_de_parole, 0)             AS prises_de_parole,
              COALESCE(d.interruptions, 0)                AS interruptions,
              COALESCE(d.paroles_presidence, 0)           AS paroles_presidence,
@@ -211,6 +234,7 @@ SELECT
     dt.votes_personnels,
     dt.votes_par_delegation,
     dt.votes_censure,
+    dt.non_votants_statutaires,
     dt.prises_de_parole,
     dt.interruptions,
     dt.paroles_presidence,

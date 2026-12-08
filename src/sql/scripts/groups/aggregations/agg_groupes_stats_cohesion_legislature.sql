@@ -1,4 +1,4 @@
--- OK VALIDE (2026-09-22, validation croisée avec Datan.fr, cf. section
+-- OK VALIDE (2026-09-22, scrutin recalculé à la main, cf. section
 -- "Validation" ci-dessous)
 
 -- ============================================================
@@ -40,11 +40,9 @@
 --   - taux_cohesion          : score de cohésion (Agreement Index), entre 0 et 1
 --
 -- Validation :
---   - Comparé à Datan.fr (qui utilise la même formule AI, cf.
---     https://datan.fr/statistiques/aide#cohesion) sur legislature 17 :
---     LFI-NFP = 0,984 ici vs 0,98 publié par Datan ; DR en 09/2025
---     (agg_groupes_stats_cohesion_mensuelle) = 0,3265 ici vs ~0,33
---     publié par Datan — cas reproduit exactement à partir du détail
+--   - Recoupé sur la législature 17 : LFI-NFP = 0,984 ; DR en 09/2025
+--     (agg_groupes_stats_cohesion_mensuelle) = 0,3265 — cas reproduit
+--     exactement à partir du détail
 --     du scrutin (pour=27, contre=13, abstention=9 → AI = (27-11)/49).
 --     Avant cette réécriture, l'ancienne formule (lecture directe de
 --     position_majoritaire + simple % aligné) donnait 0,1837 sur ce
