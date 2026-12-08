@@ -14,13 +14,18 @@
 --     présidence de séance est déjà captée par les débats)
 --   - votes_deputes ne contient que les députés ayant une position :
 --     un député absent n'y a pas de ligne
+--   - motions de censure (type_scrutin_code = 'MOC') à part : seuls les
+--     « pour » sont enregistrés, elles sortent de la participation
+--     (votes_personnels, votes_par_delegation) ; un vote personnel sur
+--     une censure reste une preuve de présence (votes_censure)
 --
 -- Colonnes :
 --   - legislature          : législature (legislature_snapshot du scrutin)
 --   - acteur_uid           : député
 --   - jour                 : date du scrutin
---   - votes_personnels     : votes pour / contre / abstention hors délégation
---   - votes_par_delegation : votes pour / contre / abstention par délégation
+--   - votes_personnels     : votes pour / contre / abstention hors délégation, hors censure
+--   - votes_par_delegation : votes pour / contre / abstention par délégation, hors censure
+--   - votes_censure        : votes personnels sur une motion de censure
 --   - non_votants          : positions « non votant »
 -- ============================================================
 
@@ -30,9 +35,14 @@ SELECT
     vd.depute_id                                                                                 AS acteur_uid,
     s.date_scrutin                                                                               AS jour,
     COUNT(*) FILTER (WHERE vd.position IN ('pour', 'contre', 'abstention')
-                        AND vd.par_delegation IS NOT TRUE)::int                                  AS votes_personnels,
+                        AND vd.par_delegation IS NOT TRUE
+                        AND s.type_scrutin_code IS DISTINCT FROM 'MOC')::int                     AS votes_personnels,
     COUNT(*) FILTER (WHERE vd.position IN ('pour', 'contre', 'abstention')
-                        AND vd.par_delegation)::int                                              AS votes_par_delegation,
+                        AND vd.par_delegation
+                        AND s.type_scrutin_code IS DISTINCT FROM 'MOC')::int                     AS votes_par_delegation,
+    COUNT(*) FILTER (WHERE vd.position IN ('pour', 'contre', 'abstention')
+                        AND vd.par_delegation IS NOT TRUE
+                        AND s.type_scrutin_code = 'MOC')::int                                    AS votes_censure,
     COUNT(*) FILTER (WHERE vd.position = 'non_votant')::int                                      AS non_votants
 FROM votes_deputes vd
          JOIN scrutins s

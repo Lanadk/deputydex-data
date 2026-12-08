@@ -30,7 +30,10 @@
 --     qui marque « Confirmé » des séances annulées et contient les
 --     séances à venir.
 --   - séance observable : un jour de séance avec au moins un scrutin
---     public. Les séances sans aucun vote (~30 à 40 jours par
+--     public hors motion de censure. Une motion de censure n'enregistre
+--     que les votes « pour » : un jour où l'on n'a voté que des censures,
+--     ceux qui ne la soutiennent pas sont invisibles, comme les jours
+--     sans vote. Les séances sans aucun vote (~30 à 40 jours par
 --     législature : questions au Gouvernement, semaines de contrôle,
 --     déclarations du Gouvernement suivies d'un débat, installation du
 --     bureau) ne laissent voir que les orateurs (souvent < 100 sur 577,
@@ -40,8 +43,12 @@
 --   - jour attendu : une séance observable pendant le mandat, ou un jour
 --     où il est convoqué (membre de l'organe) à une réunion à liste de
 --     présence.
---   - présent en séance : au moins un vote personnel, une prise de
---     parole, une interruption ou une présidence de séance.
+--   - présent en séance : au moins un vote personnel (censures
+--     comprises), une prise de parole, une interruption ou une
+--     présidence de séance.
+--   - participation : votes personnels hors censure, rapportés aux
+--     scrutins hors censure (ne pas voter une censure est un choix
+--     politique, pas une absence).
 --   - présent en commission : noté présent à une réunion, membre ou non.
 --   - jour présent : présent en séance ou en commission.
 --   - groupe : mandat GP du député ce jour-là (null si aucun).
@@ -58,14 +65,15 @@
 --   - debut_mandat           : première prise de fonction du député dans la
 --                              législature (base de l'année de mandat)
 --   - jour_seance            : un jour de séance publique
---   - seance_observable      : jour de séance avec au moins un scrutin public
+--   - seance_observable      : jour de séance avec au moins un scrutin public hors censure
 --   - attendu                : jour où le député est attendu
 --   - present                : jour de présence (séance ou commission)
 --   - present_seance         : présent en séance publique
 --   - present_commission     : présent en commission
---   - scrutins_jour          : scrutins publics ce jour-là (0 hors séance)
---   - votes_personnels       : votes hors délégation
---   - votes_par_delegation   : votes par délégation
+--   - scrutins_jour          : scrutins publics ce jour-là, hors censure (0 hors séance)
+--   - votes_personnels       : votes hors délégation, hors censure
+--   - votes_par_delegation   : votes par délégation, hors censure
+--   - votes_censure          : votes personnels sur une motion de censure
 --   - prises_de_parole       : paragraphes de parole (hors présidence)
 --   - interruptions          : interruptions
 --   - paroles_presidence     : paragraphes en présidant la séance
@@ -124,7 +132,8 @@ WITH mandats_depute AS (
      votes AS (
          SELECT acteur_uid, jour,
                 SUM(votes_personnels)::int     AS votes_personnels,
-                SUM(votes_par_delegation)::int AS votes_par_delegation
+                SUM(votes_par_delegation)::int AS votes_par_delegation,
+                SUM(votes_censure)::int        AS votes_censure
          FROM mv_scrutins_presence_jour
          GROUP BY acteur_uid, jour
      ),
@@ -167,6 +176,7 @@ WITH mandats_depute AS (
              COALESCE(sj.scrutins, 0)                    AS scrutins_jour,
              COALESCE(v.votes_personnels, 0)             AS votes_personnels,
              COALESCE(v.votes_par_delegation, 0)         AS votes_par_delegation,
+             COALESCE(v.votes_censure, 0)                AS votes_censure,
              COALESCE(d.prises_de_parole, 0)             AS prises_de_parole,
              COALESCE(d.interruptions, 0)                AS interruptions,
              COALESCE(d.paroles_presidence, 0)           AS paroles_presidence,
@@ -192,13 +202,14 @@ SELECT
     dt.jour_seance,
     (dt.jour_seance AND dt.scrutins_jour > 0)                                            AS seance_observable,
     ((dt.jour_seance AND dt.scrutins_jour > 0) OR dt.convocations > 0)                   AS attendu,
-    (dt.votes_personnels + dt.prises_de_parole + dt.interruptions + dt.paroles_presidence > 0
+    (dt.votes_personnels + dt.votes_censure + dt.prises_de_parole + dt.interruptions + dt.paroles_presidence > 0
         OR dt.presences_commission + dt.presences_hors_mandat > 0)                      AS present,
-    (dt.votes_personnels + dt.prises_de_parole + dt.interruptions + dt.paroles_presidence > 0) AS present_seance,
+    (dt.votes_personnels + dt.votes_censure + dt.prises_de_parole + dt.interruptions + dt.paroles_presidence > 0) AS present_seance,
     (dt.presences_commission + dt.presences_hors_mandat > 0)                            AS present_commission,
     dt.scrutins_jour,
     dt.votes_personnels,
     dt.votes_par_delegation,
+    dt.votes_censure,
     dt.prises_de_parole,
     dt.interruptions,
     dt.paroles_presidence,
