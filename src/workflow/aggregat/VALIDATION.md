@@ -62,8 +62,8 @@ Ordre de travail : présence, puis rémunération (art. 159), puis votes (partic
 | groups | agg_groupes_stats_cohesion_mensuelle | ✔ | – | ✅ (2026-09-22, recoupement externe) |
 | groups | agg_groupes_stats_participation_legislature | ✔ | – | ☑️ |
 | groups | agg_groupes_stats_participation_mensuelle | ✔ | – | ☑️ |
-| groups | agg_groupes_stats_proximite_votes_legislature | ✔ | – | ☑️ |
-| groups | agg_groupes_stats_proximite_votes_mensuelle | – | – | — |
+| groups | agg_groupes_stats_proximite_votes_legislature | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants) |
+| groups | agg_groupes_stats_proximite_votes_mensuelle | – | ✔ | ✅ (2026-12-08, fixtures + invariants) |
 | groups | agg_groupes_stats_expression_votes | ✔ | – | ☑️ |
 | groups | agg_groupes_stats_couverture_scrutins | ✔ | – | ☑️ |
 | groups | agg_groupes_stats_votes_positions_politiques | ✔ | – | ☑️ |
@@ -256,6 +256,77 @@ Observations :
 
 ---
 
+## Fiche : proximité de vote entre groupes (`agg_groupes_stats_proximite_votes_legislature` et `_mensuelle`)
+
+Statut : ✅ validée le 2026-12-08, les 2 vues portent l'en-tête `OK VALIDE`. Niveaux 1, 2 et 3 ✔. Niveau 4 : aucune source officielle ne publie de proximité entre groupes ; les décomptes par groupe sont ceux de l'open data de l'AN, vérifiés sur le fichier brut (scrutin 10307).
+
+### Question
+
+« Sur les scrutins où deux groupes ont pris position, à quelle fréquence ont-ils pris la même ? » Lue par le front (thème « Proximité entre groupes » des chiffres clés : paires les plus proches et les plus éloignées, radar, proximité avec le groupe de référence du gouvernement).
+
+### Définitions et formule
+
+- **Position d'un groupe sur un scrutin** : la plus fréquente parmi ses votes exprimés (pour, contre, abstention, délégations comprises), d'après les décomptes `scrutins_groupes_agregats`.
+- **Pas de position** : aucun vote exprimé, ou égalité entre les deux positions les plus fréquentes. Le groupe sort de la comparaison sur ce scrutin.
+- **Scrutins comparés d'une paire** : scrutins publics de l'Assemblée (`SPO`, `SPS`) où les deux groupes ont une position.
+
+```
+taux_proximite = #{scrutins comparés où les positions sont identiques} / #{scrutins comparés}
+```
+
+La vue mensuelle découpe les mêmes lignes par mois du scrutin ; la somme des mois redonne la législature. Le front additionne les paires d'un groupe renommé (lignée `groupe-lineage.constants.ts`) et exclut les non-inscrits.
+
+### Règles retenues (2026-12-08)
+
+1. **La position est recalculée depuis les décomptes**, comme pour la cohésion. Le champ publié `scrutins_groupes.position_majoritaire` n'est plus lu :
+   - il vaut « pour » quand aucun membre n'a voté (5 045 lignes en L16, 11 216 en L17) : deux groupes absents paraissaient d'accord ;
+   - en L17, il contredit le décompte sur 3 444 lignes (environ 3 %). Exemple vérifié dans le fichier brut de l'AN : scrutin 10307, groupe EPR, `positionMajoritaire` « pour » avec 2 pour et 13 contre. En L16, 2 lignes seulement.
+2. **Égalités et groupes sans vote exprimé : pas de position** (808 égalités en L16, 2 456 en L17).
+3. **Scrutins de l'Assemblée seulement (`SPO`, `SPS`)**, comme la rémunération :
+   - motions de censure exclues : seuls les « pour » y sont recensés (art. 49, al. 2 de la Constitution), tous les groupes y paraissaient d'accord ;
+   - Congrès exclu (`VTCGR5L16V1`, révision constitutionnelle de mars 2024) : les groupes du Sénat y votent aussi, ce qui ajoutait 135 paires « TBD » en L16.
+4. **Aucun seuil de votants** (décision du 2026-12-08) : un seul vote exprimé donne une position. Un seuil de 5, comme la cohésion, rendait les positions plus représentatives mais réduisait trop les scrutins comparés des petits groupes (LIOT–EPR : 7 753 → 1 705 ; GDR–UDR : 2 181 → 205).
+
+### Tests (niveau 2)
+
+`proximite.it.spec.ts` : trois groupes, six scrutins sur deux mois, position publiée volontairement fausse (« pour » partout) : position sur un seul vote, groupe sans vote exprimé, égalité, motion de censure, Congrès, position contredisant le champ publié. Valeurs attendues calculées à la main, pour la législature et par mois.
+
+### Contrôles sur la base (niveau 3, 2026-12-08)
+
+Base locale, L16 et L17, après recréation des vues (65 paires en L16, 89 en L17).
+
+| Contrôle | Résultat |
+|---|---|
+| législature = somme des mois (scrutins comparés et alignés) | ✔ 0 écart |
+| scrutins comparés > 0, alignés ≤ comparés, taux dans [0, 1] et = alignés / comparés | ✔ 0 écart |
+| doublons (scrutin, groupe) dans `scrutins_groupes_agregats` | ✔ 0 |
+| aucune motion de censure comptée | ✔ 0 écart |
+| recalcul indépendant depuis les votes individuels (`votes_deputes`) = vue | ✔ 0 écart |
+| décomptes par groupe = votes individuels publiés sous le groupe | 24 lignes sur 45 175 en L16, 12 sur 124 224 en L17 (voir ci-dessous) |
+
+Écarts entre décomptes et votes individuels, sans effet sur les positions (le recalcul depuis les votes donne les mêmes paires) :
+
+- L16 : le scrutin du Congrès (20 lignes, sans votes individuels, désormais exclu) et 4 lignes GDR-NUPES (scrutins 1927, 1929, 1930, 1948) où le décompte compte un vote de plus que la liste nominative ;
+- L17 : 12 lignes du groupe technique des non-inscrits (`PO0`, scrutins 489 à 501), sous lequel `votes_deputes` range bien plus de votes que le décompte. Les non-inscrits sont exclus par le front ; à creuser à l'import des votes.
+
+Effet (paires lues par le front, au moins 500 scrutins comparés) : L16 bouge peu (moyenne 52,6 → 52,7 %). En L17, moyenne 50,4 → 51,5 %, et jusqu'à 18 points sur une paire :
+
+| Paire L17 | avant | après |
+|---|---|---|
+| EPR – LIOT | 61,9 | 79,7 |
+| GDR – UDDPLR | 31,3 | 15,6 |
+| DEM – LIOT | 67,3 | 80,6 |
+| EPR – DEM | 80,9 | 91,8 |
+| RN – UDR | 86,8 | 94,1 |
+| RN – LFI-NFP | 18,5 | 16,8 |
+
+Paires extrêmes L17 après correction : les plus proches RN–UDR 94,1, RN–UDDPLR 92,8, EPR–DEM 91,8 ; les plus éloignées ECOS–UDDPLR 13,7, LFI-NFP–UDDPLR 13,8, GDR–UDDPLR 15,6.
+
+### Reste à faire
+
+1. Front : la phrase de méthode (« sur les scrutins où les deux se sont exprimés ») est juste ; y ajouter que les égalités ne donnent pas de position, et que censures et Congrès sont exclus.
+
+---
 ## Fiche : rémunération estimée (`mv_deputes_remuneration_jour` et sa chaîne)
 
 Statut : ✅ validée (2026-12-08). Niveaux 1 à 4 ✔. Niveau 4 limité au barème : l'AN ne publie pas les retenues individuelles. Deux approximations sont documentées : les bornes de session (règle A) et le cumul de spéciales.

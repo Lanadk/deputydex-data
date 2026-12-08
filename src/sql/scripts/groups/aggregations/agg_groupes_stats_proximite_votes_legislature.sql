@@ -1,19 +1,31 @@
--- OK VALIDE
-
+-- OK VALIDE (2026-12-08, fixtures proximite.it.spec.ts + invariants sur la base, voir aggregat/VALIDATION.md)
 -- ============================================================
 -- VIEW : agg_groupes_stats_proximite_votes_legislature
 -- ============================================================
--- Proximité de vote entre groupes parlementaires
+-- Proximité de vote entre groupes parlementaires, par législature
 --
 -- Logique :
---   - Pour chaque paire de groupes d'une même législature,
---     on compare leur position majoritaire sur les scrutins communs
---   - Seules les positions politiques explicites sont prises en compte :
---       * pour
---       * contre
---       * abstention
---   - La proximité est mesurée comme la part de scrutins communs
---     où les deux groupes adoptent la même position majoritaire
+--   - Position d'un groupe sur un scrutin = la position la plus
+--     fréquente parmi ses votes exprimés (pour, contre, abstention),
+--     RECALCULÉE depuis les décomptes (scrutins_groupes_agregats,
+--     délégations comprises). Le champ publié
+--     scrutins_groupes.position_majoritaire n'est PAS lu : il vaut
+--     « pour » quand aucun membre n'a voté, et contredit le décompte sur
+--     environ 3 % des lignes en L17 (ex. scrutin 10307 : « pour » avec
+--     2 pour et 13 contre). Même calcul que la cohésion.
+--   - Pas de position (le groupe sort de la comparaison sur ce scrutin) :
+--       * aucun vote exprimé ;
+--       * égalité entre les deux positions les plus fréquentes.
+--   - Scrutins publics de l'Assemblée seulement (SPO, SPS), comme la
+--     rémunération. Exclus :
+--       * motions de censure (MOC) : seuls les « pour » y sont recensés
+--         (art. 49, al. 2 de la Constitution), les groupes y
+--         paraîtraient tous d'accord ;
+--       * Congrès (SSG) : les groupes du Sénat y votent aussi.
+--   - Aucun seuil de votants : un seul vote exprimé suffit à donner une
+--     position (décision du 2026-12-08).
+--   - Proximité d'une paire = part des scrutins où les deux groupes ont
+--     une position et où elle est la même.
 --
 -- Colonnes :
 --   - legislature                  : législature
@@ -23,21 +35,37 @@
 --   - groupe_b_id                  : identifiant technique du groupe B
 --   - groupe_b_code                : code court du groupe B
 --   - groupe_b_libelle             : nom du groupe B
---   - nb_scrutins_communs          : nombre de scrutins politiques comparables
---   - nb_scrutins_alignes          : nombre de scrutins avec même position
+--   - nb_scrutins_communs          : scrutins où les deux groupes ont une position
+--   - nb_scrutins_alignes          : scrutins où ces positions sont identiques
 --   - taux_proximite               : score de proximité entre 0 et 1
 -- ============================================================
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_groupes_stats_proximite_votes_legislature AS
-WITH positions_politiques AS (
+WITH decomptes AS (
     SELECT
-        sg.scrutin_uid,
-        sg.groupe_id,
-        sg.groupe_legislature AS legislature,
-        sg.position_majoritaire
-    FROM scrutins_groupes sg
-    WHERE sg.position_majoritaire IN ('pour', 'contre', 'abstention')
+        sga.scrutin_uid,
+        sga.groupe_id,
+        sga.groupe_legislature AS legislature,
+        COALESCE(sga.pour, 0)        AS pour,
+        COALESCE(sga.contre, 0)      AS contre,
+        COALESCE(sga.abstentions, 0) AS abstentions
+    FROM scrutins_groupes_agregats sga
+             INNER JOIN scrutins s
+                        ON s.uid = sga.scrutin_uid
+    WHERE s.type_scrutin_code IN ('SPO', 'SPS')
 ),
+     positions_politiques AS (
+         SELECT
+             d.scrutin_uid,
+             d.groupe_id,
+             d.legislature,
+             CASE
+                 WHEN d.pour > d.contre AND d.pour > d.abstentions THEN 'pour'
+                 WHEN d.contre > d.pour AND d.contre > d.abstentions THEN 'contre'
+                 WHEN d.abstentions > d.pour AND d.abstentions > d.contre THEN 'abstention'
+             END AS position_majoritaire
+         FROM decomptes d
+     ),
      paires_groupes AS (
          SELECT
              a.legislature,
@@ -51,6 +79,8 @@ WITH positions_politiques AS (
                              ON b.scrutin_uid = a.scrutin_uid
                                  AND b.legislature = a.legislature
                                  AND a.groupe_id < b.groupe_id
+         WHERE a.position_majoritaire IS NOT NULL
+           AND b.position_majoritaire IS NOT NULL
      ),
      proximite_base AS (
          SELECT
