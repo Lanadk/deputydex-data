@@ -64,7 +64,7 @@ Ordre de travail : présence, puis rémunération (art. 159), puis votes (partic
 | groups | agg_groupes_stats_participation_mensuelle | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants) |
 | groups | agg_groupes_stats_proximite_votes_legislature | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants) |
 | groups | agg_groupes_stats_proximite_votes_mensuelle | – | ✔ | ✅ (2026-12-08, fixtures + invariants) |
-| groups | agg_groupes_stats_expression_votes | ✔ | – | ☑️ |
+| groups | agg_groupes_stats_expression_votes | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants) |
 | groups | agg_groupes_stats_couverture_scrutins | ✔ | – | ☑️ |
 | groups | agg_groupes_stats_votes_positions_politiques | ✔ | – | ☑️ |
 | groups | agg_groupes_stats_votes_positions_comptables | – | – | ☑️ |
@@ -328,6 +328,84 @@ Paires extrêmes L17 après correction : les plus proches RN–UDR 94,1, RN–UD
 ### Reste à faire
 
 1. Front : la phrase de méthode (« sur les scrutins où les deux se sont exprimés ») est juste ; y ajouter que les égalités ne donnent pas de position, et que censures et Congrès sont exclus.
+
+---
+## Fiche : expression des votes des groupes (`agg_groupes_stats_expression_votes`)
+
+Statut : ✅ validée le 2026-12-08, en-tête `OK VALIDE`. Niveaux 1, 2 et 3 ✔. Niveau 4 : l'AN ne publie pas de taux par groupe ; les décomptes par groupe sont ceux de l'open data, et leur somme redonne le décompte global des scrutins (L16 : 0 écart).
+
+### Question
+
+« Quand les membres d'un groupe votent, à quelle fréquence tranchent-ils (pour ou contre) plutôt que de s'abstenir ? » Lue par le front (thème « L'expression des votes » des chiffres clés : classement et groupes extrêmes).
+
+### Ce que mesurait l'ancienne vue, et pourquoi elle est redéfinie
+
+L'ancienne formule était (pour + contre + abstentions) / (pour + contre + abstentions + non-votants + non-votants volontaires). Le front la présentait comme « voter plutôt qu'être absent ». C'était faux, pour trois raisons :
+
+1. **Les absents ne figurent dans aucun scrutin.** Les décomptes de l'AN ne listent que les députés qui votent ou qui sont empêchés de voter. La présence aux votes est mesurée par les vues de participation.
+2. **Les non-votants sont uniquement institutionnels.** En L16 et L17, ce sont le président de l'Assemblée (`PAN`), le président de séance (`PSE`) et les membres du gouvernement (`MG`). Il n'y a aucun autre cas.
+3. **Au niveau des groupes, l'open data recopie les abstentions dans `nonVotantsVolontaires`**, sur 100 % des lignes en L16 et L17. Exemple : scrutin 10307, groupe PO845425, 2 abstentions et 2 « non-votants volontaires », alors que le décompte global du scrutin indique 0. Chaque abstention était donc comptée deux fois.
+
+Le taux reflétait surtout les abstentions et le fait d'avoir le perchoir, des présidences de séance ou des ministres.
+
+### Définition retenue (2026-12-08) : suffrages exprimés
+
+C'est le sens officiel de l'Assemblée : l'abstention est un vote, mais pas un suffrage exprimé.
+
+```
+taux_expression_votes = (pour + contre) / (pour + contre + abstentions)   en %, 2 décimales
+```
+
+- Les décomptes par groupe viennent de `scrutins_groupes_agregats`, délégations comprises.
+- Les non-votants sont exclus et `non_votants_volontaires` n'est pas lu.
+- Seuls les scrutins publics de l'Assemblée (`SPO`, `SPS`) sont pris en compte :
+  - motions de censure exclues : seuls les « pour » y sont recensés, tous les groupes y paraîtraient à 100 % ;
+  - Congrès exclu : les groupes du Sénat y votent aussi.
+- Nouvelles colonnes : `nb_scrutins` (scrutins où au moins un membre a voté), `nb_votes`, `nb_suffrages_exprimes`, `nb_abstentions`.
+- Colonnes retirées, non lues par le front : `nb_scrutins_legislature`, `taux_couverture_scrutins` (déjà fournie par `agg_groupes_stats_couverture_scrutins`), `nb_positions_participantes`, `nb_non_votants`, `total_positions`.
+- Le contrat front (`groupe_id`, `legislature`, `code`, `libelle`, `taux_expression_votes`) ne change pas.
+
+### Tests (niveau 2)
+
+`expression.it.spec.ts` : deux groupes et cinq scrutins. Les cas couverts sont :
+- des non-votants (président de séance, ministres) ;
+- `non_votants_volontaires` recopiant les abstentions, comme dans l'open data ;
+- un groupe sans vote ;
+- un scrutin solennel ;
+- une motion de censure ;
+- le Congrès.
+
+Valeurs attendues calculées à la main : GA 9 / 12 = 75 %, GB 5 / 6 = 83,33 %.
+
+### Contrôles sur la base (niveau 3, 2026-12-08)
+
+| Contrôle | L16 | L17 |
+|---|---|---|
+| votes = exprimés + abstentions ; taux dans [0, 100] et = exprimés / votes | ✔ 0 écart | ✔ 0 écart |
+| doublons (groupe, législature) | ✔ 0 | ✔ 0 |
+| somme des groupes = décompte global des scrutins (pour + contre, abstentions) | ✔ 0 écart | 1 634 votes d'écart (voir ci-dessous) |
+| recalcul indépendant depuis les votes individuels (`votes_deputes`) | 1 groupe (GDR-NUPES : 3 exprimés et 1 abstention de plus dans le décompte que dans la liste nominative) | 1 groupe (non-inscrits, voir ci-dessous) |
+
+**Défaut de l'open data : 12 scrutins de L17 (n° 489 à 501, décembre 2024).** Les 12 groupes y sont tous publiés avec l'identifiant `PO0`. L'import ne garde qu'un des décomptes par scrutin, et tous les votes nominatifs sont rangés sous les non-inscrits. Il manque ainsi environ 1 600 votes aux groupes de L17, soit 0,1 % de 1,49 million. Ce défaut touche aussi la cohésion et la proximité (les non-inscrits y sont exclus par le front). Pour corriger, il faudrait réattribuer le groupe à l'import, d'après l'appartenance de chaque votant à la date du scrutin.
+
+Résultats (taux en %) :
+
+| L16 | taux | L17 | taux |
+|---|---|---|---|
+| RE | 99,44 | EPR | 98,38 |
+| HOR | 98,70 | DEM | 96,45 |
+| DEM | 98,41 | ECOS | 95,22 |
+| LFI-NUPES | 94,82 | LFI-NFP | 95,21 |
+| LR | 89,66 | DR | 93,44 |
+| LIOT | 86,89 | RN | 90,85 |
+| RN | 82,73 | UDDPLR | 89,28 |
+
+Classements hors non-inscrits, comme au front. Avant la correction, EPR était 8ᵉ sur 12 en L17 (91,55 %) à cause du perchoir et des ministres ; il est maintenant 1ᵉʳ.
+
+### Reste à faire
+
+1. **Front :** réécrire le texte du thème. « S'exprimer » veut désormais dire voter pour ou contre, et l'abstention n'en fait plus partie. Il faut supprimer « plutôt qu'une absence » et la formule avec les non-votants. Le groupe « qui s'exprime le moins » est aussi celui qui s'abstient le plus : le récit qui oppose les deux notions est à revoir.
+2. **Import des scrutins :** réattribuer les groupes publiés sous `PO0` (scrutins L17 489 à 501).
 
 ---
 ## Fiche : rémunération estimée (`mv_deputes_remuneration_jour` et sa chaîne)
