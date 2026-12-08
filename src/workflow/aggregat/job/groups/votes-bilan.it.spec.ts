@@ -27,6 +27,7 @@ describe('agg_groupes_stats_votes_bilan (integration)', () => {
         await pool.query(`DELETE FROM ref_groupes WHERE groupe_id IN ($1, $2)`, [GA, GB]);
         await pool.query(`DELETE FROM groupes_parlementaires WHERE id IN ($1, $2)`, [GA, GB]);
         await pool.query(`DELETE FROM deputes WHERE id IN ($1, $2, $3)`, [D1, D2, D3]);
+        await pool.query(`DELETE FROM mandats WHERE uid LIKE 'PM_IT_VB%'`);
         await pool.query(`DELETE FROM acteurs WHERE uid IN ($1, $2, $3)`, [D1, D2, D3]);
     }
 
@@ -36,9 +37,17 @@ describe('agg_groupes_stats_votes_bilan (integration)', () => {
              VALUES ($1, $2, $3, $4, $5, $3, $6)`,
             [acteur, groupe, LEG, debut, fin, h(`${acteur}-${groupe}`)]);
 
-    const scrutin = (uid: string, date: string) =>
-        pool.query(`INSERT INTO scrutins (uid, date_scrutin, row_hash, legislature_snapshot) VALUES ($1, $2, $3, $4)`,
-            [uid, date, h(uid), LEG]);
+    const mandat = (uid: string, acteur: string, type: string, debut: string, fin: string | null) =>
+        pool.query(
+            `INSERT INTO mandats (uid, acteur_uid, legislature, type_organe, date_debut, date_fin, mandature_date_prise_fonction,
+                                  preseance, nomin_principale, code_qualite, lib_qualite, lib_qualite_sex, organe_uid,
+                                  row_hash, legislature_snapshot)
+             VALUES ($1, $2, $3, $4, $5, $6, $5, 0, 0, 'Membre', 'Membre', 'Membre', 'PO_IT_VB_AN', $7, $3)`,
+            [uid, acteur, LEG, type, debut, fin, h(uid)]);
+
+    const scrutin = (uid: string, date: string, type: string | null = null) =>
+        pool.query(`INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, row_hash, legislature_snapshot) VALUES ($1, $2, $3, $4, $5)`,
+            [uid, date, type, h(uid), LEG]);
 
     const vote = (scrutinUid: string, acteur: string, groupe: string, position: string, cause?: string) =>
         pool.query(
@@ -64,10 +73,17 @@ describe('agg_groupes_stats_votes_bilan (integration)', () => {
         await membre(D2, GA, '2001-01-01', '2001-01-12');
         await membre(D2, GB, '2001-01-12', null);
         await membre(D3, GB, '2001-01-01', null);
+        // Tous trois députés tout le mois ; D3 ministre du 18 au 22 (pas attendu au 3e
+        // scrutin, même s'il reste inscrit dans son groupe), puis de retour.
+        for (const d of [D1, D2, D3]) await mandat(`PM_IT_VB_${d}`, d, 'ASSEMBLEE', '2001-01-01', '2001-01-31');
+        await mandat('PM_IT_VB_D3_GOUV', D3, 'GOUVERNEMENT', '2001-01-18', '2001-01-22');
 
         await scrutin('VT_IT_VB_1', '2001-01-05');
         await scrutin('VT_IT_VB_2', '2001-01-12');
         await scrutin('VT_IT_VB_3', '2001-01-20');
+        await scrutin('VT_IT_VB_4', '2001-01-25');
+        // Motion de censure : seuls les « pour » sont publiés — hors bilan.
+        await scrutin('VT_IT_VB_MOC', '2001-01-26', 'MOC');
 
         // Scrutin 1 : D1 pour, D2 contre (A) ; D3 absent (aucune ligne).
         await vote('VT_IT_VB_1', D1, GA, 'pour');
@@ -76,8 +92,11 @@ describe('agg_groupes_stats_votes_bilan (integration)', () => {
         await vote('VT_IT_VB_2', D1, GA, 'abstention');
         await vote('VT_IT_VB_2', D2, GB, 'pour');
         await vote('VT_IT_VB_2', D3, GB, 'non_votant', 'PSE');
-        // Scrutin 3 : D3 contre ; D1 et D2 absents.
-        await vote('VT_IT_VB_3', D3, GB, 'contre');
+        // Scrutin 3 : D1 et D2 absents ; D3 ministre (pas attendu).
+        // Scrutin 4 : D3 contre ; D1 et D2 absents.
+        await vote('VT_IT_VB_4', D3, GB, 'contre');
+        // Censure : D1 la vote.
+        await vote('VT_IT_VB_MOC', D1, GA, 'pour');
 
         await runSqlFile(pool, VUE);
     });
@@ -93,33 +112,35 @@ describe('agg_groupes_stats_votes_bilan (integration)', () => {
                     nb_non_votants, nb_absents, nb_positions
              FROM agg_groupes_stats_votes_bilan WHERE groupe_id = $1 AND legislature = $2`, [groupe, LEG])).rows[0];
 
-    it('compte les positions publiées et les absents reconstitués', async () => {
-        // A : membres aux 3 scrutins ; votes aux 1 et 2 ; D1 absent au 3.
+    it('compte les positions publiées et les absents reconstitués ; la censure est hors bilan', async () => {
+        // A : membres aux 4 scrutins ; votes aux 1 et 2 ; D1 absent aux 3 et 4.
+        // Le « pour » de D1 à la censure n'est pas compté, la censure n'est pas un scrutin du bilan.
         expect(await ligne(GA)).toEqual({
             code: 'GA',
-            nb_scrutins: 3,
+            nb_scrutins: 4,
             nb_scrutins_participes: 2,
             nb_pour: 1,
             nb_contre: 1,
             nb_abstentions: 1,
             nb_non_votants: 0,
-            nb_absents: 1,
-            nb_positions: 4,
+            nb_absents: 2,
+            nb_positions: 5,
         });
     });
 
-    it("un député qui change de groupe le jour d'un scrutin compte pour son nouveau groupe ; le non-votant n'est pas absent", async () => {
-        // B : D3 absent au 1, D2 absent au 3 ; présidence de séance de D3 = non-votant.
+    it("changement de groupe le jour d'un scrutin : nouveau groupe ; non-votant et ministre ne sont pas absents", async () => {
+        // B : D3 absent au 1, D2 absent aux 3 et 4 ; présidence de séance de D3 = non-votant ;
+        // D3 ministre au 3 : ni absent ni attendu.
         expect(await ligne(GB)).toEqual({
             code: 'GB',
-            nb_scrutins: 3,
+            nb_scrutins: 4,
             nb_scrutins_participes: 2,
             nb_pour: 1,
             nb_contre: 1,
             nb_abstentions: 0,
             nb_non_votants: 1,
-            nb_absents: 2,
-            nb_positions: 5,
+            nb_absents: 3,
+            nb_positions: 6,
         });
     });
 });

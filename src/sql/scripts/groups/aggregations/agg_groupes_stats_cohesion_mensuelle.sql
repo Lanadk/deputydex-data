@@ -1,4 +1,4 @@
--- OK VALIDE (2026-09-22, validation croisée avec Datan.fr — voir
+-- OK VALIDE (2026-09-22, scrutin recalculé à la main — voir
 -- agg_groupes_stats_cohesion_legislature.sql pour le détail)
 
 -- ============================================================
@@ -13,7 +13,7 @@
 --     GROUPE sur ce scrutin (source scrutins_groupes_agregats,
 --     comptages bruts) — même formule que
 --     agg_groupes_stats_cohesion_legislature, voir ce fichier pour le
---     détail de la validation croisée avec Datan.fr et pourquoi la
+--     détail de la validation et pourquoi la
 --     position "majoritaire" est RECALCULÉE ici (max(Y,N,A)) plutôt
 --     que lue depuis scrutins_groupes.position_majoritaire.
 --   - Le taux de cohésion final est la moyenne NON pondérée des AI par
@@ -27,7 +27,7 @@
 --     seul scrutin en rentrée parlementaire) peut afficher un score
 --     très éloigné des mois voisins — ce n'est PAS du bruit
 --     statistique à filtrer, un scrutin serré/contesté isolé est un
---     vrai événement (cf. DR/09-2025, confirmé par Datan.fr). Pas de
+--     vrai événement (cf. DR/09-2025, recalculé à la main). Pas de
 --     plancher de nb_scrutins_mois ici, volontairement.
 --
 -- Colonnes :

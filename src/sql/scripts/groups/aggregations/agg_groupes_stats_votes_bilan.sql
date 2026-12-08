@@ -1,3 +1,4 @@
+-- OK VALIDE (2026-12-08, fixtures + invariants sur la base, voir aggregat/VALIDATION.md)
 -- ============================================================
 -- VIEW : agg_groupes_stats_votes_bilan
 -- ============================================================
@@ -20,14 +21,18 @@
 --     pouvaient pas voter, ce ne sont pas des absents.
 --   - Absent : l'open data ne liste, par scrutin, que les votants et les
 --     non-votants déclarés. Un absent est donc reconstitué : membre du
---     groupe à la date du scrutin (acteurs_groupes, même règle que
---     agg_groupes_stats_participation_legislature) sans aucune ligne de
+--     groupe à la date du scrutin (acteurs_groupes), attendu ce jour-là
+--     (mandat ASSEMBLEE, hors fonctions au Gouvernement : mêmes règles que
+--     agg_groupes_stats_participation_legislature), sans aucune ligne de
 --     vote sur ce scrutin. Un député membre de deux groupes le même jour
 --     (jour de changement) ne compte que pour le plus récent.
---   - Scrutins : un scrutin compte pour le groupe s'il s'est tenu pendant
---     qu'il avait au moins un membre, ou si l'un de ses membres y a une
---     ligne de vote. « Participé » : au moins un membre a voté pour,
---     contre ou abstention.
+--   - Motions de censure (type_scrutin_code = 'MOC') exclues du bilan :
+--     seuls les « pour » sont enregistrés, ne pas la voter n'est pas une
+--     absence.
+--   - Scrutins : un scrutin (hors censure) compte pour le groupe s'il
+--     s'est tenu pendant qu'il avait au moins un membre attendu, ou si
+--     l'un de ses membres y a une ligne de vote. « Participé » : au moins
+--     un membre a voté pour, contre ou abstention.
 --   - Sur la plupart des scrutins (amendements), seule une partie des
 --     députés vote : les absents dominent le total, c'est attendu.
 --
@@ -36,7 +41,7 @@
 --   - legislature             : législature du groupe
 --   - code                    : code court du groupe
 --   - libelle                 : nom du groupe
---   - nb_scrutins             : scrutins tenus pendant que le groupe existait
+--   - nb_scrutins             : scrutins hors censure tenus pendant que le groupe existait
 --   - nb_scrutins_participes  : dont scrutins où au moins un membre a voté
 --                               pour, contre ou abstention
 --   - nb_pour                 : votes « pour » de ses membres
@@ -48,22 +53,55 @@
 -- ============================================================
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_groupes_stats_votes_bilan AS
-WITH membres_scrutin AS (
-    -- Membres de chaque groupe à la date de chaque scrutin de sa législature ;
-    -- un député en deux groupes le même jour : le plus récent seulement.
-    SELECT DISTINCT ON (s.uid, ag.acteur_uid)
-           s.uid                 AS scrutin_uid,
-           ag.groupe_id,
-           ag.groupe_legislature AS legislature,
-           ag.acteur_uid
-    FROM scrutins s
-             JOIN acteurs_groupes ag
-                  ON ag.groupe_legislature = s.legislature_snapshot
-                      AND ag.date_debut <= s.date_scrutin
-                      AND (ag.date_fin IS NULL OR ag.date_fin >= s.date_scrutin)
-    WHERE s.date_scrutin IS NOT NULL
-    ORDER BY s.uid, ag.acteur_uid, ag.date_debut DESC, ag.groupe_id
+WITH mandats_depute AS (
+    SELECT DISTINCT m.acteur_uid,
+                    m.legislature,
+                    COALESCE(m.mandature_date_prise_fonction, m.date_debut) AS debut,
+                    COALESCE(m.date_fin, 'infinity'::date)                  AS fin
+    FROM mandats m
+    WHERE m.type_organe = 'ASSEMBLEE'
 ),
+     -- Scrutins où le député était attendu : pendant son mandat, hors fonctions
+     -- au Gouvernement commencées pendant le mandat, hors censure.
+     scrutins_attendus AS (
+         SELECT DISTINCT md.acteur_uid, md.legislature, s.uid AS scrutin_uid, s.date_scrutin
+         FROM mandats_depute md
+                  JOIN scrutins s
+                       ON s.legislature_snapshot = md.legislature
+                           AND s.date_scrutin BETWEEN md.debut AND md.fin
+         WHERE s.type_scrutin_code IS DISTINCT FROM 'MOC'
+           AND NOT EXISTS (SELECT 1
+                           FROM mandats g
+                           WHERE g.acteur_uid = md.acteur_uid
+                             AND g.type_organe = 'GOUVERNEMENT'
+                             AND g.date_debut > md.debut
+                             AND g.date_debut <= md.fin
+                             AND s.date_scrutin BETWEEN g.date_debut AND COALESCE(g.date_fin, md.fin))
+     ),
+     -- Membres de chaque groupe attendus à chaque scrutin de sa législature ;
+     -- un député en deux groupes le même jour : le plus récent seulement.
+     membres_scrutin AS (
+         SELECT DISTINCT ON (sa.scrutin_uid, sa.acteur_uid)
+                sa.scrutin_uid,
+                ag.groupe_id,
+                ag.groupe_legislature AS legislature,
+                sa.acteur_uid
+         FROM scrutins_attendus sa
+                  JOIN acteurs_groupes ag
+                       ON ag.acteur_uid = sa.acteur_uid
+                           AND ag.groupe_legislature = sa.legislature
+                           AND ag.date_debut <= sa.date_scrutin
+                           AND (ag.date_fin IS NULL OR ag.date_fin >= sa.date_scrutin)
+         ORDER BY sa.scrutin_uid, sa.acteur_uid, ag.date_debut DESC, ag.groupe_id
+     ),
+     -- Lignes de vote hors censure.
+     votes_hors_censure AS (
+         SELECT vd.*
+         FROM votes_deputes vd
+                  JOIN scrutins s ON s.uid = vd.scrutin_uid
+         WHERE vd.groupe_id IS NOT NULL
+           AND s.type_scrutin_code IS DISTINCT FROM 'MOC'
+     ),
      absents AS (
          SELECT ms.groupe_id,
                 ms.legislature,
@@ -84,8 +122,7 @@ WITH membres_scrutin AS (
                 COUNT(*) FILTER (WHERE vd.position = 'contre')                          AS nb_contre,
                 COUNT(*) FILTER (WHERE vd.position = 'abstention')                      AS nb_abstentions,
                 COUNT(*) FILTER (WHERE vd.position = 'non_votant')                      AS nb_non_votants
-         FROM votes_deputes vd
-         WHERE vd.groupe_id IS NOT NULL
+         FROM votes_hors_censure vd
          GROUP BY vd.groupe_id, vd.groupe_legislature
      ),
      scrutins_groupe AS (
@@ -94,8 +131,7 @@ WITH membres_scrutin AS (
                FROM membres_scrutin ms
                UNION
                SELECT vd.groupe_id, vd.groupe_legislature, vd.scrutin_uid
-               FROM votes_deputes vd
-               WHERE vd.groupe_id IS NOT NULL) u
+               FROM votes_hors_censure vd) u
          GROUP BY groupe_id, legislature
      )
 SELECT sg.groupe_id,
