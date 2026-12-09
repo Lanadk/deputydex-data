@@ -65,9 +65,9 @@ Ordre de travail : présence, puis rémunération (art. 159), puis votes (partic
 | groups | agg_groupes_stats_proximite_votes_legislature | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants) |
 | groups | agg_groupes_stats_proximite_votes_mensuelle | – | ✔ | ✅ (2026-12-08, fixtures + invariants) |
 | groups | agg_groupes_stats_expression_votes | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants) |
-| groups | agg_groupes_stats_couverture_scrutins | ✔ | – | ☑️ |
-| groups | agg_groupes_stats_votes_positions_politiques | ✔ | – | ☑️ |
-| groups | agg_groupes_stats_votes_positions_comptables | – | – | ☑️ |
+| groups | agg_groupes_stats_couverture_scrutins | ✔ | ✔ | ✅ (2026-12-09, fixtures + invariants) |
+| groups | agg_groupes_stats_votes_positions_politiques | ✔ | ✔ | ✅ (2026-12-09, fixtures + invariants) |
+| groups | ~~agg_groupes_stats_votes_positions_comptables~~ | – | – | supprimée (2026-12-09) |
 | groups | agg_groupes_stats_votes_bilan | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants) |
 | groups | agg_assemblee_stats_participation_legislature | – | ✔ | ✅ (2026-12-08, fixtures + invariants) |
 | deputes | agg_deputes_stats_votes | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants) |
@@ -328,6 +328,67 @@ Paires extrêmes L17 après correction : les plus proches RN–UDR 94,1, RN–UD
 ### Reste à faire
 
 1. Front : la phrase de méthode (« sur les scrutins où les deux se sont exprimés ») est juste ; y ajouter que les égalités ne donnent pas de position, et que censures et Congrès sont exclus.
+
+---
+## Fiche : couverture des scrutins et positions de vote des groupes (`agg_groupes_stats_couverture_scrutins`, `agg_groupes_stats_votes_positions_politiques`)
+
+Statut : ✅ validées le 2026-12-09, en-têtes `OK VALIDE`. Niveaux 1, 2 et 3 ✔. Niveau 4 : sans objet (l'AN ne publie pas ces chiffres par groupe ; les totaux redonnent les votes individuels publiés).
+
+### Questions
+
+- Couverture : « combien de scrutins le groupe a-t-il connus ? ». Le front affiche `nb_scrutins_couverts` sur la page d'un groupe (« scrutins de la législature »). Le taux n'est pas lu.
+- Positions : « quand ses membres votent, quelle part de pour, de contre et d'abstentions ? ». Lue par le front (thème « Positions de vote » des chiffres clés).
+
+### Ce qui a changé (2026-12-09)
+
+| Vue | Avant | Après |
+|---|---|---|
+| couverture | scrutins où le groupe est listé dans `scrutins_groupes`, censures comprises ; dénominateur : tous les scrutins | scrutins `SPO`/`SPS` dont la date est comprise entre la création et la dissolution du groupe (`organes.date_debut` / `date_fin`, bornes incluses, organes de type `GP`) ; dénominateur : scrutins `SPO`/`SPS` de la législature |
+| positions | votes individuels pour / contre / abstention, tous types de scrutin | mêmes votes, scrutins `SPO`/`SPS` seulement |
+| `agg_groupes_stats_votes_positions_comptables` | répartition depuis les décomptes, avec `non_votants_volontaires` | supprimée : lue par aucun écran, et elle comptait chaque abstention deux fois (le champ recopie les abstentions) |
+
+Pourquoi ne plus lire `scrutins_groupes` pour la couverture :
+- un groupe y est listé même sans aucun vote (11 216 lignes sans vote en L17, 5 045 en L16) : être listé ne dit rien de plus que « le groupe existait » ;
+- les 12 scrutins de L17 publiés sous `PO0` (n° 489 à 501) en manquaient à tous les groupes ;
+- les groupes du Sénat (Congrès) entraient dans `ref_groupes` avec 100 % de couverture.
+
+Pour les positions, les censures ne publient que des « pour » (4 656 votes en L16, 4 037 en L17, surtout de l'opposition) : elles gonflaient la part de « pour ». La source (votes individuels, délégations comprises) est gardée : les décomptes par groupe ont les mêmes défauts (`PO0`), et la part pour + contre redonne le taux d'expression.
+
+### Tests (niveau 2)
+
+`couverture-positions.it.spec.ts`, législature fictive 91, six scrutins dont une censure et un Congrès. Cas couverts :
+- couverture : groupe présent tout le mois (4 / 4), groupe dissous le jour d'un scrutin (compté, 2 / 4), successeur créé le lendemain (2 / 4), groupe listé dans des scrutins mais sans dates d'organe (0), groupe du Sénat (0) ;
+- positions : délégation comptée, non-votant (président de séance) ignoré, « pour » de la censure ignorés, abstention au Congrès ignorée. GA : 3 pour, 2 contre, 1 abstention sur 6 votes (50 / 33,33 / 16,67 %) ; GC : 1 pour, 1 abstention (50 / 50 %).
+
+### Contrôles sur la base (niveau 3, 2026-12-09)
+
+| Contrôle | Résultat |
+|---|---|
+| couverture : couverts ≤ scrutins de la législature, taux dans [0, 100], pas de doublon (groupe, législature) | ✔ 0 écart |
+| couverture : recalcul indépendant depuis les appartenances (au moins un membre à la date du scrutin) | ✔ 0 écart |
+| couverture : groupes successifs = législature | ✔ L16 SOC-NUPES 2 779 + SOC 1 292 = 4 071 ; L17 UDR 3 043 + UDDPLR 7 297 = 10 340 |
+| couverture : groupes présents toute la législature | ✔ 4 071 (L16) et 10 340 (L17), soit tous les scrutins `SPO`/`SPS` |
+| positions : pourcentages dans [0, 100], somme à 100 par groupe, nb_votes = total_votes, pas de doublon | ✔ 0 écart |
+| positions : somme des groupes = votes individuels `SPO`/`SPS` de la législature, par position | ✔ 0 écart (L16 266 043 / 292 935 / 35 286 ; L17 651 335 / 747 304 / 91 090) |
+| positions : part pour + contre = taux d'expression | ✔ sauf L16 GDR-NUPES (92,95 contre 92,94, décompte ≠ liste nominative, voir fiche expression) et L17 `NI` / `PO0` (98,10 contre 98,47, défaut `PO0`) |
+
+Défauts de l'open data relevés, sans effet sur la couverture (qui lit les dates des organes) :
+- L16 : après le renommage SOC-NUPES → SOC (19/10/2023), 549 votes de groupe restent publiés sous SOC-NUPES (novembre 2023 à mars 2024), et 8 sont publiés sous SOC le 14/12/2022, avant sa création. Ils pèsent sur les positions, l'expression et la cohésion de ces deux groupes ;
+- L17 : défaut `PO0` (voir fiche expression).
+
+Résultats L17 (positions, %) :
+
+| Groupe | pour | contre | abstention |
+|---|---|---|---|
+| EPR | 29,92 | 68,47 | 1,62 |
+| RN | 50,68 | 40,17 | 9,15 |
+| LFI-NFP | 47,75 | 47,46 | 4,79 |
+| UDDPLR | 48,36 | 40,92 | 10,72 |
+
+### Reste à faire
+
+1. **Front :** dans le thème « Positions de vote », remplacer « des votes exprimés » par « des votes » (une abstention n'est pas un suffrage exprimé).
+2. **Prod :** `DROP MATERIALIZED VIEW IF EXISTS agg_groupes_stats_votes_positions_comptables;` (retirée du registre, aucun job ne la supprime).
 
 ---
 ## Fiche : expression des votes des groupes (`agg_groupes_stats_expression_votes`)
