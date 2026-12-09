@@ -16,7 +16,8 @@ import { VIEW_REGISTRY, ViewEntry } from "../registry";
 //   - empreinte inconnue: vue créée avant ce mécanisme (ou à la main) → à
 //                         recréer une fois avec recreateView.ts ;
 //   - absente           : jamais créée → trtAggregatCollecte-oneshot.ts.
-// Ne modifie rien. Code de sortie 1 si une vue n'est pas à jour, avec les
+// Signale aussi les vues agg_*/mv_* encore en base mais retirées du registre.
+// syncViews.ts traite les quatre cas en une commande. Ne modifie rien. Code de sortie 1 si une vue n'est pas à jour, avec les
 // commandes à lancer : l'étape fait échouer le cron (updateAll.ts).
 //
 // Usage : npx ts-node src/workflow/aggregat/job/checkViews.ts
@@ -47,17 +48,37 @@ export async function checkViews(executor: SqlExecutor, registry: Record<string,
     }));
 }
 
-/** Commandes à lancer pour remettre les vues à jour (vide si tout est à jour). */
-export function fixCommands(checks: readonly ViewCheck[]): string[] {
-    const commands: string[] = [];
-    if (checks.some(check => check.status === "stale" || check.status === "unknown")) {
-        // --stale relit ce même état et recrée ces vues, une transaction par domaine.
-        commands.push("npx ts-node src/workflow/aggregat/job/recreateView.ts --stale --yes");
-    }
-    if (checks.some(check => check.status === "missing")) {
-        commands.push("npx ts-node src/workflow/aggregat/job/trtAggregatCollecte-oneshot.ts");
-    }
-    return commands;
+/**
+ * Préfixes des vues gérées par le registre. Une vue matérialisée ainsi nommée
+ * mais absente du registre a été retirée du repo (son .sql supprimé) : elle
+ * reste en base tant qu'on ne la supprime pas.
+ */
+export const MANAGED_VIEW_PREFIXES: readonly string[] = ["agg_", "mv_"];
+
+/** Vues matérialisées du schéma courant, nommées avec un des `prefixes`, absentes du registre. */
+export async function findRemovedViews(
+    executor: SqlExecutor,
+    registry: Record<string, ViewEntry>,
+    prefixes: readonly string[] = MANAGED_VIEW_PREFIXES
+): Promise<string[]> {
+    // "_" est un joker de LIKE : on l'échappe pour comparer le préfixe tel quel.
+    const patterns = prefixes.map(prefix => prefix.replace(/[\\%_]/g, "\\$&") + "%");
+    const { rows } = await executor.query<{ name: string }>(
+        `SELECT matviewname AS name
+         FROM pg_matviews
+         WHERE schemaname = current_schema() AND matviewname LIKE ANY($1::text[])
+         ORDER BY matviewname`,
+        [patterns]
+    );
+    return rows.map(row => row.name).filter(viewName => !registry[viewName]);
+}
+
+/** Commande à lancer pour remettre les vues à jour (vide si tout est à jour). */
+export function fixCommands(checks: readonly ViewCheck[], removed: readonly string[] = []): string[] {
+    const late = checks.some(check => check.status !== "up_to_date");
+    // syncViews relit ce même état : supprime les vues retirées, crée les absentes
+    // et recrée celles en retard, une transaction par domaine.
+    return late || removed.length > 0 ? ["npx ts-node src/workflow/aggregat/job/syncViews.ts --yes"] : [];
 }
 
 const STATUS_LABELS: Record<ViewStatus, string> = {
@@ -75,9 +96,10 @@ async function main(): Promise<void> {
 
     const checks = await checkViews(writerPool, VIEW_REGISTRY);
     const late = checks.filter(check => check.status !== "up_to_date");
+    const removed = await findRemovedViews(writerPool, VIEW_REGISTRY);
 
     logger.info(`${checks.length - late.length}/${checks.length} vue(s) à jour`);
-    if (late.length === 0) {
+    if (late.length === 0 && removed.length === 0) {
         logger.success("✅ Toutes les vues sont à jour de leur .sql");
         return;
     }
@@ -85,11 +107,14 @@ async function main(): Promise<void> {
     for (const check of late) {
         logger.error(`✗ ${check.viewName} (domaine: ${check.domain}) : ${STATUS_LABELS[check.status]}`);
     }
+    for (const viewName of removed) {
+        logger.error(`✗ ${viewName} : retirée du registre, encore en base`);
+    }
     if (late.some(check => check.status === "unknown")) {
         logger.info("Empreinte inconnue : vue créée avant l'enregistrement des empreintes (ou à la main). La recréer une fois l'initialise.");
     }
     logger.info("👉 Pour les remettre à jour :");
-    fixCommands(late).forEach(command => logger.info(`   ${command}`));
+    fixCommands(late, removed).forEach(command => logger.info(`   ${command}`));
     process.exitCode = 1;
 }
 

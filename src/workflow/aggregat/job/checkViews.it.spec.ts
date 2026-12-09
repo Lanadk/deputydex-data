@@ -81,7 +81,7 @@ describe('checkViews / recreateViews (integration)', () => {
         expect(Object.fromEntries(checks.map(c => [c.viewName, c.status]))).toEqual({
             [source]: 'stale', [dependent]: 'up_to_date', [neverCreated]: 'missing',
         });
-        expect(fixCommands(checks)[0]).toBe('npx ts-node src/workflow/aggregat/job/recreateView.ts --stale --yes');
+        expect(fixCommands(checks)[0]).toBe('npx ts-node src/workflow/aggregat/job/syncViews.ts --yes');
     });
 
     it('recreateViews applique le nouveau .sql et recrée la vue dépendante emportée par le CASCADE', async () => {

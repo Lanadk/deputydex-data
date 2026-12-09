@@ -59,7 +59,7 @@ demande une confirmation explicite avant tout job « One shot ».
 - Idempotence = protège uniquement le cas **« nouvelle vue »**. Si la définition SQL d'une vue **déjà créée**
   est modifiée, `IF NOT EXISTS` l'ignore : la base garde l'ancienne définition. `checkViews.ts` le détecte
   (voir « Vérifier que les vues sont à jour » ci-dessous) et fait échouer le cron `updateAll.ts` ; pour
-  propager le changement, utiliser `recreateView.ts` (voir « Modifier la définition d'une vue déjà créée »)
+  propager le changement, utiliser `syncViews.ts` ou `recreateView.ts` (voir plus bas)
   plutôt qu'un `DROP` à la main.
 - Toujours ajouter une nouvelle vue aux **deux** jobs du domaine concerné (`VIEWS` dans `aggregation.ts` et
   `aggregation-oneshot.ts`, cette dernière exportée pour alimenter `registry.ts`) ainsi qu'au fichier `.sql`
@@ -94,6 +94,28 @@ puis traite les domaines dans l'ordre du registre, **une transaction par domaine
 sont bloquées que sur les vues du domaine en cours). Avant chaque domaine, il relit l'état et saute les vues
 déjà recréées par le `CASCADE` d'un domaine précédent. Sans `--yes`, il liste seulement les vues par domaine.
 Les vues créées avant ce mécanisme sont toutes « empreinte inconnue » : un `--stale --yes` les initialise.
+
+## Aligner la base sur le repo : `syncViews.ts`
+
+`syncViews.ts` traite tous les cas du tableau en une commande, sans toucher aux vues à jour :
+
+1. supprime les vues retirées du registre (`DROP` **sans** `CASCADE`, en une transaction : si une vue en
+   dépend encore, rien n'est supprimé et le job échoue) ;
+2. crée les vues absentes et recrée les vues en retard ou d'empreinte inconnue, domaine par domaine dans
+   l'ordre du registre (même mécanique que `recreateView.ts --stale`, une transaction par domaine) ;
+3. vide le cache du front.
+
+Sans changement, il ne fait rien : le déploiement de l'ETL le lance à chaque push (deputydex-cd, rôle
+`deploy-etl-sql`), après les référentiels et l'enrichissement. Une vue créée ou recréée part des données du
+moment ; les autres sont rafraîchies par le cron quotidien. Sans `--yes`, il liste seulement ce qu'il ferait.
+
+```bash
+npx ts-node src/workflow/aggregat/job/syncViews.ts          # dry-run
+npx ts-node src/workflow/aggregat/job/syncViews.ts --yes
+```
+
+Pour supprimer une vue : retirer son `.sql` et son nom des `VIEWS` des deux jobs du domaine, l'ajouter à
+`prisma/drop-views.ts` ; le déploiement suivant la supprime de la base.
 
 ## Modifier la définition d'une vue déjà créée
 
@@ -156,3 +178,5 @@ contre la base de prod (`DB_URL` pointé dessus). Les vues déjà existantes son
 manquante est créée. Côté `deputydex-cd`, le rôle Ansible `deploy-etl-sql` (playbook dédié, chaîné juste après
 `deploy-etl` — qui lui reste Prisma-only) exécute maintenant cette étape automatiquement à chaque déploiement,
 avec les jobs referentials et enrichment — voir `ansible/roles/deploy-etl-sql/tasks/main.yml`.
+
+

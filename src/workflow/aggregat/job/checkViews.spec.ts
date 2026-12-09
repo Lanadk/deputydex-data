@@ -33,19 +33,17 @@ describe("checkViews", () => {
             expect(fixCommands([check("agg_a", "up_to_date")])).toEqual([]);
         });
 
-        it("recrée les vues en retard et d'empreinte inconnue avec recreateView --stale", () => {
-            expect(fixCommands([check("agg_a", "stale"), check("agg_b", "up_to_date")])).toEqual([
-                "npx ts-node src/workflow/aggregat/job/recreateView.ts --stale --yes",
-            ]);
-            expect(fixCommands([check("agg_c", "unknown")])).toEqual([
-                "npx ts-node src/workflow/aggregat/job/recreateView.ts --stale --yes",
-            ]);
+        it("une seule commande, syncViews, dès qu'une vue est en retard, inconnue ou absente", () => {
+            for (const status of ["stale", "unknown", "missing"] as ViewStatus[]) {
+                expect(fixCommands([check("agg_a", status), check("agg_b", "up_to_date")])).toEqual([
+                    "npx ts-node src/workflow/aggregat/job/syncViews.ts --yes",
+                ]);
+            }
         });
 
-        it("crée les vues absentes avec le one-shot", () => {
-            expect(fixCommands([check("agg_a", "missing"), check("agg_b", "stale")])).toEqual([
-                "npx ts-node src/workflow/aggregat/job/recreateView.ts --stale --yes",
-                "npx ts-node src/workflow/aggregat/job/trtAggregatCollecte-oneshot.ts",
+        it("syncViews aussi quand une vue retirée du registre est encore en base", () => {
+            expect(fixCommands([check("agg_a", "up_to_date")], ["agg_retiree"])).toEqual([
+                "npx ts-node src/workflow/aggregat/job/syncViews.ts --yes",
             ]);
         });
     });
