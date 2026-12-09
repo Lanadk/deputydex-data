@@ -89,9 +89,21 @@ run_aggregate_recreate_view() {
 }
 
 # Liste les vues en base dont la définition est en retard sur leur .sql (lecture
-# seule), avec la commande recreateView.ts à lancer.
+# seule), ou retirées du registre, avec la commande syncViews.ts à lancer.
 run_aggregate_check_views() { "$TS_NODE" ./workflow/aggregat/job/checkViews.ts; }
 
+# Aligne la base sur le repo : supprime les vues retirées, crée les absentes,
+# recrée celles en retard (voir aggregat/repo.md). Affiche d'abord le dry-run,
+# puis demande confirmation avant de passer --yes.
+run_aggregate_sync_views() {
+    "$TS_NODE" ./workflow/aggregat/job/syncViews.ts || return
+    read -p "Appliquer ? (y/N) : " confirm
+    if [[ "$confirm" == "y" || "$confirm" == "Y" ]]; then
+        "$TS_NODE" ./workflow/aggregat/job/syncViews.ts --yes
+    else
+        echo "Annulé."
+    fi
+}
 # -- Referentiels  ---------------------------------------------------------------
 run_update_all_referentials_tables() { "$TS_NODE" ./workflow/referentials/job/trtUpdateReferentials.ts; }
 
@@ -251,6 +263,7 @@ aggregate_menu() {
         echo "14) Aggregate Rémunération (Refresh)"
         echo "15) Aggregate Rémunération (Create - One shot)"
         echo "16) Check Views (vues en retard sur leur .sql)"
+        echo "17) Sync Views (supprime / crée / recrée les vues pour suivre le repo)"
         echo "0) Back"
         echo ""
         echo "=============================================="
@@ -273,6 +286,7 @@ aggregate_menu() {
             14) run_aggregate_remuneration_refresh ;;
             15) run_aggregate_remuneration_one_shot ;;
             16) run_aggregate_check_views ;;
+            17) run_aggregate_sync_views ;;
             0) return ;;
             *) echo "⚠️  Invalid option, please try again." ;;
         esac

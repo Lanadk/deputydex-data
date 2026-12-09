@@ -388,7 +388,7 @@ Résultats L17 (positions, %) :
 ### Reste à faire
 
 1. **Front :** dans le thème « Positions de vote », remplacer « des votes exprimés » par « des votes » (une abstention n'est pas un suffrage exprimé).
-2. **Prod :** `DROP MATERIALIZED VIEW IF EXISTS agg_groupes_stats_votes_positions_comptables;` (retirée du registre, aucun job ne la supprime).
+2. **Prod :** `agg_groupes_stats_votes_positions_comptables` est retirée du registre ; `syncViews.ts` la supprime de la base au déploiement (voir `aggregat/repo.md`).
 
 ---
 ## Fiche : expression des votes des groupes (`agg_groupes_stats_expression_votes`)
