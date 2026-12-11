@@ -1,45 +1,35 @@
--- OK VALIDE (2026-09-22, scrutin recalculé à la main — voir
--- agg_groupes_stats_cohesion_legislature.sql pour le détail)
-
+-- OK VALIDE (2026-12-11, fixtures cohesion.it.spec.ts + invariants sur la base, voir aggregat/VALIDATION.md)
 -- ============================================================
 -- VIEW : agg_groupes_stats_cohesion_mensuelle
 -- ============================================================
--- Cohésion politique mensuelle des groupes parlementaires
+-- Cohésion des groupes parlementaires, par mois
 --
--- Logique :
---   - Pour chaque (scrutin, groupe), calcule l'Agreement Index de
---     Hix/Noury/Roland (2005) : AI = (max(Y,N,A) - 0,5*((Y+N+A) -
---     max(Y,N,A))) / (Y+N+A), avec Y/N/A = pour/contre/abstention DU
---     GROUPE sur ce scrutin (source scrutins_groupes_agregats,
---     comptages bruts) — même formule que
---     agg_groupes_stats_cohesion_legislature, voir ce fichier pour le
---     détail de la validation et pourquoi la
---     position "majoritaire" est RECALCULÉE ici (max(Y,N,A)) plutôt
---     que lue depuis scrutins_groupes.position_majoritaire.
---   - Le taux de cohésion final est la moyenne NON pondérée des AI par
---     scrutin (chaque scrutin = une observation, quel que soit son
---     nombre de votants) — convention standard des indices de
---     cohésion parlementaire (cf. VoteWatch Europe, Hix/Noury/Roland)
---   - Seuls les scrutins où au moins 5 membres du groupe ont voté
---     (pour/contre/abstention) sont pris en compte
---   - Le taux de cohésion est exprimé sur une échelle de 0 à 1
---   - ATTENTION lecture : un mois avec très peu de scrutins (ex: 1
---     seul scrutin en rentrée parlementaire) peut afficher un score
---     très éloigné des mois voisins — ce n'est PAS du bruit
---     statistique à filtrer, un scrutin serré/contesté isolé est un
---     vrai événement (cf. DR/09-2025, recalculé à la main). Pas de
---     plancher de nb_scrutins_mois ici, volontairement.
+-- Même calcul que agg_groupes_stats_cohesion_legislature (voir ce
+-- fichier pour le détail), découpé par mois du scrutin :
+--   - part alignée = max(Y, N, A) / T, mise en avant par le front ;
+--   - Agreement Index de Hix, Noury et Roland =
+--     (max(Y, N, A) - 0,5 × (T - max(Y, N, A))) / T ;
+--   - moyennes NON pondérées des scrutins du mois ;
+--   - scrutins où au moins 5 membres du groupe ont voté ;
+--   - scrutins publics de l'Assemblée seulement (SPO, SPS) : motions de
+--     censure et Congrès exclus.
+--
+-- Lecture : un mois avec très peu de scrutins (ex. un seul scrutin en
+-- rentrée) peut afficher un score éloigné des mois voisins. Ce n'est pas
+-- du bruit à filtrer : un scrutin serré isolé est un vrai événement. Pas
+-- de plancher de nb_scrutins_mois, volontairement.
 --
 -- Colonnes :
 --   - groupe_id            : identifiant technique du groupe
 --   - legislature          : législature
 --   - code                 : code court du groupe
 --   - libelle              : nom du groupe
---   - mois                 : mois d'observation
---   - nb_scrutins_mois     : nombre de scrutins du mois pris en compte
---   - nb_votes_eligibles   : nombre total de votes comparables (pour+contre+abstention)
---   - nb_votes_alignes     : nombre total de votes alignés avec la position majoritaire RECALCULÉE (max(Y,N,A))
---   - taux_cohesion        : score de cohésion (Agreement Index), entre 0 et 1
+--   - mois                 : premier jour du mois
+--   - nb_scrutins_mois     : scrutins du mois pris en compte
+--   - nb_votes_eligibles   : somme des votants (pour + contre + abstention)
+--   - nb_votes_alignes     : somme des votes alignés sur la position majoritaire
+--   - taux_alignement      : part alignée moyenne, entre 1/3 et 1
+--   - taux_cohesion        : Agreement Index moyen, entre 0 et 1
 -- ============================================================
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_groupes_stats_cohesion_mensuelle AS
@@ -57,6 +47,7 @@ WITH cohesion_par_scrutin AS (
              INNER JOIN scrutins s
                         ON s.uid = sga.scrutin_uid
     WHERE s.date_scrutin IS NOT NULL
+      AND s.type_scrutin_code IN ('SPO', 'SPS')
       AND (
               COALESCE(sga.pour, 0)
                   + COALESCE(sga.contre, 0)
@@ -71,10 +62,12 @@ WITH cohesion_par_scrutin AS (
              cps.mois,
              cps.total_votants,
              GREATEST(cps.pour, cps.contre, cps.abstentions) AS max_position,
+             GREATEST(cps.pour, cps.contre, cps.abstentions)::numeric
+                 / cps.total_votants AS part_alignee_scrutin,
              (
                  GREATEST(cps.pour, cps.contre, cps.abstentions)::numeric
                      - 0.5 * (cps.total_votants - GREATEST(cps.pour, cps.contre, cps.abstentions))
-             ) / NULLIF(cps.total_votants, 0) AS taux_cohesion_scrutin
+             ) / cps.total_votants AS taux_cohesion_scrutin
          FROM cohesion_par_scrutin cps
      )
 SELECT
@@ -86,6 +79,7 @@ SELECT
     COUNT(DISTINCT c.scrutin_uid) AS nb_scrutins_mois,
     SUM(c.total_votants) AS nb_votes_eligibles,
     SUM(c.max_position) AS nb_votes_alignes,
+    ROUND(AVG(c.part_alignee_scrutin), 4) AS taux_alignement,
     ROUND(AVG(c.taux_cohesion_scrutin), 4) AS taux_cohesion
 FROM cohesion_par_scrutin_calculee c
          LEFT JOIN ref_groupes rg

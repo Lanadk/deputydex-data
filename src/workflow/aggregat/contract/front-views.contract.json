@@ -19,6 +19,7 @@
         "code": "character varying",
         "libelle": "character varying",
         "mois": "date",
+        "taux_alignement": "numeric",
         "taux_cohesion": "numeric"
     },
     "agg_groupes_stats_cohesion_legislature": {
@@ -27,6 +28,7 @@
         "code": "character varying",
         "libelle": "character varying",
         "nb_scrutins_couverts": "bigint",
+        "taux_alignement": "numeric",
         "taux_cohesion": "numeric"
     },
     "agg_groupes_stats_couverture_scrutins": {
