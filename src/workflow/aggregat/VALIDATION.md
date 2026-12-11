@@ -58,8 +58,8 @@ Ordre de travail : présence, puis rémunération (art. 159), puis votes (partic
 | remuneration | mv_deputes_scrutins_sessions | – | ✔ | ✅ |
 | remuneration | agg_deputes_remuneration_simulation | ✔ | ✔ | ✅ |
 | remuneration | agg_assemblee_remuneration_simulation | ✔ | ✔ | ✅ |
-| groups | agg_groupes_stats_cohesion_legislature | ✔ | – | ✅ (2026-09-22, scrutin recalculé à la main) |
-| groups | agg_groupes_stats_cohesion_mensuelle | ✔ | – | ✅ (2026-09-22, scrutin recalculé à la main) |
+| groups | agg_groupes_stats_cohesion_legislature | ✔ | ✔ | ✅ (2026-12-11, fixtures + invariants) |
+| groups | agg_groupes_stats_cohesion_mensuelle | ✔ | ✔ | ✅ (2026-12-11, fixtures + invariants) |
 | groups | agg_groupes_stats_participation_legislature | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants) |
 | groups | agg_groupes_stats_participation_mensuelle | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants) |
 | groups | agg_groupes_stats_proximite_votes_legislature | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants) |
@@ -328,6 +328,76 @@ Paires extrêmes L17 après correction : les plus proches RN–UDR 94,1, RN–UD
 ### Reste à faire
 
 1. Front : la phrase de méthode (« sur les scrutins où les deux se sont exprimés ») est juste ; y ajouter que les égalités ne donnent pas de position, et que censures et Congrès sont exclus.
+
+---
+## Fiche : cohésion des groupes (`agg_groupes_stats_cohesion_legislature` et `_mensuelle`)
+
+Statut : ✅ validée le 2026-12-11, les 2 vues portent l'en-tête `OK VALIDE`. Niveaux 1, 2 et 3 ✔. Niveau 4 : l'AN ne publie pas de cohésion par groupe ; les décomptes par groupe sont ceux de l'open data, recoupés avec les votes individuels.
+
+### Question
+
+« Quand les membres d'un groupe votent, à quel point votent-ils dans le même sens ? » Lue par le front : thème « La cohésion des groupes » des chiffres clés (classement, groupes extrêmes, évolution mensuelle) et page d'un groupe.
+
+### Définitions et formule
+
+Pour un groupe et un scrutin, d'après les décomptes `scrutins_groupes_agregats` (délégations comprises) : Y = pour, N = contre, A = abstentions, T = Y + N + A. La position majoritaire est recalculée (max(Y, N, A)), le champ publié `position_majoritaire` n'est pas lu (voir fiche proximité).
+
+Deux mesures sont calculées :
+
+```
+taux_alignement = moyenne des scrutins de  max(Y, N, A) / T                       (de 1/3 à 1)
+taux_cohesion   = moyenne des scrutins de  (max(Y, N, A) - 0,5 × (T - max)) / T    (de 0 à 1)
+```
+
+- **Part alignée** (`taux_alignement`) : part des votants qui suivent la position majoritaire du groupe. C'est la mesure mise en avant par le front (« 91 % des votes suivent la ligne du groupe »).
+- **Agreement Index** (`taux_cohesion`) de Hix, Noury et Roland (2005) : l'indicateur de référence des études parlementaires. Il pénalise chaque vote minoritaire pour placer à 0 le groupe le plus divisé possible (trois tiers égaux). Le front le cite à côté, comme indice de cohésion.
+- Sur un scrutin, `indice = 1,5 × part - 0,5`. Les moyennes étant non pondérées, la relation tient aussi pour le groupe : les deux mesures donnent le même classement.
+
+Exemple : 8 pour et 2 contre, part alignée 80 %, indice (8 - 1) / 10 = 0,70.
+
+### Règles retenues (2026-12-11)
+
+1. **Moyenne non pondérée des scrutins** : chaque scrutin compte pour une observation, quel que soit son nombre de votants. Le ratio des sommes reste disponible (`nb_votes_alignes / nb_votes_eligibles`).
+2. **Au moins 5 votants du groupe** sur le scrutin. Un scrutin où un ou deux membres votent est unanime par construction et ne dit rien de la cohésion. Le seuil pèse surtout sur les petits groupes : LIOT L17 a 8 338 scrutins avec au moins un votant, 1 778 avec au moins 5 ; sans seuil, son indice passerait de 0,78 à 0,86.
+3. **Scrutins publics de l'Assemblée seulement (`SPO`, `SPS`)**, comme la proximité et l'expression :
+   - motions de censure exclues : seuls les « pour » y sont recensés (art. 49, al. 2 de la Constitution), chaque groupe y paraissait unanime (197 lignes à 1,0) ;
+   - Congrès exclu (`VTCGR5L16V1`) : 9 groupes du Sénat entraient dans la vue en L16.
+4. **Égalité** : la part alignée vaut la part de l'une des positions à égalité (3 pour, 3 contre : 50 %).
+
+### Tests (niveau 2)
+
+`cohesion.it.spec.ts`, législature fictive 90, deux groupes et cinq scrutins sur deux mois : scrutin solennel, groupe sous le seuil de 5 votants, partage en trois, égalité, motion de censure, Congrès. Valeurs attendues calculées à la main : GA part 0,5667, indice 0,35 ; GB part 0,875, indice 0,8125 ; et par mois.
+
+### Contrôles sur la base (niveau 3, 2026-12-11)
+
+Base locale, L16 et L17, après recréation des vues (26 lignes par législature, 518 lignes mensuelles).
+
+| Contrôle | Résultat |
+|---|---|
+| part dans [1/3, 1], indice dans [0, 1], alignés ≤ votants ≤ 3 × alignés | ✔ 0 écart |
+| indice = 1,5 × part - 0,5 (à l'arrondi près) | ✔ 0 écart |
+| doublons (groupe, législature) et (groupe, législature, mois) | ✔ 0 |
+| législature = somme des mois (scrutins, votants, alignés) ; taux = moyenne des mois pondérée par les scrutins | ✔ 0 écart (≤ 0,0001 d'arrondi) |
+| recalcul indépendant depuis les votes individuels (`votes_deputes`) | ✔ 0 écart, sauf `PO0` en L17 (défaut connu, voir fiche expression) |
+
+Effet de l'exclusion des censures et du Congrès sur l'indice : au plus 0,16 point (GDR-NUPES L16), 0,59 pour NI-16 ; les 9 groupes du Sénat sortent de L16.
+
+Résultats L17 (hors non-inscrits) :
+
+| Groupe | part alignée | indice |
+|---|---|---|
+| LFI-NFP | 98,9 % | 0,984 |
+| RN | 98,5 % | 0,977 |
+| ECOS | 97,0 % | 0,956 |
+| EPR | 95,1 % | 0,927 |
+| DR | 92,4 % | 0,886 |
+| HOR | 90,8 % | 0,862 |
+| LIOT | 85,4 % | 0,781 |
+
+### Reste à faire
+
+1. ~~**Front :** afficher `taux_alignement` comme chiffre principal et `taux_cohesion` comme indice de Hix sur 100, avec sa définition ; préciser que censures et Congrès sont exclus.~~ Fait (branche front `feat/cohesion-part-alignee`). À déployer après ces vues : le front lit la colonne `taux_alignement`.
+2. **Données :** la ligne `PO0` (NI, L17, 9 scrutins) vient du défaut des scrutins 489 à 501 ; le front l'exclut déjà.
 
 ---
 ## Fiche : couverture des scrutins et positions de vote des groupes (`agg_groupes_stats_couverture_scrutins`, `agg_groupes_stats_votes_positions_politiques`)
