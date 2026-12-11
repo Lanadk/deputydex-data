@@ -90,7 +90,25 @@ run_aggregate_recreate_view() {
 
 # Liste les vues en base dont la définition est en retard sur leur .sql (lecture
 # seule), ou retirées du registre, avec la commande syncViews.ts à lancer.
-run_aggregate_check_views() { "$TS_NODE" ./workflow/aggregat/job/checkViews.ts; }
+# checkViews sort en code 1 dès qu'une vue est à reprendre : sans le `||`,
+# `set -e` fermerait le menu juste après le rapport.
+run_aggregate_check_views() {
+    "$TS_NODE" ./workflow/aggregat/job/checkViews.ts \
+        || echo "⚠️  Des vues sont à remettre à jour : s) Sync Views ou r) Recreate Stale Views."
+}
+
+# Recrée seulement les vues en retard sur leur .sql ou d'empreinte inconnue
+# (ni création des absentes, ni suppression des retirées : c'est syncViews).
+# Affiche d'abord le dry-run, puis demande confirmation avant de passer --yes.
+run_aggregate_recreate_stale() {
+    "$TS_NODE" ./workflow/aggregat/job/recreateView.ts --stale || return
+    read -p "Recréer ces vues (DROP CASCADE + CREATE) ? (y/N) : " confirm
+    if [[ "$confirm" == "y" || "$confirm" == "Y" ]]; then
+        "$TS_NODE" ./workflow/aggregat/job/recreateView.ts --stale --yes
+    else
+        echo "Annulé."
+    fi
+}
 
 # Aligne la base sur le repo : supprime les vues retirées, crée les absentes,
 # recrée celles en retard (voir aggregat/repo.md). Affiche d'abord le dry-run,
@@ -104,6 +122,13 @@ run_aggregate_sync_views() {
         echo "Annulé."
     fi
 }
+
+# -- Cache du front --------------------------------------------------------------
+# Vide le cache serveur du front, puis le préchauffe (configuration : .env
+# déployé par deputydex-cd ; sans configuration, l'étape est ignorée).
+run_front_cache_revalidate()    { "$TS_NODE" ./workflow/_common/job/revalidateFrontCache.ts || echo "⚠️  Le front n'a pas vidé son cache (voir ci-dessus)."; }
+run_front_cache_warm()          { "$TS_NODE" ./workflow/_common/job/warmFrontCache.ts; }
+
 # -- Referentiels  ---------------------------------------------------------------
 run_update_all_referentials_tables() { "$TS_NODE" ./workflow/referentials/job/trtUpdateReferentials.ts; }
 
@@ -264,6 +289,7 @@ aggregate_menu() {
         echo "15) Aggregate Rémunération (Create - One shot)"
         echo "16) Check Views (vues en retard sur leur .sql)"
         echo "17) Sync Views (supprime / crée / recrée les vues pour suivre le repo)"
+        echo "18) Recreate Stale Views (recrée seulement les vues en retard)"
         echo "0) Back"
         echo ""
         echo "=============================================="
@@ -287,6 +313,7 @@ aggregate_menu() {
             15) run_aggregate_remuneration_one_shot ;;
             16) run_aggregate_check_views ;;
             17) run_aggregate_sync_views ;;
+            18) run_aggregate_recreate_stale ;;
             0) return ;;
             *) echo "⚠️  Invalid option, please try again." ;;
         esac
@@ -348,6 +375,15 @@ while true; do
     echo "  10) Recreate View(s) (DROP + CREATE, on demand)"
     echo " "
     echo " ----------- "
+    echo "  VUES & CACHE"
+    echo " ----------- "
+    echo "  c)  Check Views          (lecture seule : vues en retard, absentes, retirées)"
+    echo "  s)  Sync Views           (aligne la base sur le repo : supprime / crée / recrée)"
+    echo "  r)  Recreate Stale Views (recrée seulement les vues en retard)"
+    echo "  f)  Revalidate Front Cache"
+    echo "  w)  Warm Front Cache"
+    echo " "
+    echo " ----------- "
     echo "  UNIT JOBS"
     echo " ----------- "
     echo "  11) See unit Jobs"
@@ -369,6 +405,11 @@ while true; do
         8) echo "📊 Referentials Update ..."  &&  run_update_all_referentials_tables ;;
         9) echo "📊 Enrichment All ..."  &&  run_all_enrichment_tables ;;
         10) run_aggregate_recreate_view ;;
+        c|C) run_aggregate_check_views ;;
+        s|S) run_aggregate_sync_views ;;
+        r|R) run_aggregate_recreate_stale ;;
+        f|F) echo "🧹 Revalidate Front Cache..." && run_front_cache_revalidate ;;
+        w|W) echo "🔥 Warm Front Cache..." && run_front_cache_warm ;;
         11) unit_job_menu ;;
         u|U) echo "🗓  Update Dataset Monitoring..." && run_monitor_dataset_update ;;
         0) echo "Bye! 👋" && exit 0 ;;
