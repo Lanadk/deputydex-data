@@ -73,6 +73,11 @@ async function main(): Promise<void> {
         },
         {
             kind: "sqlFile",
+            label: "Creating activity score themes referentials table",
+            path: path.join(scriptsDir, "score/referentials/ref_score_themes.sql"),
+        },
+        {
+            kind: "sqlFile",
             label: "[VERIFY] Final row counts",
             path: path.join(scriptsDir, "_shared/verify_final_count_ref_tables.sql"),
         },

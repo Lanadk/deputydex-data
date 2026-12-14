@@ -8,6 +8,7 @@ import { VIEWS as DEBATS_VIEWS } from './debats/aggregation-oneshot';
 import { VIEWS as SCRUTINS_VIEWS } from './scrutins/aggregation-oneshot';
 import { VIEWS as PRESENCE_VIEWS } from './presence/aggregation-oneshot';
 import { VIEWS as REMUNERATION_VIEWS } from './remuneration/aggregation-oneshot';
+import { VIEWS as SCORE_VIEWS } from './score/aggregation-oneshot';
 
 describe('aggregationSteps', () => {
     it('create : une étape createView par vue, avec le .sql du domaine, dans l\'ordre donné', () => {
@@ -64,5 +65,23 @@ describe('domaine remuneration', () => {
         }
         expect(rang('agg_deputes_remuneration_sessions')).toBeLessThan(rang('agg_assemblee_remuneration_sessions'));
         expect(rang('agg_deputes_remuneration')).toBeLessThan(rang('agg_assemblee_remuneration'));
+    });
+});
+
+describe('domaine score', () => {
+    it('chaque vue a son fichier .sql', () => {
+        for (const view of SCORE_VIEWS) {
+            expect(fs.existsSync(path.join(aggregationScriptsDir('score'), `${view}.sql`))).toBe(true);
+        }
+    });
+
+    it('chaque vue est créée après celles qu\'elle lit', () => {
+        expect(SCORE_VIEWS).toEqual([
+            'mv_deputes_score_valeurs',
+            'agg_deputes_score_themes',
+            'agg_deputes_score',
+            'agg_groupes_score_themes',
+            'agg_groupes_score',
+        ]);
     });
 });

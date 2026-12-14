@@ -8,6 +8,7 @@ import { VIEWS as DEBATS_VIEWS } from "./job/debats/aggregation-oneshot";
 import { VIEWS as SCRUTINS_VIEWS } from "./job/scrutins/aggregation-oneshot";
 import { VIEWS as PRESENCE_VIEWS } from "./job/presence/aggregation-oneshot";
 import { VIEWS as REMUNERATION_VIEWS } from "./job/remuneration/aggregation-oneshot";
+import { VIEWS as SCORE_VIEWS } from "./job/score/aggregation-oneshot";
 
 // ==============================================================================
 // REGISTRE DES VUES D'AGREGATION
@@ -30,6 +31,7 @@ const DOMAINS: Array<{ label: string; views: readonly string[] }> = [
     { label: "scrutins", views: SCRUTINS_VIEWS },
     { label: "presence", views: PRESENCE_VIEWS },
     { label: "remuneration", views: REMUNERATION_VIEWS },
+    { label: "score", views: SCORE_VIEWS },
 ];
 
 export interface ViewEntry {
