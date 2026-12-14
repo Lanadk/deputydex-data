@@ -963,6 +963,28 @@ model RefIndemnitesParlementaires {
   @@map("ref_indemnites_parlementaires")
 }
 
+/// Thèmes du score d'activité des députés et des groupes : libellé, poids et
+/// seuil de classement de chaque thème. Lu par les vues du domaine score des
+/// agrégations ; changer un poids prend effet au rafraîchissement suivant.
+model RefScoreThemes {
+  id          Int      @id @default(autoincrement())
+  /// Clé du thème lue par le front (ex. `votes_solennels`, `rapports`).
+  theme       String   @unique @db.VarChar(40)
+  libelle     String   @db.VarChar(100)
+  description String   @db.Text
+  /// Poids relatif du thème (0 = thème désactivé) ; ramené en % du total par les vues.
+  poids       Decimal  @db.Decimal(6, 2)
+  /// Unité de la valeur affichée : `pourcentage`, `par_mois` ou `par_an`.
+  unite       String   @db.VarChar(20)
+  /// Base minimale pour être classé sur le thème (scrutins attendus,
+  /// convocations ou mois de mandat, selon le thème).
+  seuil       Decimal  @db.Decimal(10, 2)
+  created_at  DateTime @default(now()) @db.Timestamp(6)
+  updated_at  DateTime @default(now()) @updatedAt @db.Timestamp(6)
+
+  @@map("ref_score_themes")
+}
+
 // ============================================
 // AMENDEMENTS
 // ============================================

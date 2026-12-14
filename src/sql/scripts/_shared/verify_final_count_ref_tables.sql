@@ -22,4 +22,6 @@ UNION ALL
 SELECT 'ref_fonctions_definitions', COUNT(*) FROM ref_fonctions_definitions
 UNION ALL
 SELECT 'ref_indemnites_parlementaires', COUNT(*) FROM ref_indemnites_parlementaires
+UNION ALL
+SELECT 'ref_score_themes', COUNT(*) FROM ref_score_themes
 ORDER BY table_name;
