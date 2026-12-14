@@ -56,6 +56,9 @@ run_aggregate_deputes_one_shot()  { "$TS_NODE" ./workflow/aggregat/job/deputes/a
 run_aggregate_deputes_refresh()   { "$TS_NODE" ./workflow/aggregat/job/deputes/aggregation.ts; }
 run_aggregate_remuneration_one_shot() { "$TS_NODE" ./workflow/aggregat/job/remuneration/aggregation-oneshot.ts; }
 run_aggregate_remuneration_refresh()  { "$TS_NODE" ./workflow/aggregat/job/remuneration/aggregation.ts; }
+# Score : lit la présence, à jour avant lui.
+run_aggregate_score_one_shot()    { "$TS_NODE" ./workflow/aggregat/job/score/aggregation-oneshot.ts; }
+run_aggregate_score_refresh()     { "$TS_NODE" ./workflow/aggregat/job/score/aggregation.ts; }
 # Présence : les briques (reunions, debats, scrutins) puis leur consolidation (presence), dans cet ordre.
 # Arrêt au premier échec : la présence ne doit pas être (re)calculée sur une brique en échec.
 run_aggregate_presence_refresh() {
@@ -290,6 +293,8 @@ aggregate_menu() {
         echo "16) Check Views (vues en retard sur leur .sql)"
         echo "17) Sync Views (supprime / crée / recrée les vues pour suivre le repo)"
         echo "18) Recreate Stale Views (recrée seulement les vues en retard)"
+        echo "19) Aggregate Score (Refresh)"
+        echo "20) Aggregate Score (Create - One shot)"
         echo "0) Back"
         echo ""
         echo "=============================================="
@@ -314,6 +319,8 @@ aggregate_menu() {
             16) run_aggregate_check_views ;;
             17) run_aggregate_sync_views ;;
             18) run_aggregate_recreate_stale ;;
+            19) run_aggregate_score_refresh ;;
+            20) run_aggregate_score_one_shot ;;
             0) return ;;
             *) echo "⚠️  Invalid option, please try again." ;;
         esac

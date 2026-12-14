@@ -585,5 +585,45 @@
         "nb_deputes_avec_retenue_simulee": "integer",
         "retenues_total": "numeric",
         "retenues_simulees_total": "numeric"
+    },
+    "agg_deputes_score": {
+        "legislature": "integer",
+        "acteur_uid": "character varying",
+        "score": "integer",
+        "rang": "integer",
+        "effectif": "integer"
+    },
+    "agg_deputes_score_themes": {
+        "legislature": "integer",
+        "acteur_uid": "character varying",
+        "theme": "character varying",
+        "libelle": "character varying",
+        "description": "text",
+        "unite": "character varying",
+        "poids": "numeric",
+        "valeur": "numeric",
+        "score": "integer",
+        "rang": "integer",
+        "effectif": "integer"
+    },
+    "agg_groupes_score": {
+        "legislature": "integer",
+        "groupe_uid": "character varying",
+        "score": "integer",
+        "rang": "integer",
+        "effectif": "integer"
+    },
+    "agg_groupes_score_themes": {
+        "legislature": "integer",
+        "groupe_uid": "character varying",
+        "theme": "character varying",
+        "libelle": "character varying",
+        "description": "text",
+        "unite": "character varying",
+        "poids": "numeric",
+        "valeur": "numeric",
+        "score": "integer",
+        "rang": "integer",
+        "effectif": "integer"
     }
 }
