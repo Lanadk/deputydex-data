@@ -15,6 +15,9 @@
 --   - groupes : hors non-inscrits et groupes non référencés
 --     (ref_groupes code NI… ou TBD) ; un groupe sans membre classé sur un
 --     thème y a score, valeur et rang NULL
+--   - classement : groupes d'au moins 15 membres (seuil de constitution
+--     d'un groupe à l'Assemblée) ; en dessous, reste d'un groupe renommé
+--     en cours de législature, avec score mais sans rang
 --
 -- Colonnes :
 --   - legislature, groupe_uid, theme, libelle, description, unite, poids
@@ -45,7 +48,8 @@ WITH membres AS (
                 poids,
                 PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY valeur) FILTER (WHERE score IS NOT NULL) AS valeur,
                 PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY score) FILTER (WHERE score IS NOT NULL)  AS score,
-                COUNT(*) FILTER (WHERE score IS NOT NULL)                                       AS nb_deputes
+                COUNT(*) FILTER (WHERE score IS NOT NULL)                                       AS nb_deputes,
+                COUNT(*)                                                                        AS nb_membres
          FROM membres
          GROUP BY legislature, groupe_uid, theme, libelle, description, unite, poids
      ),
@@ -57,6 +61,7 @@ WITH membres AS (
                 COUNT(*) OVER (PARTITION BY legislature, theme)                 AS effectif
          FROM groupes
          WHERE score IS NOT NULL
+           AND nb_membres >= 15
      )
 SELECT g.legislature,
        g.groupe_uid,

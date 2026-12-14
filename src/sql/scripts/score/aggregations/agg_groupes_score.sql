@@ -13,6 +13,9 @@
 --     (1 = la plus haute, ex æquo au même rang)
 --   - groupes : hors non-inscrits et groupes non référencés
 --     (ref_groupes code NI… ou TBD)
+--   - classement : groupes d'au moins 15 membres (seuil de constitution
+--     d'un groupe à l'Assemblée) ; en dessous, reste d'un groupe renommé
+--     en cours de législature, avec score mais sans rang
 --
 -- Colonnes :
 --   - legislature, groupe_uid
@@ -25,7 +28,8 @@ WITH groupes AS (
     SELECT d.legislature,
            d.groupe_uid,
            PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY d.score) FILTER (WHERE d.score IS NOT NULL) AS score,
-           COUNT(*) FILTER (WHERE d.score IS NOT NULL)                                          AS nb_deputes
+           COUNT(*) FILTER (WHERE d.score IS NOT NULL)                                          AS nb_deputes,
+           COUNT(*)                                                                             AS nb_membres
     FROM agg_deputes_score d
              JOIN ref_groupes rg
                   ON rg.groupe_id = d.groupe_uid
@@ -41,6 +45,7 @@ WITH groupes AS (
                 COUNT(*) OVER (PARTITION BY legislature)                 AS effectif
          FROM groupes
          WHERE score IS NOT NULL
+           AND nb_membres >= 15
      )
 SELECT g.legislature,
        g.groupe_uid,
