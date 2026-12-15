@@ -982,7 +982,44 @@ model RefScoreThemes {
   created_at  DateTime @default(now()) @db.Timestamp(6)
   updated_at  DateTime @default(now()) @updatedAt @db.Timestamp(6)
 
+  scenarios_poids RefScoreScenarioPoids[]
+
   @@map("ref_score_themes")
+}
+
+/// Scénarios de barème du score proposés sur le front (« Présence et votes »,
+/// « Faire la loi »…) : chacun pondère autrement les thèmes de ref_score_themes.
+model RefScoreScenarios {
+  id          Int      @id @default(autoincrement())
+  /// Clé du scénario lue par le front (ex. `presence`, `egalite`).
+  scenario    String   @unique @db.VarChar(40)
+  libelle     String   @db.VarChar(100)
+  description String   @db.Text
+  /// Rang d'affichage, du plus petit au plus grand.
+  ordre       Int
+  /// Le barème par défaut : ses poids sont ceux de ref_score_themes, il n'a pas
+  /// de ligne dans ref_score_scenario_poids. Un seul scénario par défaut.
+  par_defaut  Boolean  @default(false)
+  created_at  DateTime @default(now()) @db.Timestamp(6)
+  updated_at  DateTime @default(now()) @updatedAt @db.Timestamp(6)
+
+  poids RefScoreScenarioPoids[]
+
+  @@map("ref_score_scenarios")
+}
+
+/// Poids d'un thème dans un scénario ; un thème absent compte pour 0.
+model RefScoreScenarioPoids {
+  scenario String  @db.VarChar(40)
+  theme    String  @db.VarChar(40)
+  /// Poids relatif, ramené en % du total du scénario par le front.
+  poids    Decimal @db.Decimal(6, 2)
+
+  ref_scenario RefScoreScenarios @relation(fields: [scenario], references: [scenario], onDelete: Cascade)
+  ref_theme    RefScoreThemes    @relation(fields: [theme], references: [theme])
+
+  @@id([scenario, theme])
+  @@map("ref_score_scenario_poids")
 }
 
 // ============================================
