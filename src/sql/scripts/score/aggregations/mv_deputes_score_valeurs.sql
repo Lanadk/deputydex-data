@@ -7,7 +7,12 @@
 -- groupes).
 --
 -- Population : les députés de agg_deputes_presence (un mandat
--- ASSEMBLEE dans la législature). Mois de mandat = mois_actifs de
+-- ASSEMBLEE dans la législature), sauf qui a présidé l'Assemblée
+-- pendant la législature (mandat BUREAU de qualité « Président », pas
+-- le président d'âge) : il ne vote pas, ne siège pas en commission et
+-- dirige les séances, son activité ne se compare pas à celle des autres.
+-- Absent de cette vue, il n'a aucun score et ne compte pas dans les
+-- classements des autres. Mois de mandat = mois_actifs de
 -- cette vue : mois avec au moins un jour attendu ou une séance tenue,
 -- hors fonctions au Gouvernement (règles dans mv_deputes_presence_jour).
 --
@@ -51,8 +56,14 @@
 CREATE MATERIALIZED VIEW IF NOT EXISTS mv_deputes_score_valeurs AS
 WITH deputes AS (
     SELECT legislature, acteur_uid, mois_actifs, convocations, presences_commission, prises_de_parole
-    FROM agg_deputes_presence
-    WHERE legislature IS NOT NULL
+    FROM agg_deputes_presence p
+    WHERE p.legislature IS NOT NULL
+      AND NOT EXISTS (SELECT 1
+                      FROM mandats pr
+                      WHERE pr.acteur_uid = p.acteur_uid
+                        AND pr.legislature = p.legislature
+                        AND pr.type_organe = 'BUREAU'
+                        AND pr.code_qualite = 'Président')
 ),
      groupe_principal AS (
          SELECT DISTINCT ON (legislature, acteur_uid)

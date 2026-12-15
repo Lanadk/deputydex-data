@@ -13,6 +13,10 @@
 --     moyenne est STRICTEMENT inférieure à la sienne, sur 100, arrondie
 --     à l'entier inférieur (même règle que les thèmes)
 --   - rang : 1 = meilleure moyenne, ex æquo au même rang
+--   - ex æquo : moyennes égales à 12 décimales. Les percentiles sont des
+--     divisions en numeric arrondies vers la 20e décimale : deux moyennes
+--     égales en valeur exacte peuvent différer de ~1e-21 et, sans
+--     arrondi, ne seraient pas ex æquo
 --
 -- Colonnes :
 --   - legislature, acteur_uid, groupe_uid (groupe principal)
@@ -34,8 +38,8 @@ WITH deputes AS (
      classes AS (
          SELECT legislature,
                 acteur_uid,
-                RANK() OVER (PARTITION BY legislature ORDER BY moyenne) - 1    AS moins_bons,
-                RANK() OVER (PARTITION BY legislature ORDER BY moyenne DESC)   AS rang,
+                RANK() OVER (PARTITION BY legislature ORDER BY ROUND(moyenne, 12)) - 1    AS moins_bons,
+                RANK() OVER (PARTITION BY legislature ORDER BY ROUND(moyenne, 12) DESC)   AS rang,
                 COUNT(*) OVER (PARTITION BY legislature)                       AS effectif
          FROM deputes
          WHERE poids_classes >= 50
