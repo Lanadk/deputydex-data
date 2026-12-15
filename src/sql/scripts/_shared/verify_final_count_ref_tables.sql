@@ -24,4 +24,8 @@ UNION ALL
 SELECT 'ref_indemnites_parlementaires', COUNT(*) FROM ref_indemnites_parlementaires
 UNION ALL
 SELECT 'ref_score_themes', COUNT(*) FROM ref_score_themes
+UNION ALL
+SELECT 'ref_score_scenarios', COUNT(*) FROM ref_score_scenarios
+UNION ALL
+SELECT 'ref_score_scenario_poids', COUNT(*) FROM ref_score_scenario_poids
 ORDER BY table_name;
