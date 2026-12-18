@@ -1391,3 +1391,148 @@ model documents_depot_amendements {
   @@index([document_uid])
   @@map("documents_depot_amendements")
 }
+
+// ============================================
+// ÉLECTIONS PRÉSIDENTIELLES (référentiels éditoriaux)
+// ============================================
+
+/// Une élection présidentielle (2027, 2032…). Le front est paramétré par `slug` :
+/// ajouter une élection = ajouter des lignes, sans changer le code.
+model RefPresElections {
+  id           Int       @id @default(autoincrement())
+  /// Clé de l'élection lue par le front (ex. `2027`).
+  slug         String    @unique @db.VarChar(20)
+  annee        Int
+  /// Dates des tours : provisoires tant que le décret de convocation n'est pas publié.
+  tour1_date   DateTime? @db.Date
+  tour2_date   DateTime? @db.Date
+  /// Mandat issu de l'élection (cf. `ref_mandats_presidentiels`), connu après le second tour.
+  mandat_debut DateTime? @db.Date
+  mandat_fin   DateTime? @db.Date
+  /// `candidatures` | `campagne` | `mandat` | `terminee`
+  phase        String    @db.VarChar(20)
+  created_at   DateTime  @default(now()) @db.Timestamp(6)
+  updated_at   DateTime  @default(now()) @updatedAt @db.Timestamp(6)
+
+  candidats RefPresCandidats[]
+
+  @@map("ref_pres_elections")
+}
+
+/// Thèmes des propositions de campagne : référentiel stable, commun à toutes les élections.
+model RefPresThemes {
+  id         Int      @id @default(autoincrement())
+  /// Clé du thème lue par le front (ex. `sante`).
+  theme      String   @unique @db.VarChar(40)
+  libelle    String   @db.VarChar(100)
+  /// Rang d'affichage, du plus petit au plus grand.
+  ordre      Int
+  created_at DateTime @default(now()) @db.Timestamp(6)
+  updated_at DateTime @default(now()) @updatedAt @db.Timestamp(6)
+
+  propositions RefPresPropositions[]
+
+  @@map("ref_pres_themes")
+}
+
+/// Un candidat (ou une candidate) à une élection présidentielle.
+model RefPresCandidats {
+  id          Int      @id @default(autoincrement())
+  election    String   @db.VarChar(20)
+  /// Clé du candidat dans l'élection (ex. `jean-luc-melenchon`).
+  slug        String   @db.VarChar(80)
+  nom         String   @db.VarChar(100)
+  parti       String   @db.VarChar(100)
+  parti_sigle String?  @db.VarChar(20)
+  /// `ref_groupes.code` du groupe parlementaire proche du parti, quand il y en a un
+  /// (le code d'un groupe varie selon la législature : pas de clé étrangère).
+  groupe_code String?  @db.VarChar(20)
+  /// `pressenti` | `declare` | `parrainages_valides` | `liste_officielle` | `retire`
+  statut      String   @db.VarChar(30)
+  /// Candidat élu : renseigné après le second tour.
+  elu         Boolean  @default(false)
+  /// Page qui atteste la candidature.
+  source_url  String   @db.Text
+  /// Site officiel du candidat ou de sa campagne (ni comparateur ni média) ; NULL si introuvable.
+  site_url    String?  @db.Text
+  created_at  DateTime @default(now()) @db.Timestamp(6)
+  updated_at  DateTime @default(now()) @updatedAt @db.Timestamp(6)
+
+  ref_election RefPresElections    @relation(fields: [election], references: [slug])
+  programmes   RefPresProgrammes[]
+
+  @@unique([election, slug])
+  @@map("ref_pres_candidats")
+}
+
+/// Une version du programme d'un candidat, avec sa source et sa date de consultation.
+model RefPresProgrammes {
+  id                Int       @id @default(autoincrement())
+  candidat_id       Int
+  version           Int
+  titre             String    @db.VarChar(200)
+  /// `complet` | `partiel` | `plans`
+  etat              String    @db.VarChar(20)
+  date_publication  DateTime? @db.Date
+  url_source        String    @db.Text
+  /// Copie archivée de la source (la page d'origine peut changer ou disparaître).
+  url_archive       String?   @db.Text
+  /// Date à laquelle la source a été lue ; NULL tant qu'elle ne l'a pas été.
+  date_consultation DateTime? @db.Date
+  created_at        DateTime  @default(now()) @db.Timestamp(6)
+  updated_at        DateTime  @default(now()) @updatedAt @db.Timestamp(6)
+
+  candidat     RefPresCandidats      @relation(fields: [candidat_id], references: [id], onDelete: Cascade)
+  propositions RefPresPropositions[]
+
+  @@unique([candidat_id, version])
+  @@map("ref_pres_programmes")
+}
+
+/// Une proposition de campagne, citée mot pour mot depuis le programme.
+model RefPresPropositions {
+  id           Int       @id @default(autoincrement())
+  programme_id Int
+  /// Clé de la proposition dans le programme (stable : sert à rejouer l'import).
+  cle          String    @db.VarChar(100)
+  theme        String    @db.VarChar(40)
+  ordre        Int
+  texte        String    @db.Text
+  /// Où la trouver dans la source (section, page, ancre).
+  reference    String    @db.VarChar(200)
+  url_source   String    @db.Text
+  mesure_phare Boolean   @default(false)
+  /// Date de relecture humaine ; le front ne montre que les propositions relues.
+  relu_le      DateTime? @db.Date
+  created_at   DateTime  @default(now()) @db.Timestamp(6)
+  updated_at   DateTime  @default(now()) @updatedAt @db.Timestamp(6)
+
+  programme RefPresProgrammes         @relation(fields: [programme_id], references: [id], onDelete: Cascade)
+  ref_theme RefPresThemes             @relation(fields: [theme], references: [theme])
+  liens     RefPresPropositionLiens[]
+
+  @@unique([programme_id, cle])
+  @@map("ref_pres_propositions")
+}
+
+/// Lien « concerne » entre une proposition et un dossier législatif. Le lien est
+/// proposé automatiquement puis validé à la main, avec sa justification.
+/// Pas de clé étrangère sur le dossier : la table des dossiers est rechargée à
+/// chaque import et son `uid` est propre à une législature.
+model RefPresPropositionLiens {
+  id             Int      @id @default(autoincrement())
+  proposition_id Int
+  dossier_uid    String   @db.VarChar(50)
+  legislature    Int
+  justification  String   @db.Text
+  source_url     String?  @db.Text
+  valide_le      DateTime @db.Date
+  created_at     DateTime @default(now()) @db.Timestamp(6)
+  updated_at     DateTime @default(now()) @updatedAt @db.Timestamp(6)
+
+  proposition RefPresPropositions @relation(fields: [proposition_id], references: [id], onDelete: Cascade)
+
+  @@unique([proposition_id, dossier_uid])
+  @@index([dossier_uid])
+  @@map("ref_pres_proposition_liens")
+}
