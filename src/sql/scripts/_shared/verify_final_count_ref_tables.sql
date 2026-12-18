@@ -28,4 +28,14 @@ UNION ALL
 SELECT 'ref_score_scenarios', COUNT(*) FROM ref_score_scenarios
 UNION ALL
 SELECT 'ref_score_scenario_poids', COUNT(*) FROM ref_score_scenario_poids
+UNION ALL
+SELECT 'ref_pres_elections', COUNT(*) FROM ref_pres_elections
+UNION ALL
+SELECT 'ref_pres_themes', COUNT(*) FROM ref_pres_themes
+UNION ALL
+SELECT 'ref_pres_candidats', COUNT(*) FROM ref_pres_candidats
+UNION ALL
+SELECT 'ref_pres_programmes', COUNT(*) FROM ref_pres_programmes
+UNION ALL
+SELECT 'ref_pres_propositions', COUNT(*) FROM ref_pres_propositions
 ORDER BY table_name;
