@@ -2,7 +2,7 @@ import { runAsCli, runDomainAggregation } from "../domainAggregation";
 
 // ==============================================================================
 // DEBATS AGGREGATION - CREATE JOB (ONE SHOT)
-// Débats : prises de parole en séance par jour, calendrier des séances réellement tenues.
+// Débats : prises de parole en séance par jour, calendrier des séances réellement tenues, débats en séance et débats de chaque député.
 // CREATE ... IF NOT EXISTS (vues + index) : idempotent, rejouable sans risque. Ne
 // modifie PAS une vue déjà créée dont le .sql a changé : voir recreateView.ts.
 // ==============================================================================
@@ -12,6 +12,8 @@ import { runAsCli, runDomainAggregation } from "../domainAggregation";
 export const VIEWS = [
     "mv_debats_presence_jour",
     "mv_debats_seances_jours",
+    "agg_debats",
+    "agg_deputes_debats",
 ];
 
 export const main = (): Promise<void> => runDomainAggregation("create", "debats", VIEWS);

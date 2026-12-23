@@ -47,6 +47,10 @@ async function main() {
         DROP MATERIALIZED VIEW IF EXISTS agg_deputes_dossiers_contributions CASCADE;
         DROP MATERIALIZED VIEW IF EXISTS agg_deputes_tendances_recentes CASCADE;
         
+     -- DEBATS VIEWS
+        DROP MATERIALIZED VIEW IF EXISTS agg_debats CASCADE;
+        DROP MATERIALIZED VIEW IF EXISTS agg_deputes_debats CASCADE;
+        
      -- QUESTIONS VIEWS
         DROP MATERIALIZED VIEW IF EXISTS agg_deputes_questions CASCADE;
         DROP MATERIALIZED VIEW IF EXISTS agg_deputes_questions_themes CASCADE;

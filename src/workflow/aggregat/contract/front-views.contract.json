@@ -1,4 +1,23 @@
 {
+    "agg_debats": {
+        "legislature": "integer",
+        "debat_id": "text",
+        "jour": "date",
+        "titre": "text",
+        "prises_de_parole": "integer",
+        "intervention_ids": "text[]",
+        "ordre": "integer",
+        "orateurs": "integer"
+    },
+    "agg_deputes_debats": {
+        "legislature": "integer",
+        "debat_id": "text",
+        "jour": "date",
+        "titre": "text",
+        "prises_de_parole": "integer",
+        "intervention_ids": "text[]",
+        "acteur_uid": "character varying"
+    },
     "agg_deputes_questions": {
         "legislature": "integer",
         "acteur_uid": "character varying",
