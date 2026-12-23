@@ -50,6 +50,8 @@ async function main() {
      -- QUESTIONS VIEWS
         DROP MATERIALIZED VIEW IF EXISTS agg_deputes_questions CASCADE;
         DROP MATERIALIZED VIEW IF EXISTS agg_deputes_questions_themes CASCADE;
+        DROP MATERIALIZED VIEW IF EXISTS agg_assemblee_questions CASCADE;
+        DROP MATERIALIZED VIEW IF EXISTS agg_assemblee_questions_themes CASCADE;
         
      -- CALENDAR ACTIVITY VIEWS
         DROP MATERIALIZED VIEW IF EXISTS agg_activity_calendar_mv CASCADE;

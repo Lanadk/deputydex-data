@@ -12,6 +12,8 @@ import { runAsCli, runDomainAggregation } from "../domainAggregation";
 export const VIEWS = [
     "agg_deputes_questions",
     "agg_deputes_questions_themes",
+    "agg_assemblee_questions",
+    "agg_assemblee_questions_themes",
 ];
 
 export const main = (): Promise<void> => runDomainAggregation("create", "questions", VIEWS);
