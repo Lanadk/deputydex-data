@@ -1,4 +1,23 @@
 {
+    "agg_deputes_questions": {
+        "legislature": "integer",
+        "acteur_uid": "character varying",
+        "nb_questions": "integer"
+    },
+    "agg_assemblee_questions": {
+        "legislature": "integer",
+        "nb_questions": "integer",
+        "nb_qg": "integer",
+        "nb_qosd": "integer",
+        "nb_qe": "integer",
+        "nb_auteurs": "integer"
+    },
+    "agg_assemblee_questions_themes": {
+        "legislature": "integer",
+        "theme": "text",
+        "nb_questions": "integer",
+        "rang": "integer"
+    },
     "agg_acteurs_stats_professions": {
         "legislature": "integer",
         "type_organe": "character varying",
