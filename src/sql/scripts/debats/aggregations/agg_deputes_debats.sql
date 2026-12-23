@@ -17,7 +17,6 @@
 --   - jour              : date de la séance (heure de Paris)
 --   - titre             : titre du débat, NULL hors ordre du jour
 --   - prises_de_parole  : paragraphes prononcés
---   - intervention_ids  : ces paragraphes, dans l'ordre de la séance
 -- ============================================================
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_deputes_debats AS
@@ -50,14 +49,15 @@ WITH titres AS (
            AND btrim(COALESCE(i.texte, '')) <> ''
            AND COALESCE(i.code_grammaire, '') NOT LIKE 'INTERRUPTION%'
            AND i.role_debat IS DISTINCT FROM 'president'
+           -- role_debat n'est pas toujours renseigné : la présidence se reconnaît aussi au nom imprimé.
+           AND COALESCE(i.orateurs_libelle, '') !~* '^(M\.|Mme) (le|la) présidente?\s*\.?$'
      )
 SELECT legislature,
        acteur_uid,
        (compte_rendu_uid || '-' || point_odj)::text                     AS debat_id,
        jour,
        titre::text                                                      AS titre,
-       COUNT(*)::int                                                    AS prises_de_parole,
-       array_agg(intervention_id::text ORDER BY ordre, intervention_id) AS intervention_ids
+       COUNT(*)::int                                                    AS prises_de_parole
 FROM paroles
 GROUP BY legislature, acteur_uid, compte_rendu_uid, point_odj, jour, titre;
 

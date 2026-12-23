@@ -49,6 +49,8 @@ WHERE c.date_seance IS NOT NULL
   AND btrim(COALESCE(i.orateurs_libelle, '')) <> ''
   AND COALESCE(i.code_grammaire, '') NOT LIKE 'INTERRUPTION%'
   AND i.role_debat IS DISTINCT FROM 'president'
+  -- role_debat n'est pas toujours renseigné : la présidence se reconnaît aussi au nom imprimé.
+  AND COALESCE(i.orateurs_libelle, '') !~* '^(M\.|Mme) (le|la) présidente?\s*\.?$'
 GROUP BY c.legislature_snapshot, c.uid, c.date_seance, COALESCE(p.valeur_pts_odj, '0'), t.titre;
 
 CREATE UNIQUE INDEX IF NOT EXISTS agg_debats_uq ON agg_debats (legislature, debat_id);

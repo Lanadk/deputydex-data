@@ -53,6 +53,8 @@ describe('vues des débats (integration)', () => {
         await parole(3, 'IT_DEB_P1', 'INTERRUPTION_1_10');
         await parole(4, 'IT_DEB_P1', 'PAROLE_GENERIQUE', 'president');
         await parole(5, null);
+        await parole(6, 'IT_DEB_P1');
+        await pool.query(`UPDATE debats_interventions SET orateurs_libelle = 'Mme la présidente' WHERE id = 'IT_DEB_6'`);
 
         for (const vue of VUES) {
             await runSqlFile(pool, path.join(aggregationScriptsDir('debats'), `${vue}.sql`));
@@ -66,11 +68,11 @@ describe('vues des débats (integration)', () => {
 
     it('réunit les points d\'un même ordre du jour sous le titre du texte, sans interruptions ni présidence', async () => {
         const rows = (await pool.query(
-            `SELECT debat_id, titre, prises_de_parole, intervention_ids
+            `SELECT debat_id, titre, prises_de_parole
              FROM agg_deputes_debats WHERE legislature = $1 AND acteur_uid = $2 ORDER BY debat_id`, [LEG, A])).rows;
         expect(rows).toEqual([
-            { debat_id: 'CR_IT_DEB_1-0', titre: null, prises_de_parole: 1, intervention_ids: ['IT_DEB_5'] },
-            { debat_id: 'CR_IT_DEB_1-1', titre: 'Budget', prises_de_parole: 2, intervention_ids: ['IT_DEB_1', 'IT_DEB_2'] },
+            { debat_id: 'CR_IT_DEB_1-0', titre: null, prises_de_parole: 1 },
+            { debat_id: 'CR_IT_DEB_1-1', titre: 'Budget', prises_de_parole: 2 },
         ]);
     });
 

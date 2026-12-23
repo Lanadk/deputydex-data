@@ -15,7 +15,6 @@
         "jour": "date",
         "titre": "text",
         "prises_de_parole": "integer",
-        "intervention_ids": "text[]",
         "acteur_uid": "character varying"
     },
     "agg_deputes_questions": {
