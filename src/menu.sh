@@ -126,6 +126,9 @@ run_aggregate_sync_views() {
     fi
 }
 
+run_aggregate_questions_one_shot() { "$TS_NODE" ./workflow/aggregat/job/questions/aggregation-oneshot.ts; }
+run_aggregate_questions_refresh()  { "$TS_NODE" ./workflow/aggregat/job/questions/aggregation.ts; }
+
 # -- Cache du front --------------------------------------------------------------
 # Vide le cache serveur du front, puis le préchauffe (configuration : .env
 # déployé par deputydex-cd ; sans configuration, l'étape est ignorée).
@@ -295,6 +298,8 @@ aggregate_menu() {
         echo "18) Recreate Stale Views (recrée seulement les vues en retard)"
         echo "19) Aggregate Score (Refresh)"
         echo "20) Aggregate Score (Create - One shot)"
+        echo "21) Aggregate Questions (Refresh)"
+        echo "22) Aggregate Questions (Create - One shot)"
         echo "0) Back"
         echo ""
         echo "=============================================="
@@ -321,6 +326,8 @@ aggregate_menu() {
             18) run_aggregate_recreate_stale ;;
             19) run_aggregate_score_refresh ;;
             20) run_aggregate_score_one_shot ;;
+            21) run_aggregate_questions_refresh ;;
+            22) run_aggregate_questions_one_shot ;;
             0) return ;;
             *) echo "⚠️  Invalid option, please try again." ;;
         esac
