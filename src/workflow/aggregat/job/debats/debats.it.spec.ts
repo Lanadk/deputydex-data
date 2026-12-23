@@ -78,11 +78,11 @@ describe('vues des débats (integration)', () => {
 
     it('donne le même découpage pour toute la séance, avec le nombre d\'orateurs', async () => {
         const rows = (await pool.query(
-            `SELECT debat_id, ordre, prises_de_parole, orateurs
+            `SELECT debat_id, ordre, prises_de_parole, orateurs, principaux_orateurs
              FROM agg_debats WHERE legislature = $1 ORDER BY ordre`, [LEG])).rows;
         expect(rows).toEqual([
-            { debat_id: 'CR_IT_DEB_1-1', ordre: 1, prises_de_parole: 2, orateurs: 1 },
-            { debat_id: 'CR_IT_DEB_1-0', ordre: 5, prises_de_parole: 1, orateurs: 1 },
+            { debat_id: 'CR_IT_DEB_1-1', ordre: 1, prises_de_parole: 2, orateurs: 1, principaux_orateurs: [A] },
+            { debat_id: 'CR_IT_DEB_1-0', ordre: 5, prises_de_parole: 1, orateurs: 1, principaux_orateurs: [A] },
         ]);
     });
 });

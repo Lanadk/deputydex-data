@@ -1,5 +1,6 @@
 {
     "agg_debats": {
+        "principaux_orateurs": "text[]",
         "legislature": "integer",
         "debat_id": "text",
         "jour": "date",
@@ -31,6 +32,9 @@
         "nb_auteurs": "integer"
     },
     "agg_assemblee_questions_themes": {
+        "nb_qg": "integer",
+        "nb_qosd": "integer",
+        "nb_qe": "integer",
         "legislature": "integer",
         "theme": "text",
         "nb_questions": "integer",

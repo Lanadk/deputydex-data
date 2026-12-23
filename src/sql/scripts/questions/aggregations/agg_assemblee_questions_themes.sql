@@ -8,6 +8,7 @@
 --   - legislature  : législature de l'archive (legislature_snapshot)
 --   - theme        : rubrique
 --   - nb_questions : questions sur ce thème
+--   - nb_qg, nb_qosd, nb_qe : dont au Gouvernement, orales sans débat, écrites
 --   - rang         : 1 = thème le plus interrogé ; ex æquo départagés
 --     par ordre alphabétique
 --
@@ -20,6 +21,9 @@ SELECT
     q.legislature_snapshot  AS legislature,
     btrim(q.rubrique)       AS theme,
     COUNT(*)::int           AS nb_questions,
+    COUNT(*) FILTER (WHERE q.type_question = 'QG')::int   AS nb_qg,
+    COUNT(*) FILTER (WHERE q.type_question = 'QOSD')::int AS nb_qosd,
+    COUNT(*) FILTER (WHERE q.type_question = 'QE')::int   AS nb_qe,
     (ROW_NUMBER() OVER (
         PARTITION BY q.legislature_snapshot
         ORDER BY COUNT(*) DESC, btrim(q.rubrique)
