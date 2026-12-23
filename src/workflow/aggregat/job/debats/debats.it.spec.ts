@@ -4,7 +4,7 @@ import { runSqlFile } from '../../../_common/infrastructure/db/sqlRunner';
 import { createTestPool } from '../../../_common/infrastructure/db/test-helpers/testDbPool';
 import { aggregationScriptsDir } from '../domainAggregation';
 
-// Débats : un par point de premier niveau et par séance, sans
+// Débats : un par point de l'ordre du jour et par séance, sans
 // interruptions ni présidence. Législature fictive 91.
 const LEG = 91;
 const A = 'PA_IT_DEB_A';
@@ -18,11 +18,12 @@ describe('vues des débats (integration)', () => {
         await pool.query(`DELETE FROM debats_comptes_rendus WHERE uid LIKE 'CR_IT_DEB%'`);
     }
 
-    const point = (id: string, parent: string | null, titre: string) =>
+    const point = (id: string, parent: string | null, ordre: number, code: string, titre: string) =>
         pool.query(
-            `INSERT INTO debats_points (id, compte_rendu_uid, parent_id, profondeur, titre, row_hash, legislature_snapshot)
-             VALUES ($1, 'CR_IT_DEB_1', $2, $3, $4, $5, $6)`,
-            [id, parent, parent ? 2 : 1, titre, `it-deb-${id}`, LEG]);
+            `INSERT INTO debats_points (id, compte_rendu_uid, parent_id, profondeur, ordre, valeur_pts_odj,
+                                        code_grammaire, titre, row_hash, legislature_snapshot)
+             VALUES ($1, 'CR_IT_DEB_1', $2, $3, $4, '1', $5, $6, $7, $8)`,
+            [id, parent, parent ? 2 : 1, ordre, code, titre, `it-deb-${id}`, LEG]);
 
     async function parole(n: number, pointId: string | null, code = 'PAROLE_GENERIQUE', role: string | null = null) {
         const id = `IT_DEB_${n}`;
@@ -43,8 +44,9 @@ describe('vues des débats (integration)', () => {
         await pool.query(
             `INSERT INTO debats_comptes_rendus (uid, date_seance, row_hash, legislature_snapshot)
              VALUES ('CR_IT_DEB_1', '2001-03-01 09:00+01', 'it-deb-cr', $1)`, [LEG]);
-        await point('IT_DEB_P1', null, 'Budget');
-        await point('IT_DEB_P2', 'IT_DEB_P1', 'Discussion générale');
+        await point('IT_DEB_P0', null, 0, 'DISC_GENERALE_1', 'Discussion générale');
+        await point('IT_DEB_P1', null, 1, 'TITRE_TEXTE_DISCUSSION', 'Budget');
+        await point('IT_DEB_P2', 'IT_DEB_P0', 2, 'DISC_ARTICLES_3_1', 'Sous-point');
 
         await parole(1, 'IT_DEB_P2');
         await parole(2, 'IT_DEB_P1');
@@ -62,13 +64,13 @@ describe('vues des débats (integration)', () => {
         await pool.end();
     });
 
-    it('regroupe les sous-points sous le point de premier niveau, sans interruptions ni présidence', async () => {
+    it('réunit les points d\'un même ordre du jour sous le titre du texte, sans interruptions ni présidence', async () => {
         const rows = (await pool.query(
             `SELECT debat_id, titre, prises_de_parole, intervention_ids
              FROM agg_deputes_debats WHERE legislature = $1 AND acteur_uid = $2 ORDER BY debat_id`, [LEG, A])).rows;
         expect(rows).toEqual([
             { debat_id: 'CR_IT_DEB_1-0', titre: null, prises_de_parole: 1, intervention_ids: ['IT_DEB_5'] },
-            { debat_id: 'CR_IT_DEB_1-IT_DEB_P1', titre: 'Budget', prises_de_parole: 2, intervention_ids: ['IT_DEB_1', 'IT_DEB_2'] },
+            { debat_id: 'CR_IT_DEB_1-1', titre: 'Budget', prises_de_parole: 2, intervention_ids: ['IT_DEB_1', 'IT_DEB_2'] },
         ]);
     });
 
@@ -77,7 +79,7 @@ describe('vues des débats (integration)', () => {
             `SELECT debat_id, ordre, prises_de_parole, orateurs
              FROM agg_debats WHERE legislature = $1 ORDER BY ordre`, [LEG])).rows;
         expect(rows).toEqual([
-            { debat_id: 'CR_IT_DEB_1-IT_DEB_P1', ordre: 1, prises_de_parole: 2, orateurs: 1 },
+            { debat_id: 'CR_IT_DEB_1-1', ordre: 1, prises_de_parole: 2, orateurs: 1 },
             { debat_id: 'CR_IT_DEB_1-0', ordre: 5, prises_de_parole: 1, orateurs: 1 },
         ]);
     });
