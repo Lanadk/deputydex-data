@@ -54,7 +54,7 @@ describe('vues des questions (integration)', () => {
         ]);
     });
 
-    it('totalise l''Assemblée : volumes, auteurs et rang des thèmes', async () => {
+    it('totalise l\'Assemblée : volumes, auteurs et rang des thèmes', async () => {
         const total = (await pool.query(
             `SELECT nb_questions, nb_qg, nb_qosd, nb_qe, nb_auteurs FROM agg_assemblee_questions WHERE legislature = $1`, [LEG])).rows;
         expect(total).toEqual([{ nb_questions: 6, nb_qg: 2, nb_qosd: 1, nb_qe: 3, nb_auteurs: 2 }]);
