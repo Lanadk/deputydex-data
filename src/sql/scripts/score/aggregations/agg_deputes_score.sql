@@ -26,6 +26,7 @@
 -- ============================================================
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_deputes_score AS
+-- [etape:moyenne-ponderee]
 WITH deputes AS (
     SELECT legislature,
            acteur_uid,
@@ -35,6 +36,8 @@ WITH deputes AS (
     FROM agg_deputes_score_themes
     GROUP BY legislature, acteur_uid, groupe_uid
 ),
+-- [/etape:moyenne-ponderee]
+-- [etape:rang-sur-cent]
      classes AS (
          SELECT legislature,
                 acteur_uid,
@@ -44,6 +47,7 @@ WITH deputes AS (
          FROM deputes
          WHERE poids_classes >= 50
      )
+-- [/etape:rang-sur-cent]
 SELECT d.legislature,
        d.acteur_uid,
        d.groupe_uid,

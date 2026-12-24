@@ -97,6 +97,7 @@ WITH deputes AS (
                              AND g.date_debut <= md.fin
                              AND s.date_scrutin BETWEEN g.date_debut AND COALESCE(g.date_fin, md.fin))
      ),
+-- [etape:attendus-et-exprimes]
      votes AS (
          SELECT sa.acteur_uid,
                 sa.legislature,
@@ -110,6 +111,7 @@ WITH deputes AS (
                                 AND vd.depute_id = sa.acteur_uid
          GROUP BY sa.acteur_uid, sa.legislature, sa.type_scrutin_code
      ),
+-- [/etape:attendus-et-exprimes]
      questions_depute AS (
          SELECT legislature, acteur_uid, COUNT(*) AS questions
          FROM questions
@@ -133,6 +135,7 @@ WITH deputes AS (
                   JOIN acte_legislatif al ON al.uid = r.acte_uid
          GROUP BY r.legislature_snapshot, r.acteur_uid
      ),
+-- [etape:valeurs-par-theme]
      valeurs AS (
          SELECT d.legislature,
                 d.acteur_uid,
@@ -164,6 +167,7 @@ WITH deputes AS (
                     ('rapports', COALESCE(r.rapports, 0), d.mois_actifs, 12)
              ) AS t(theme, numerateur, base, facteur)
      )
+-- [/etape:valeurs-par-theme]
 SELECT v.legislature,
        v.acteur_uid,
        g.groupe_uid,

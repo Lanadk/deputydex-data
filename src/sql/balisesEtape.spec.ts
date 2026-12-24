@@ -17,6 +17,11 @@ const PASSAGES: Record<string, string[]> = {
     "groups/aggregations/agg_groupes_stats_cohesion_mensuelle.sql": ["scrutins-retenus", "part-alignee", "moyenne-mensuelle"],
     "remuneration/aggregations/mv_deputes_scrutins_solennels_sessions.sql": ["scrutins-solennels", "votes-par-depute", "retenue"],
     "calendar/aggregations/agg_activity_calendar_mv.sql": ["votes-du-depute", "amendements-deposes", "amendements-cosignes"],
+    "score/aggregations/mv_deputes_score_valeurs.sql": ["attendus-et-exprimes", "valeurs-par-theme"],
+    "score/aggregations/agg_deputes_score_themes.sql": ["classement-du-theme"],
+    "score/aggregations/agg_deputes_score.sql": ["moyenne-ponderee", "rang-sur-cent"],
+    "remuneration/aggregations/mv_deputes_remuneration_jour.sql": ["jours-de-mandat", "indemnites-de-fonction", "montants-du-jour"],
+    "remuneration/aggregations/agg_deputes_remuneration_mensuelle.sql": ["somme-du-mois"],
 };
 
 describe("balises d'étape des fichiers SQL", () => {
