@@ -4,7 +4,7 @@
 -- Co-signatures d'un groupe à l'autre : parmi les amendements déposés
 -- par les député·es d'un groupe, combien sont co-signés par au moins un
 -- membre d'un autre groupe (groupe du co-signataire à la date du dépôt).
--- Mêmes amendements que agg_groupes_amendements.
+-- Seuls les amendements déposés en leur nom (hors rapporteur) comptent.
 --
 -- Colonnes :
 --   - legislature
@@ -16,11 +16,9 @@
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_groupes_amendements_cosignatures AS
 WITH deposes AS (
-    SELECT uid, legislature_snapshot AS legislature, groupe_politique_ref AS groupe_uid, date_depot
-    FROM amendements
-    WHERE type_auteur = 'Député'
-      AND groupe_politique_ref IS NOT NULL
-      AND etat_libelle IS DISTINCT FROM 'effacé'
+    SELECT uid, legislature, groupe_uid, date_depot
+    FROM mv_amendements_issues
+    WHERE type_auteur = 'Député' AND groupe_uid IS NOT NULL
 ),
      totaux AS (
          SELECT legislature, groupe_uid, COUNT(*) AS total FROM deposes GROUP BY 1, 2
