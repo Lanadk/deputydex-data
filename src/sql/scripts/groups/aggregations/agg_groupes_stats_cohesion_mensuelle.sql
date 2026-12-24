@@ -46,6 +46,7 @@ WITH cohesion_par_scrutin AS (
     FROM scrutins_groupes_agregats sga
              INNER JOIN scrutins s
                         ON s.uid = sga.scrutin_uid
+    -- [etape:scrutins-retenus]
     WHERE s.date_scrutin IS NOT NULL
       AND s.type_scrutin_code IN ('SPO', 'SPS')
       AND (
@@ -53,6 +54,7 @@ WITH cohesion_par_scrutin AS (
                   + COALESCE(sga.contre, 0)
                   + COALESCE(sga.abstentions, 0)
           ) >= 5
+    -- [/etape:scrutins-retenus]
 ),
      cohesion_par_scrutin_calculee AS (
          SELECT
@@ -61,9 +63,11 @@ WITH cohesion_par_scrutin AS (
              cps.scrutin_uid,
              cps.mois,
              cps.total_votants,
+             -- [etape:part-alignee]
              GREATEST(cps.pour, cps.contre, cps.abstentions) AS max_position,
              GREATEST(cps.pour, cps.contre, cps.abstentions)::numeric
                  / cps.total_votants AS part_alignee_scrutin,
+             -- [/etape:part-alignee]
              (
                  GREATEST(cps.pour, cps.contre, cps.abstentions)::numeric
                      - 0.5 * (cps.total_votants - GREATEST(cps.pour, cps.contre, cps.abstentions))
@@ -76,11 +80,13 @@ SELECT
     rg.code,
     rg.libelle,
     c.mois,
+    -- [etape:moyenne-mensuelle]
     COUNT(DISTINCT c.scrutin_uid) AS nb_scrutins_mois,
     SUM(c.total_votants) AS nb_votes_eligibles,
     SUM(c.max_position) AS nb_votes_alignes,
     ROUND(AVG(c.part_alignee_scrutin), 4) AS taux_alignement,
     ROUND(AVG(c.taux_cohesion_scrutin), 4) AS taux_cohesion
+    -- [/etape:moyenne-mensuelle]
 FROM cohesion_par_scrutin_calculee c
          LEFT JOIN ref_groupes rg
                    ON rg.groupe_id = c.groupe_id

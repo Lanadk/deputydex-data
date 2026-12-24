@@ -59,6 +59,7 @@ UNION ALL
 -- calendrier du front lise cette vue (une ligne par jour) au lieu de compter
 -- la vue de détail à chaque requête.
 SELECT
+    -- [etape:votes-du-depute]
     'depute',
     vd.depute_id,
     s.date_scrutin::date,
@@ -70,6 +71,7 @@ FROM votes_deputes vd
 WHERE s.date_scrutin IS NOT NULL
   AND vd.position <> 'non_votant'
 GROUP BY vd.depute_id, s.date_scrutin, vd.legislature_snapshot
+    -- [/etape:votes-du-depute]
 
 UNION ALL
 
@@ -77,6 +79,7 @@ UNION ALL
 -- DEPUTE : AMENDEMENTS (AUTEUR)
 -- =========================
 SELECT
+    -- [etape:amendements-deposes]
     'depute',
     a.acteur_uid,
     a.date_depot::date,
@@ -87,6 +90,7 @@ FROM amendements a
 WHERE a.date_depot IS NOT NULL
   AND a.acteur_uid IS NOT NULL
 GROUP BY a.acteur_uid, a.date_depot, a.legislature_snapshot
+    -- [/etape:amendements-deposes]
 
 UNION ALL
 
@@ -94,6 +98,7 @@ UNION ALL
 -- DEPUTE : AMENDEMENTS (CO-AUTEUR)
 -- =========================
 SELECT
+    -- [etape:amendements-cosignes]
     'depute',
     ca.acteur_uid,
     a.date_depot::date,
@@ -104,6 +109,7 @@ FROM amendements_co_auteurs ca
          JOIN amendements a ON a.uid = ca.amendement_uid
 WHERE a.date_depot IS NOT NULL
 GROUP BY ca.acteur_uid, a.date_depot, a.legislature_snapshot;
+    -- [/etape:amendements-cosignes]
 
 
 

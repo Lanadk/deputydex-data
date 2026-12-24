@@ -12,6 +12,11 @@ const PASSAGES: Record<string, string[]> = {
     "presence/aggregations/agg_groupes_presence.sql": ["taux"],
     "presence/aggregations/agg_deputes_presence_mensuelle.sql": ["taux-par-mois", "votes-par-mois", "participation", "jours-de-presence"],
     "presence/aggregations/agg_deputes_presence_annuelle.sql": ["annees-de-mandat", "moyenne-par-mois-actif"],
+    "deputes/aggregations/agg_deputes_stats_votes.sql": ["votes-par-position", "fidelite", "position-du-groupe", "regroupement"],
+    "groups/aggregations/agg_groupes_stats_proximite_votes_legislature.sql": ["positions-des-groupes", "paires", "taux-de-proximite"],
+    "groups/aggregations/agg_groupes_stats_cohesion_mensuelle.sql": ["scrutins-retenus", "part-alignee", "moyenne-mensuelle"],
+    "remuneration/aggregations/mv_deputes_scrutins_solennels_sessions.sql": ["scrutins-solennels", "votes-par-depute", "retenue"],
+    "calendar/aggregations/agg_activity_calendar_mv.sql": ["votes-du-depute", "amendements-deposes", "amendements-cosignes"],
 };
 
 describe("balises d'étape des fichiers SQL", () => {
