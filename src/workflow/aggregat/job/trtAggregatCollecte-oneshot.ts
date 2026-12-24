@@ -11,6 +11,7 @@ import { main as aggregatePresence } from "./presence/aggregation-oneshot";
 import { main as aggregateRemuneration } from "./remuneration/aggregation-oneshot";
 import { main as aggregateScore } from "./score/aggregation-oneshot";
 import { main as aggregateQuestions } from "./questions/aggregation-oneshot";
+import { main as aggregateAmendements } from "./amendements/aggregation-oneshot";
 
 // ==============================================================================
 // AGGREGATION ALL - CREATE JOB (ONE SHOT)
@@ -33,6 +34,7 @@ const DOMAINS: Array<{ label: string; run: () => Promise<void> }> = [
     // Lit la présence.
     { label: "score", run: aggregateScore },
     { label: "questions", run: aggregateQuestions },
+    { label: "amendements", run: aggregateAmendements },
 ];
 
 async function main(): Promise<void> {
