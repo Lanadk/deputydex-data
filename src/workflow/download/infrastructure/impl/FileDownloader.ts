@@ -54,7 +54,9 @@ export class FileDownloader implements IFileDownloader {
         onProgress?: (progress: DownloadProgress) => void
     ): Promise<void> {
         return new Promise<void>((resolve, reject) => {
-            const file = fs.createWriteStream(dest);
+            // Ouvert tout de suite : une ouverture encore en cours pourrait recréer le
+            // fichier partiel après sa suppression.
+            const file = fs.createWriteStream(dest, { fd: fs.openSync(dest, 'w') });
 
             let settled = false;
             let totalBytes = 0;

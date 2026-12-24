@@ -57,6 +57,7 @@ async function main() {
          DROP MATERIALIZED VIEW IF EXISTS agg_deputes_amendements CASCADE;
          DROP MATERIALIZED VIEW IF EXISTS agg_assemblee_amendements_dossiers CASCADE;
          DROP MATERIALIZED VIEW IF EXISTS agg_groupes_amendements_cosignatures CASCADE;
+         DROP MATERIALIZED VIEW IF EXISTS mv_amendements_volumes CASCADE;
          DROP MATERIALIZED VIEW IF EXISTS mv_amendements_issues CASCADE;
 
      -- QUESTIONS VIEWS
