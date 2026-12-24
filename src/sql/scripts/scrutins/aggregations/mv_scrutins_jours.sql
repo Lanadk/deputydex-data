@@ -24,8 +24,10 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS mv_scrutins_jours AS
 SELECT
     s.legislature_snapshot                                              AS legislature,
     s.date_scrutin                                                      AS jour,
+    -- [etape:scrutins-hors-censure]
     COUNT(*) FILTER (WHERE s.type_scrutin_code IS DISTINCT FROM 'MOC')::int AS scrutins,
     COUNT(*) FILTER (WHERE s.type_scrutin_code = 'MOC')::int            AS motions_censure
+    -- [/etape:scrutins-hors-censure]
 FROM scrutins s
 WHERE s.date_scrutin IS NOT NULL
 GROUP BY 1, 2;

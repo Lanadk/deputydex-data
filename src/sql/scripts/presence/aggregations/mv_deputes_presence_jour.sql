@@ -125,10 +125,12 @@ WITH mandats_depute AS (
          GROUP BY acteur_uid, legislature
      ),
      -- Séances réellement tenues : un compte rendu publié ou un scrutin public.
+     -- [etape:seances-tenues]
      jours_seance AS (
          SELECT legislature, jour FROM mv_debats_seances_jours
          UNION
          SELECT legislature, jour FROM mv_scrutins_jours
+     -- [/etape:seances-tenues]
      ),
      -- Agrégats par (député, jour), toutes législatures d'archive confondues :
      -- la législature retenue est celle du mandat.
@@ -224,12 +226,16 @@ SELECT
     gp.organe_uid                                                                        AS groupe_uid,
     dm.debut_mandat,
     dt.jour_seance,
+    -- [etape:jours-attendus]
     (dt.jour_seance AND dt.scrutins_jour > 0)                                            AS seance_observable,
     ((dt.jour_seance AND dt.scrutins_jour > 0) OR dt.convocations > 0)                   AS attendu,
+    -- [/etape:jours-attendus]
+    -- [etape:jours-presents]
     (dt.votes_personnels + dt.votes_censure + dt.prises_de_parole + dt.interruptions + dt.paroles_presidence > 0
         OR dt.presences_commission + dt.presences_hors_mandat > 0)                      AS present,
     (dt.votes_personnels + dt.votes_censure + dt.prises_de_parole + dt.interruptions + dt.paroles_presidence > 0) AS present_seance,
     (dt.presences_commission + dt.presences_hors_mandat > 0)                            AS present_commission,
+    -- [/etape:jours-presents]
     dt.scrutins_jour,
     dt.votes_personnels,
     dt.votes_par_delegation,

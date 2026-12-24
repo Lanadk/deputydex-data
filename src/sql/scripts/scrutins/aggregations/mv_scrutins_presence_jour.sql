@@ -36,22 +36,28 @@
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS mv_scrutins_presence_jour AS
 SELECT
+    -- [etape:tri-des-votes]
     s.legislature_snapshot                                                                       AS legislature,
     vd.depute_id                                                                                 AS acteur_uid,
     s.date_scrutin                                                                               AS jour,
+    -- [etape:votes-hors-censure]
     COUNT(*) FILTER (WHERE vd.position IN ('pour', 'contre', 'abstention')
                         AND vd.par_delegation IS NOT TRUE
                         AND s.type_scrutin_code IS DISTINCT FROM 'MOC')::int                     AS votes_personnels,
     COUNT(*) FILTER (WHERE vd.position IN ('pour', 'contre', 'abstention')
                         AND vd.par_delegation
                         AND s.type_scrutin_code IS DISTINCT FROM 'MOC')::int                     AS votes_par_delegation,
+    -- [/etape:votes-hors-censure]
+    -- [/etape:tri-des-votes]
     COUNT(*) FILTER (WHERE vd.position IN ('pour', 'contre', 'abstention')
                         AND vd.par_delegation IS NOT TRUE
                         AND s.type_scrutin_code = 'MOC')::int                                    AS votes_censure,
+    -- [etape:votes-impossibles]
     COUNT(*) FILTER (WHERE vd.position = 'non_votant')::int                                      AS non_votants,
     COUNT(*) FILTER (WHERE vd.position = 'non_votant'
                         AND vd.cause_position IN ('MG', 'PAN', 'PSE')
                         AND s.type_scrutin_code IS DISTINCT FROM 'MOC')::int                     AS non_votants_statutaires
+    -- [/etape:votes-impossibles]
 FROM votes_deputes vd
          JOIN scrutins s
               ON s.uid = vd.scrutin_uid
