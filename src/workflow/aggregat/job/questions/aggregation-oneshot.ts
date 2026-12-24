@@ -14,6 +14,8 @@ export const VIEWS = [
     "agg_deputes_questions_themes",
     "agg_assemblee_questions",
     "agg_assemblee_questions_themes",
+    "agg_assemblee_questions_reponses",
+    "agg_assemblee_questions_ministeres",
 ];
 
 export const main = (): Promise<void> => runDomainAggregation("create", "questions", VIEWS);
