@@ -10,8 +10,9 @@ import { runAsCli, runDomainAggregation } from "../domainAggregation";
 // Exportée pour aggregation.ts (refresh) et registry.ts (recreateView) : la seule
 // liste des vues du domaine.
 export const VIEWS = [
-    // Lue par les vues suivantes : créée et rafraîchie avant elles.
+    // Les vues mv_ sont lues par les suivantes : créées et rafraîchies avant elles.
     "mv_amendements_issues",
+    "mv_amendements_volumes",
     "agg_assemblee_amendements",
     "agg_groupes_amendements",
     "agg_deputes_amendements",
