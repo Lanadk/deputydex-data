@@ -52,13 +52,6 @@ function fakeRequest() {
 }
 
 describe('FileDownloader', () => {
-    // A single shared directory for the whole file, torn down only once at
-    // the very end: several failure-path tests call file.destroy() right
-    // after fs.createWriteStream() opens it, whose underlying async fs.open()
-    // can still be settling in the background. Deleting a per-test tmp dir
-    // in afterEach races that, occasionally surfacing as an ENOENT on an
-    // unrelated later test. A directory that outlives every test sidesteps
-    // the race entirely.
     let workDir: string;
     let dest: string;
     let fileCounter = 0;
@@ -68,11 +61,7 @@ describe('FileDownloader', () => {
     });
 
     afterAll(() => {
-        // Même race qu'au-dessus, à la fin du fichier : un fs.open() async d'un
-        // write stream détruit peut encore créer son fichier pendant que
-        // rmSync vide le dossier -> ENOTEMPTY sur le rmdir final (vu en CI).
-        // maxRetries réessaie justement sur ENOTEMPTY/EBUSY.
-        fs.rmSync(workDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 50 });
+        fs.rmSync(workDir, { recursive: true, force: true });
     });
 
     beforeEach(() => {
@@ -112,6 +101,9 @@ describe('FileDownloader', () => {
 
             await expect(downloader.download('https://x/missing.zip', dest)).rejects.toThrow('HTTP 404: Not Found');
             expect(response.resume).toHaveBeenCalledTimes(1);
+            // Aucune ouverture encore en cours ne doit recréer le fichier après coup.
+            await new Promise((resolve) => setTimeout(resolve, 50));
+            expect(fs.existsSync(dest)).toBe(false);
         });
 
         it('rejects and removes the partial file when the transfer is truncated', async () => {
