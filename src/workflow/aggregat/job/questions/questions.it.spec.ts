@@ -36,6 +36,15 @@ describe('vues des questions (integration)', () => {
         await question(5, A, 'QG', null);
         await question(6, B, 'QE', 'santé');
 
+        const suivi = (n: number, ministere: string, depot: string, reponse: string | null, cloture: string | null) =>
+            pool.query(
+                `UPDATE questions SET ministere_abrege = $2, date_question = $3, date_reponse = $4, code_cloture = $5
+                 WHERE uid = $1`,
+                [`QU_IT_${n}`, ministere, depot, reponse, cloture]);
+        await suivi(1, 'Intérieur', '2025-01-01', '2025-02-15', 'REP_PUB');
+        await suivi(2, 'Intérieur', '2025-01-01', null, null);
+        await suivi(6, 'Justice', '2025-06-01', null, 'FM');
+
         for (const vue of VIEWS) await runSqlFile(pool, path.join(aggregationScriptsDir('questions'), `${vue}.sql`));
     });
 
@@ -64,6 +73,27 @@ describe('vues des questions (integration)', () => {
             { theme: 'santé', nb_questions: 3, rang: 1 },
             { theme: 'agriculture', nb_questions: 1, rang: 2 },
             { theme: 'outre-mer', nb_questions: 1, rang: 3 },
+        ]);
+    });
+
+    it('répartit les questions écrites entre répondues, en attente et closes, avec leurs délais', async () => {
+        const rows = (await pool.query(
+            `SELECT nb_qe, nb_repondues, nb_en_attente, nb_closes, nb_attente_2_mois, delai_median_jours,
+                    nb_delai_1_mois, nb_delai_2_mois, nb_delai_4_mois
+             FROM agg_assemblee_questions_reponses WHERE legislature = $1`, [LEG])).rows;
+        expect(rows).toEqual([{
+            nb_qe: 3, nb_repondues: 1, nb_en_attente: 1, nb_closes: 1, nb_attente_2_mois: 1, delai_median_jours: 45,
+            nb_delai_1_mois: 0, nb_delai_2_mois: 1, nb_delai_4_mois: 0,
+        }]);
+    });
+
+    it('compte les réponses de chaque ministère interrogé', async () => {
+        const rows = (await pool.query(
+            `SELECT ministere, nb_questions, nb_repondues, taux_reponse, delai_median_jours
+             FROM agg_assemblee_questions_ministeres WHERE legislature = $1 ORDER BY ministere`, [LEG])).rows;
+        expect(rows).toEqual([
+            { ministere: 'Intérieur', nb_questions: 2, nb_repondues: 1, taux_reponse: 50, delai_median_jours: 45 },
+            { ministere: 'Justice', nb_questions: 1, nb_repondues: 0, taux_reponse: 0, delai_median_jours: null },
         ]);
     });
 

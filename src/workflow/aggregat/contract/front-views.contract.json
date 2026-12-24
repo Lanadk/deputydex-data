@@ -31,6 +31,32 @@
         "nb_qe": "integer",
         "nb_auteurs": "integer"
     },
+    "agg_assemblee_questions_reponses": {
+        "legislature": "integer",
+        "date_reference": "date",
+        "nb_qe": "integer",
+        "nb_repondues": "integer",
+        "nb_en_attente": "integer",
+        "nb_closes": "integer",
+        "nb_attente_2_mois": "integer",
+        "delai_median_jours": "integer",
+        "nb_delai_1_mois": "integer",
+        "nb_delai_2_mois": "integer",
+        "nb_delai_4_mois": "integer",
+        "nb_delai_6_mois": "integer",
+        "nb_delai_12_mois": "integer",
+        "nb_delai_plus": "integer"
+    },
+    "agg_assemblee_questions_ministeres": {
+        "legislature": "integer",
+        "ministere": "text",
+        "nb_questions": "integer",
+        "nb_repondues": "integer",
+        "taux_reponse": "double precision",
+        "delai_median_jours": "integer",
+        "premiere_question": "date",
+        "derniere_question": "date"
+    },
     "agg_assemblee_questions_themes": {
         "nb_qg": "integer",
         "nb_qosd": "integer",
