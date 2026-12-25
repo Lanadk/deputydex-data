@@ -54,6 +54,9 @@
 --   - current_value : où il en est, dans l'unité du badge : nombre
 --                     d'occurrences, taux en %, ou place à la dernière fin de
 --                     mois
+--   - times_earned  : nombre d'obtentions (0 : pas encore obtenu) : une par
+--                     législature pour un taux ou un classement, une par
+--                     seuil franchi pour un compteur
 -- ============================================================
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_groupes_badges AS
@@ -309,10 +312,22 @@ WITH thresholds AS (
                 s.badge::text                                            AS badge,
                 MIN(n.day) FILTER (WHERE n.number = s.threshold)         AS earned_on,
                 MIN(n.legislature) FILTER (WHERE n.number = s.threshold) AS legislature,
-                COUNT(*)::numeric                                        AS current_value
+                COUNT(*)::numeric                                        AS current_value,
+                FLOOR(COUNT(*) / s.threshold)::int                       AS times
          FROM numbered n
                   JOIN thresholds s ON s.badge = n.badge
-         GROUP BY n.code, s.badge
+         GROUP BY n.code, s.badge, s.threshold
+     ),
+
+     -- ---------- Nombre d'obtentions ----------
+     -- Taux et classements : une par législature où la condition a été remplie.
+     -- Compteurs : une à chaque fois que le seuil est de nouveau franchi.
+     obtentions AS (
+         SELECT code, badge, COUNT(DISTINCT legislature)::int AS times_earned
+         FROM (SELECT code, badge, legislature FROM measures WHERE reached) r
+         GROUP BY code, badge
+         UNION ALL
+         SELECT code, badge, times FROM counted WHERE times > 0
      ),
 
      -- ---------- Obtentions et avancement ----------
@@ -342,8 +357,10 @@ SELECT
     badge::text                                 AS badge,
     e.earned_on,
     COALESCE(e.legislature, c.legislature)::int AS legislature,
-    c.current_value::numeric                    AS current_value
+    c.current_value::numeric                        AS current_value,
+    COALESCE(o.times_earned, 0)::int                AS times_earned
 FROM first_earned e
-         FULL JOIN current_values c USING (code, badge);
+         FULL JOIN current_values c USING (code, badge)
+         LEFT JOIN obtentions o USING (code, badge);
 
 CREATE UNIQUE INDEX IF NOT EXISTS agg_groupes_badges_uq ON agg_groupes_badges (groupe_code, badge);

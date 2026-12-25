@@ -60,6 +60,9 @@
 --                     (ref_deputes_badges.unit) : nombre d'occurrences,
 --                     taux en %, ou place en « top N % » à la dernière fin de
 --                     mois
+--   - times_earned  : nombre d'obtentions (0 : pas encore obtenu) : une par
+--                     législature pour un taux ou un classement, une par
+--                     seuil franchi pour un compteur
 -- ============================================================
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_deputes_badges AS
@@ -267,10 +270,24 @@ WITH thresholds AS (
                 s.badge::text                                            AS badge,
                 MIN(n.day) FILTER (WHERE n.number = s.threshold)         AS earned_on,
                 MIN(n.legislature) FILTER (WHERE n.number = s.threshold) AS legislature,
-                COUNT(*)::numeric                                        AS current_value
+                COUNT(*)::numeric                                        AS current_value,
+                FLOOR(COUNT(*) / s.threshold)::int                       AS times
          FROM numbered n
                   JOIN thresholds s ON s.badge = n.badge
-         GROUP BY n.acteur_uid, s.badge
+         GROUP BY n.acteur_uid, s.badge, s.threshold
+     ),
+
+     -- ---------- Nombre d'obtentions ----------
+     -- Taux et classements : une par législature où la condition a été remplie.
+     -- Compteurs : une à chaque fois que le seuil est de nouveau franchi.
+     obtentions AS (
+         SELECT acteur_uid, badge, COUNT(DISTINCT legislature)::int AS times_earned
+         FROM (SELECT acteur_uid, badge, legislature FROM top_ranked
+               UNION ALL
+               SELECT acteur_uid, badge, legislature FROM loyalists) r
+         GROUP BY acteur_uid, badge
+         UNION ALL
+         SELECT acteur_uid, badge, times FROM counted WHERE times > 0
      ),
 
      -- ---------- Obtentions et avancement ----------
@@ -314,9 +331,11 @@ SELECT
     badge::text                                     AS badge,
     e.earned_on,
     COALESCE(e.legislature, c.legislature)::int     AS legislature,
-    c.current_value::numeric                        AS current_value
+    c.current_value::numeric                        AS current_value,
+    COALESCE(o.times_earned, 0)::int                AS times_earned
 FROM first_earned e
          FULL JOIN current_values c USING (acteur_uid, badge)
+         LEFT JOIN obtentions o USING (acteur_uid, badge)
          JOIN deputes_ids d USING (acteur_uid);
 
 CREATE UNIQUE INDEX IF NOT EXISTS agg_deputes_badges_uq ON agg_deputes_badges (acteur_uid, badge);
