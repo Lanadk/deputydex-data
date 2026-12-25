@@ -1022,6 +1022,32 @@ model RefScoreScenarioPoids {
   @@map("ref_score_scenario_poids")
 }
 
+/// Badges de la fiche député : libellé, règle affichée, forme et seuils de
+/// chaque badge. Lu par agg_deputes_badges (domaine badges des agrégations) ;
+/// changer un seuil prend effet au rafraîchissement suivant.
+model RefDeputesBadges {
+  id            Int      @id @default(autoincrement())
+  /// Clé du badge lue par le front (ex. `rebel`, `veteran`).
+  badge         String   @unique @db.VarChar(40)
+  label         String   @db.VarChar(100)
+  /// Règle affichée au survol du badge.
+  description   String   @db.Text
+  /// Forme du badge dans le front (ex. `eclair`, `octogone`).
+  shape         String   @db.VarChar(20)
+  /// Valeur à atteindre : un nombre, ou un pourcentage selon le badge.
+  threshold     Decimal  @db.Decimal(10, 2)
+  /// Unité du seuil et de l'avancement : `count`, `percent` ou `top_percent`.
+  unit          String   @db.VarChar(20)
+  /// Base minimale avant d'évaluer un badge en pourcentage ou par classement.
+  min_base      Int      @default(0)
+  /// Rang d'affichage, du plus petit au plus grand.
+  display_order Int
+  created_at    DateTime @default(now()) @db.Timestamp(6)
+  updated_at    DateTime @default(now()) @updatedAt @db.Timestamp(6)
+
+  @@map("ref_deputes_badges")
+}
+
 // ============================================
 // AMENDEMENTS
 // ============================================

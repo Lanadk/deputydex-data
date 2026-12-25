@@ -58,6 +58,7 @@ Ordre de travail : présence, puis rémunération (art. 159), puis votes (partic
 | remuneration | mv_deputes_scrutins_sessions | – | ✔ | ✅ |
 | remuneration | agg_deputes_remuneration_simulation | ✔ | ✔ | ✅ |
 | remuneration | agg_assemblee_remuneration_simulation | ✔ | ✔ | ✅ |
+| badges | agg_deputes_badges | ✔ | ✔ | 🔎 |
 | groups | agg_groupes_stats_cohesion_legislature | ✔ | ✔ | ✅ (2026-12-11, fixtures + invariants) |
 | groups | agg_groupes_stats_cohesion_mensuelle | ✔ | ✔ | ✅ (2026-12-11, fixtures + invariants) |
 | groups | agg_groupes_stats_participation_legislature | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants) |
