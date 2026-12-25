@@ -57,6 +57,8 @@
 --   - times_earned  : nombre d'obtentions (0 : pas encore obtenu) : une par
 --                     législature pour un taux ou un classement, une par
 --                     seuil franchi pour un compteur
+--   - history       : taux et classements, chaque obtention (législature et
+--                     date) ; NULL pour un compteur
 -- ============================================================
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_groupes_badges AS
@@ -323,11 +325,17 @@ WITH thresholds AS (
      -- Taux et classements : une par législature où la condition a été remplie.
      -- Compteurs : une à chaque fois que le seuil est de nouveau franchi.
      obtentions AS (
-         SELECT code, badge, COUNT(DISTINCT legislature)::int AS times_earned
-         FROM (SELECT code, badge, legislature FROM measures WHERE reached) r
+         SELECT code,
+                badge,
+                COUNT(*)::int AS times_earned,
+                jsonb_agg(jsonb_build_object('legislature', legislature, 'earnedOn', earned_on)
+                          ORDER BY legislature) AS history
+         FROM (SELECT code, badge, legislature, MIN(earned_on) AS earned_on
+               FROM (SELECT code, badge, legislature, as_of AS earned_on FROM measures WHERE reached) r
+               GROUP BY code, badge, legislature) l
          GROUP BY code, badge
          UNION ALL
-         SELECT code, badge, times FROM counted WHERE times > 0
+         SELECT code, badge, times, NULL::jsonb FROM counted WHERE times > 0
      ),
 
      -- ---------- Obtentions et avancement ----------
@@ -358,7 +366,8 @@ SELECT
     e.earned_on,
     COALESCE(e.legislature, c.legislature)::int AS legislature,
     c.current_value::numeric                        AS current_value,
-    COALESCE(o.times_earned, 0)::int                AS times_earned
+    COALESCE(o.times_earned, 0)::int                AS times_earned,
+    o.history
 FROM first_earned e
          FULL JOIN current_values c USING (code, badge)
          LEFT JOIN obtentions o USING (code, badge);
