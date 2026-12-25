@@ -25,6 +25,8 @@ export const VIEWS = [
     "agg_assemblee_presence_jour",
     // Lit agg_assemblee_presence_jour : après elle.
     "agg_assemblee_presence_jour_semaine",
+    // Chiffres des pages Méthodologie du site : lit agg_deputes_presence et agg_assemblee_presence.
+    "agg_methodologie_mesures",
 ];
 
 export const main = (): Promise<void> => runDomainAggregation("create", "presence", VIEWS);

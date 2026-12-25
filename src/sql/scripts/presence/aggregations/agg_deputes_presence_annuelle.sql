@@ -47,11 +47,13 @@ WITH jours AS (
                  || to_char(date_trunc('year', p.jour - INTERVAL '9 months') + INTERVAL '1 year', 'YYYY'),
              (date_trunc('year', p.jour - INTERVAL '9 months') + INTERVAL '9 months')::date,
              (date_trunc('year', p.jour - INTERVAL '9 months') + INTERVAL '21 months - 1 day')::date),
+            -- [etape:annees-de-mandat]
             ('mandat',
              (EXTRACT(YEAR FROM age(p.jour, p.debut_mandat))::int + 1)::text,
              (p.debut_mandat + EXTRACT(YEAR FROM age(p.jour, p.debut_mandat))::int * INTERVAL '1 year')::date,
              (p.debut_mandat + (EXTRACT(YEAR FROM age(p.jour, p.debut_mandat))::int + 1) * INTERVAL '1 year'
                  - INTERVAL '1 day')::date)
+            -- [/etape:annees-de-mandat]
         ) AS per(type_periode, periode, periode_debut, periode_fin)
 )
 SELECT
@@ -86,9 +88,11 @@ SELECT
     COUNT(*) FILTER (WHERE votes_personnels + votes_censure > 0)::int                       AS jours_vote,
     COUNT(*) FILTER (WHERE prises_de_parole + interruptions + paroles_presidence > 0)::int  AS jours_debat,
     COUNT(*) FILTER (WHERE presences_commission + presences_hors_mandat > 0)::int           AS jours_commission,
+    -- [etape:moyenne-par-mois-actif]
     COUNT(DISTINCT date_trunc('month', jour)) FILTER (WHERE attendu OR jour_seance)::int     AS mois_actifs,
     ROUND(COUNT(*) FILTER (WHERE present)::numeric
               / NULLIF(COUNT(DISTINCT date_trunc('month', jour)) FILTER (WHERE attendu OR jour_seance), 0), 1) AS jours_presence_par_mois
+    -- [/etape:moyenne-par-mois-actif]
 FROM jours
 GROUP BY GROUPING SETS ((legislature, acteur_uid, type_periode, periode), (acteur_uid, type_periode, periode))
 HAVING NOT (GROUPING(legislature) = 1 AND type_periode = 'mandat');

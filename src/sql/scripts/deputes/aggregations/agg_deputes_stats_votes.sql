@@ -62,16 +62,19 @@ WITH votes AS (
         vd.depute_id                                                                          AS depute_uid,
         s.legislature_snapshot                                                                AS legislature,
 
+        -- [etape:votes-par-position]
         COUNT(*)                                                                              AS total_votes,
         COUNT(*) FILTER (WHERE vd.position = 'pour')                                          AS total_pour,
         COUNT(*) FILTER (WHERE vd.position = 'contre')                                        AS total_contre,
         COUNT(*) FILTER (WHERE vd.position = 'abstention')                                    AS total_abstentions,
         COUNT(*) FILTER (WHERE vd.position = 'non_votant')                                    AS total_non_votants,
+        -- [/etape:votes-par-position]
         COUNT(*) FILTER (WHERE sg.position_majoritaire IS NOT NULL
                             AND vd.position != sg.position_majoritaire
                             AND vd.position != 'non_votant')                                  AS total_rebel,
 
         ROUND(
+            -- [etape:fidelite]
             COUNT(*) FILTER (WHERE sg.position_majoritaire IS NOT NULL
                                 AND vd.position = sg.position_majoritaire)
                 * 100.0 / NULLIF(
@@ -79,15 +82,20 @@ WITH votes AS (
                                         AND vd.position != 'non_votant'), 0
                 ), 1
         )                                                                                      AS taux_fidelite
+            -- [/etape:fidelite]
+    -- [etape:regroupement]
     FROM votes_deputes vd
              JOIN scrutins s
                   ON s.uid = vd.scrutin_uid
+             -- [etape:position-du-groupe]
              LEFT JOIN scrutins_groupes sg
                        ON sg.scrutin_uid = vd.scrutin_uid
                            AND sg.groupe_id = vd.groupe_id
+             -- [/etape:position-du-groupe]
     GROUP BY
         vd.depute_id,
         s.legislature_snapshot
+    -- [/etape:regroupement]
 ),
      mandats_depute AS (
          SELECT DISTINCT

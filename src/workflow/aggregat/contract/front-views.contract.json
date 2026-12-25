@@ -761,5 +761,22 @@
         "score": "integer",
         "rang": "integer",
         "effectif": "integer"
+    },
+    "agg_methodologie_mesures": {
+        "legislature": "integer",
+        "donnees_au": "date",
+        "effectif_moyen": "numeric",
+        "taux_presence": "numeric",
+        "taux_participation_scrutins": "numeric",
+        "votes_exprimes": "bigint",
+        "votes_par_delegation": "bigint",
+        "jours_seance_sans_scrutin": "integer",
+        "orateurs_moyens_sans_scrutin": "numeric",
+        "presence_mediane": "numeric",
+        "presence_min": "numeric",
+        "presence_max": "numeric",
+        "jours_annonces_non_tenus": "integer",
+        "positions_publiees": "integer",
+        "positions_contredites": "integer"
     }
 }

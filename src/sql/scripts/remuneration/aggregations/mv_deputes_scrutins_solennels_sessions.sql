@@ -51,6 +51,7 @@ WITH mandats_depute AS (
     FROM mandats m
     WHERE m.type_organe = 'ASSEMBLEE'
 ),
+     -- [etape:scrutins-solennels]
      solennels AS (
          SELECT s.uid,
                 s.legislature_snapshot AS legislature,
@@ -61,6 +62,7 @@ WITH mandats_depute AS (
          FROM scrutins s
          WHERE s.type_scrutin_code = 'SPS'
            AND s.date_scrutin IS NOT NULL
+     -- [/etape:scrutins-solennels]
      ),
      -- Un scrutin compté une fois même si deux périodes de mandat se recouvrent.
      eligibles AS (
@@ -70,6 +72,7 @@ WITH mandats_depute AS (
                        ON md.legislature = so.legislature
                            AND so.date_scrutin BETWEEN md.debut AND md.fin
      ),
+     -- [etape:votes-par-depute]
      comptes AS (
          SELECT e.depute_uid,
                 e.legislature,
@@ -85,6 +88,7 @@ WITH mandats_depute AS (
                                        AND v.depute_id = e.depute_uid
                                      LIMIT 1) vd ON TRUE
          GROUP BY e.depute_uid, e.legislature, e.session_debut
+     -- [/etape:votes-par-depute]
      )
 SELECT c.depute_uid,
        c.legislature,
@@ -95,12 +99,14 @@ SELECT c.depute_uid,
        c.non_votes_statutaires::int                                                                      AS non_votes_statutaires,
        c.participations::int                                                                             AS participations,
        ROUND(c.participations * 100.0 / NULLIF(c.scrutins_solennels - c.non_votes_statutaires, 0), 1)   AS taux_participation,
+       -- [etape:retenue]
        CASE
            WHEN c.scrutins_solennels - c.non_votes_statutaires <= 0 THEN 0
            WHEN c.participations * 2 < c.scrutins_solennels - c.non_votes_statutaires THEN 2.0 / 3
            WHEN c.participations * 3 < (c.scrutins_solennels - c.non_votes_statutaires) * 2 THEN 1.0 / 3
            ELSE 0
            END::numeric                                                                                  AS fraction_retenue
+       -- [/etape:retenue]
 FROM comptes c;
 
 CREATE UNIQUE INDEX IF NOT EXISTS mv_deputes_scrutins_solennels_sessions_uq

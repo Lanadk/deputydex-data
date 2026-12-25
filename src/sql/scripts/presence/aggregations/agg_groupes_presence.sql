@@ -31,10 +31,12 @@ SELECT
     -- que les membres de l'organe).
     ROUND(COUNT(*) FILTER (WHERE seance_observable)::numeric
               / NULLIF(COUNT(DISTINCT jour) FILTER (WHERE seance_observable), 0), 1)        AS effectif_moyen,
+    -- [etape:taux]
     COUNT(*) FILTER (WHERE attendu)::int                                                    AS jours_attendus,
     COUNT(*) FILTER (WHERE attendu AND present)::int                                        AS jours_presents,
     ROUND(100.0 * COUNT(*) FILTER (WHERE attendu AND present)
               / NULLIF(COUNT(*) FILTER (WHERE attendu), 0), 1)                              AS taux_presence,
+    -- [/etape:taux]
     COUNT(*) FILTER (WHERE seance_observable)::int                                                AS jours_seance,
     COUNT(*) FILTER (WHERE seance_observable AND present_seance)::int                             AS jours_seance_presents,
     ROUND(100.0 * COUNT(*) FILTER (WHERE seance_observable AND present_seance)

@@ -14,6 +14,7 @@
 -- ============================================================
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_deputes_remuneration_mensuelle AS
+-- [etape:somme-du-mois]
 SELECT j.depute_uid,
        j.legislature,
        date_trunc('month', j.jour)::date                AS mois,
@@ -28,6 +29,7 @@ SELECT j.depute_uid,
                      + j.indemnites_speciales - j.retenue_scrutins), 2) AS brut
 FROM mv_deputes_remuneration_jour j
 GROUP BY j.depute_uid, j.legislature, date_trunc('month', j.jour);
+-- [/etape:somme-du-mois]
 
 CREATE UNIQUE INDEX IF NOT EXISTS agg_deputes_remuneration_mensuelle_uq
     ON agg_deputes_remuneration_mensuelle (depute_uid, legislature, mois);

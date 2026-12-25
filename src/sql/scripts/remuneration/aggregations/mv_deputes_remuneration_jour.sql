@@ -35,6 +35,7 @@
 -- ============================================================
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS mv_deputes_remuneration_jour AS
+-- [etape:jours-de-mandat]
 WITH mandat_jours AS (
     SELECT DISTINCT m.acteur_uid  AS depute_uid,
                     m.legislature,
@@ -47,6 +48,7 @@ WITH mandat_jours AS (
     WHERE m.type_organe = 'ASSEMBLEE'
       AND m.legislature IS NOT NULL
 ),
+-- [/etape:jours-de-mandat]
      jours AS (
          SELECT mj.*,
                 EXTRACT(DAY FROM (date_trunc('month', mj.jour) + INTERVAL '1 month - 1 day'))::int AS jours_mois,
@@ -88,6 +90,7 @@ WITH mandat_jours AS (
          FROM fonctions f
                   CROSS JOIN LATERAL generate_series(f.date_debut, f.date_fin, INTERVAL '1 day') j
      ),
+-- [etape:indemnites-de-fonction]
      speciales AS (
          SELECT fj.acteur_uid,
                 fj.jour,
@@ -99,6 +102,7 @@ WITH mandat_jours AS (
                            AND fj.jour BETWEEN b.date_debut AND b.date_fin
          GROUP BY fj.acteur_uid, fj.jour
      ),
+-- [/etape:indemnites-de-fonction]
      groupe_jour AS (
          SELECT DISTINCT ON (j.depute_uid, j.jour) j.depute_uid, j.jour, ag.groupe_id
          FROM jours j
@@ -116,11 +120,13 @@ SELECT j.depute_uid,
        j.session_debut,
        gj.groupe_id,
        COALESCE(sp.fonctions, ARRAY[]::varchar[])                                        AS fonctions,
+-- [etape:montants-du-jour]
        ROUND(bb.montant_mensuel / j.jours_mois, 4)                                       AS indemnite_base,
        ROUND(br.montant_mensuel / j.jours_mois, 4)                                       AS indemnite_residence,
        ROUND(bf.montant_mensuel / j.jours_mois, 4)                                       AS indemnite_fonction,
        ROUND(COALESCE(sp.montant_mensuel, 0) / j.jours_mois, 4)                          AS indemnites_speciales,
        ROUND(bf.montant_mensuel * COALESCE(ss.fraction_retenue, 0) / j.jours_mois, 4)    AS retenue_scrutins
+-- [/etape:montants-du-jour]
 FROM jours j
          JOIN bareme bb ON bb.composante = 'base' AND j.jour BETWEEN bb.date_debut AND bb.date_fin
          JOIN bareme br ON br.composante = 'residence' AND j.jour BETWEEN br.date_debut AND br.date_fin

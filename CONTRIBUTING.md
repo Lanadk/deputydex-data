@@ -39,6 +39,9 @@ la référence technique côté contribution pour celui-ci.
   ensuite automatiquement le fichier vers `deputydex-front` au merge sur
   `master` — n'éditez jamais le schéma directement côté front.
 
+**Vous touchez à un fichier de `src/sql/scripts/`** : le site en surligne des passages.
+Suivez le mode opératoire des balises, [`src/sql/BALISES-METHODOLOGIE.md`](./src/sql/BALISES-METHODOLOGIE.md).
+
 ## Licence de vos contributions
 
 Ce dépôt est sous licence [GNU AGPL-3.0](./LICENSE) (voir

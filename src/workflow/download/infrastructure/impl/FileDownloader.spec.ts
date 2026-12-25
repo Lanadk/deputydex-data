@@ -51,6 +51,9 @@ function fakeRequest() {
     return request;
 }
 
+/** Seule l'attente entre deux tentatives est simulée : l'écriture du fichier a besoin du vrai `nextTick` pour se terminer. */
+const useFakeRetryTimers = () => jest.useFakeTimers({ doNotFake: ['nextTick', 'queueMicrotask', 'setImmediate'] });
+
 describe('FileDownloader', () => {
     let workDir: string;
     let dest: string;
@@ -182,7 +185,7 @@ describe('FileDownloader', () => {
         });
 
         it('retries after a failed attempt and succeeds on a later one', async () => {
-            jest.useFakeTimers();
+            useFakeRetryTimers();
             let call = 0;
             mockedGet.mockImplementation((_url: string, _options: unknown, cb: (res: ReturnType<typeof fakeResponse>) => void) => {
                 call++;
@@ -209,7 +212,7 @@ describe('FileDownloader', () => {
         });
 
         it('throws after exhausting all retries', async () => {
-            jest.useFakeTimers();
+            useFakeRetryTimers();
             mockedGet.mockImplementation((_url: string, _options: unknown, cb: (res: ReturnType<typeof fakeResponse>) => void) => {
                 cb(fakeResponse({ statusCode: 503, statusMessage: 'Unavailable' }));
                 return fakeRequest();
@@ -227,7 +230,7 @@ describe('FileDownloader', () => {
         });
 
         it('backs off exponentially and caps the wait at 30s', async () => {
-            jest.useFakeTimers();
+            useFakeRetryTimers();
             mockedGet.mockImplementation((_url: string, _options: unknown, cb: (res: ReturnType<typeof fakeResponse>) => void) => {
                 cb(fakeResponse({ statusCode: 503, statusMessage: 'Unavailable' }));
                 return fakeRequest();
