@@ -254,7 +254,8 @@ WITH thresholds AS (
 
          UNION ALL
 
-         SELECT m.code, 'workshop', a.date_depot, m.legislature, a.uid
+         -- DISTINCT : deux affiliations au même groupe peuvent se toucher le jour du dépôt.
+         SELECT DISTINCT m.code, 'workshop', a.date_depot, m.legislature, a.uid::text
          FROM amendements a
                   JOIN membres m
                        ON m.acteur_uid = a.acteur_uid

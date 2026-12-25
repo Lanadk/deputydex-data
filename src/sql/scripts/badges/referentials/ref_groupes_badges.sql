@@ -37,7 +37,7 @@ VALUES
      'Au moins 10 textes déposés par ses membres ont été promulgués.',
      'cristal', 10, 'count', 0, 7),
     ('opposition', 'Opposition frontale',
-     'A voté contre au moins la moitié des projets de loi du Gouvernement soumis au vote d''ensemble sur une législature (20 textes au moins).',
+     'A voté contre lors d''au moins la moitié des votes d''ensemble sur les projets de loi d''une législature (20 votes au moins).',
      'eclair', 50, 'percent', 20, 8),
     ('institution', 'Institution',
      'Présent sous le même nom dans au moins 2 des législatures couvertes par Deputedex.',
