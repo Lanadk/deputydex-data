@@ -8,7 +8,9 @@ import { aggregationScriptsDir } from '../domainAggregation';
 // interruptions ni présidence. Législature fictive 91.
 const LEG = 91;
 const A = 'PA_IT_DEB_A';
-const VUES = ['agg_debats', 'agg_deputes_debats'];
+const VUES = ['agg_debats', 'agg_deputes_debats', 'agg_debats_orateurs', 'agg_debats_camps'];
+// Statistiques de prise de parole : une seconde législature fictive.
+const LEG_STATS = 93;
 
 describe('vues des débats (integration)', () => {
     let pool: Pool;
@@ -38,6 +40,20 @@ describe('vues des débats (integration)', () => {
             [id, A, `it-deb-o-${n}`, LEG]);
     }
 
+    async function paroleSeance(n: number, acteur: string, texte: string, qualite: string | null = null, pointId: string | null = null) {
+        const id = `IT_DEB_S${n}`;
+        await pool.query(
+            `INSERT INTO debats_interventions (id, compte_rendu_uid, ordre, acteur_uid, orateurs_libelle, texte, point_id,
+                                               row_hash, legislature_snapshot)
+             VALUES ($1, 'CR_IT_DEB_S', $2, $3::text, $3::text, $4, $5, $6, $7)`,
+            [id, n, acteur, texte, pointId, `it-deb-s-${n}`, LEG_STATS]);
+        await pool.query(
+            `INSERT INTO debats_interventions_orateurs (intervention_id, ordre, acteur_uid, qualite, row_hash,
+                                                        legislature_snapshot)
+             VALUES ($1, 1, $2, $3, $4, $5)`,
+            [id, acteur, qualite, `it-deb-so-${n}`, LEG_STATS]);
+    }
+
     beforeAll(async () => {
         pool = createTestPool();
         await nettoyer();
@@ -55,6 +71,20 @@ describe('vues des débats (integration)', () => {
         await parole(5, null);
         await parole(6, 'IT_DEB_P1');
         await pool.query(`UPDATE debats_interventions SET orateurs_libelle = 'Mme la présidente' WHERE id = 'IT_DEB_6'`);
+
+        await pool.query(
+            `INSERT INTO debats_comptes_rendus (uid, date_seance, row_hash, legislature_snapshot)
+             VALUES ('CR_IT_DEB_S', '2002-03-01 09:00+01', 'it-deb-cr-s', $1)`, [LEG_STATS]);
+        await pool.query(
+            `INSERT INTO debats_points (id, compte_rendu_uid, profondeur, ordre, valeur_pts_odj, code_grammaire, titre,
+                                        row_hash, legislature_snapshot)
+             VALUES ('IT_DEB_QG', 'CR_IT_DEB_S', 1, 0, '2', 'QG_1_1', 'Question', 'it-deb-qg', $1)`, [LEG_STATS]);
+        // Deux paragraphes qui se suivent (une prise de parole), le ministre, le député, puis une question.
+        await paroleSeance(1, 'PA_IT_DEB_DEPUTE', `${'mot '.repeat(100)}(Applaudissements sur quelques bancs.) !`);
+        await paroleSeance(2, 'PA_IT_DEB_DEPUTE', 'mot '.repeat(50));
+        await paroleSeance(3, 'PA_IT_DEB_MINISTRE', 'mot '.repeat(10), 'ministre délégué');
+        await paroleSeance(4, 'PA_IT_DEB_DEPUTE', 'mot mot');
+        await paroleSeance(5, 'PA_IT_DEB_DEPUTE', 'mot mot mot', null, 'IT_DEB_QG');
 
         for (const vue of VUES) {
             await runSqlFile(pool, path.join(aggregationScriptsDir('debats'), `${vue}.sql`));
@@ -83,6 +113,30 @@ describe('vues des débats (integration)', () => {
         expect(rows).toEqual([
             { debat_id: 'CR_IT_DEB_1-1', ordre: 1, prises_de_parole: 2, orateurs: 1, principaux_orateurs: [A] },
             { debat_id: 'CR_IT_DEB_1-0', ordre: 5, prises_de_parole: 1, orateurs: 1, principaux_orateurs: [A] },
+        ]);
+    });
+
+    it('compte les prises de parole, les mots hors didascalies de chaque camp', async () => {
+        const rows = (await pool.query(
+            `SELECT camp, nb_orateurs, nb_prises_de_parole, nb_mots
+             FROM agg_debats_camps WHERE legislature = $1 AND scope_id = 'CR_IT_DEB_S-0' ORDER BY camp`, [LEG_STATS])).rows;
+        expect(rows).toEqual([
+            { camp: 'autres', nb_orateurs: 1, nb_prises_de_parole: 2, nb_mots: 152 },
+            { camp: 'gouvernement', nb_orateurs: 1, nb_prises_de_parole: 1, nb_mots: 10 },
+        ]);
+    });
+
+    it('donne les mêmes mesures pour la séance, la législature et chaque type de débat', async () => {
+        const rows = (await pool.query(
+            `SELECT scope_id, SUM(nb_mots)::int AS mots FROM agg_debats_orateurs
+             WHERE legislature = $1 GROUP BY scope_id ORDER BY scope_id`, [LEG_STATS])).rows;
+        expect(rows).toEqual([
+            { scope_id: 'CR_IT_DEB_S', mots: 165 },
+            { scope_id: 'CR_IT_DEB_S-0', mots: 162 },
+            { scope_id: 'CR_IT_DEB_S-2', mots: 3 },
+            { scope_id: 'legislature', mots: 165 },
+            { scope_id: 'type:autre', mots: 162 },
+            { scope_id: 'type:qag', mots: 3 },
         ]);
     });
 });

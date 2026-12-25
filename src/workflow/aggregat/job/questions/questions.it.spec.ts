@@ -55,11 +55,11 @@ describe('vues des questions (integration)', () => {
 
     it('compte les questions de chaque député par type, rubrique absente comprise', async () => {
         const rows = (await pool.query(
-            `SELECT acteur_uid, nb_questions, nb_qg, nb_qosd, nb_qe
+            `SELECT acteur_uid, nb_questions, nb_qg, nb_qosd, nb_qe, nb_repondues
              FROM agg_deputes_questions WHERE legislature = $1 ORDER BY acteur_uid`, [LEG])).rows;
         expect(rows).toEqual([
-            { acteur_uid: A, nb_questions: 5, nb_qg: 2, nb_qosd: 1, nb_qe: 2 },
-            { acteur_uid: B, nb_questions: 1, nb_qg: 0, nb_qosd: 0, nb_qe: 1 },
+            { acteur_uid: A, nb_questions: 5, nb_qg: 2, nb_qosd: 1, nb_qe: 2, nb_repondues: 1 },
+            { acteur_uid: B, nb_questions: 1, nb_qg: 0, nb_qosd: 0, nb_qe: 1, nb_repondues: 0 },
         ]);
     });
 
@@ -74,6 +74,23 @@ describe('vues des questions (integration)', () => {
             { theme: 'agriculture', nb_questions: 1, rang: 2 },
             { theme: 'outre-mer', nb_questions: 1, rang: 3 },
         ]);
+    });
+
+    it('réunit les questions et les réponses par groupe, mots des questions écrites seules', async () => {
+        await pool.query(
+            `UPDATE questions SET texte_question = '<p>L&#8217;école est-elle prête ?</p>',
+                                  texte_reponse = '<p>Oui, &#8230; l&#8217;&#339;uvre est prête.</p>'
+             WHERE uid = 'QU_IT_1'`);
+        await pool.query(`REFRESH MATERIALIZED VIEW agg_groupes_questions`);
+        const rows = (await pool.query(
+            `SELECT groupe_code, nb_auteurs, nb_questions, nb_repondues, nb_qe_repondues,
+                    nb_mots_questions_ecrites, nb_mots_reponses_ecrites
+             FROM agg_groupes_questions WHERE legislature = $1`, [LEG])).rows;
+        // « L'école est-elle prête » : 3 mots ; « Oui, l'xuvre est prête. » : 4 mots.
+        expect(rows).toEqual([{
+            groupe_code: 'autres', nb_auteurs: 2, nb_questions: 6, nb_repondues: 1, nb_qe_repondues: 1,
+            nb_mots_questions_ecrites: 3, nb_mots_reponses_ecrites: 4,
+        }]);
     });
 
     it('répartit les questions écrites entre répondues, en attente et closes, avec leurs délais', async () => {

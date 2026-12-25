@@ -69,3 +69,12 @@ votes (`votes_deputes`, hors délégation) et les questions orales.
   1ᵉʳ février 2021, séance `RUANR5L15S2021IDS23666`, 224 interventions) avec un uid et un champ
   `legislature` de la 16. Conservé tel quel ; sa séance est absente de `reunions` (législature 15 non
   importée).
+
+## Statistiques de prise de parole
+
+`agg_debats_orateurs` (par orateur) et `agg_debats_camps` (par groupe politique, Gouvernement, autres)
+réunissent les prises de parole et les mots sur quatre périmètres (`scope_id`) : un débat, une séance, la
+législature, un type de débat de la législature (`type:qag`, `type:qosd`, `type:budget`, `type:texte`,
+`type:autre`). Elles lisent les paragraphes retenus par `agg_debats`.
+
+Pas de temps de parole : l'Assemblée ne le publie pas.

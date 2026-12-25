@@ -11,6 +11,7 @@
 --   - acteur_uid  : auteur de la question
 --   - nb_questions, nb_qg (au Gouvernement), nb_qosd (orales sans
 --     débat), nb_qe (écrites)
+--   - nb_repondues : questions avec une réponse publiée
 --
 -- Un député sans question n'a pas de ligne.
 -- ============================================================
@@ -22,7 +23,8 @@ SELECT
     COUNT(*)::int                                            AS nb_questions,
     (COUNT(*) FILTER (WHERE q.type_question = 'QG'))::int    AS nb_qg,
     (COUNT(*) FILTER (WHERE q.type_question = 'QOSD'))::int  AS nb_qosd,
-    (COUNT(*) FILTER (WHERE q.type_question = 'QE'))::int    AS nb_qe
+    (COUNT(*) FILTER (WHERE q.type_question = 'QE'))::int    AS nb_qe,
+    COUNT(q.date_reponse)::int                               AS nb_repondues
 FROM questions q
 GROUP BY 1, 2;
 

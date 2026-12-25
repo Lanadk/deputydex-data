@@ -1,4 +1,35 @@
 {
+    "agg_debats_orateurs": {
+        "legislature": "integer",
+        "scope_id": "text",
+        "orateur_key": "text",
+        "acteur_uid": "text",
+        "orateur_nom": "text",
+        "camp": "text",
+        "nb_prises_de_parole": "integer",
+        "nb_mots": "integer"
+    },
+    "agg_debats_camps": {
+        "legislature": "integer",
+        "scope_id": "text",
+        "camp": "text",
+        "nb_orateurs": "integer",
+        "nb_prises_de_parole": "integer",
+        "nb_mots": "integer"
+    },
+    "agg_groupes_questions": {
+        "legislature": "integer",
+        "groupe_code": "text",
+        "nb_auteurs": "integer",
+        "nb_questions": "integer",
+        "nb_qg": "integer",
+        "nb_qosd": "integer",
+        "nb_qe": "integer",
+        "nb_repondues": "integer",
+        "nb_qe_repondues": "integer",
+        "nb_mots_questions_ecrites": "integer",
+        "nb_mots_reponses_ecrites": "integer"
+    },
     "agg_assemblee_amendements": {
         "taux_adoption_deputes": "double precision",
         "taux_adoption_rapporteurs": "double precision",
@@ -90,7 +121,8 @@
     "agg_deputes_questions": {
         "legislature": "integer",
         "acteur_uid": "character varying",
-        "nb_questions": "integer"
+        "nb_questions": "integer",
+        "nb_repondues": "integer"
     },
     "agg_assemblee_questions": {
         "legislature": "integer",
