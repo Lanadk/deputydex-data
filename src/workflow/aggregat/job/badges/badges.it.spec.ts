@@ -145,8 +145,9 @@ describe('badges des députés : agg_deputes_badges (integration)', () => {
 
     it('date chaque badge au premier moment où sa condition est remplie, sur toutes les législatures', async () => {
         expect(await badges(A)).toEqual({
-            // 100 % de participation à la fin de janvier 2011 (dernier jour d'activité du mois).
-            pillar: ['2011-01-19', L1],
+            // 100 % de participation à la fin de janvier 2011 (dernier jour d'activité du mois) ;
+            // la législature est celle de la dernière mesure.
+            pillar: ['2011-01-19', L2],
             // 3 votes sur 3 avec le groupe, évalué à la fin du mois.
             loyalist: ['2011-01-19', L1],
             // Deuxième vote contraire, en 94e législature.
@@ -171,6 +172,17 @@ describe('badges des députés : agg_deputes_badges (integration)', () => {
         expect(await progress(A)).toMatchObject({ rebel: 2, writer: 3, veteran: 2, pillar: 100 });
         // B : un amendement sur trois, une législature sur deux, et les deux tiers des votes avec le groupe en moins.
         expect(await progress(B)).toMatchObject({ rebel: 2, writer: 1, veteran: 1 });
+    });
+
+    it('compte les obtentions et garde l\'historique des taux', async () => {
+        const { rows } = await pool.query(
+            `SELECT badge, times_earned, history FROM agg_deputes_badges
+             WHERE acteur_uid = $1 AND badge IN ('loyalist', 'writer') ORDER BY badge`, [A]);
+
+        expect(rows).toEqual([
+            { badge: 'loyalist', times_earned: 1, history: [{ legislature: L1, earnedOn: '2011-01-19', value: 100 }] },
+            { badge: 'writer', times_earned: 1, history: null },
+        ]);
     });
 
     it('ne donne rien à qui ne remplit pas les conditions', async () => {

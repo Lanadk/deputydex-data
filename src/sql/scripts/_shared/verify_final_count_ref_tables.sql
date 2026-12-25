@@ -30,4 +30,6 @@ UNION ALL
 SELECT 'ref_score_scenario_poids', COUNT(*) FROM ref_score_scenario_poids
 UNION ALL
 SELECT 'ref_deputes_badges', COUNT(*) FROM ref_deputes_badges
+UNION ALL
+SELECT 'ref_groupes_badges', COUNT(*) FROM ref_groupes_badges
 ORDER BY table_name;
