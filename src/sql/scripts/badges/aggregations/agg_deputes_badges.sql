@@ -54,8 +54,8 @@
 --   - acteur_uid  : député
 --   - badge       : clé du badge (ref_deputes_badges.badge)
 --   - earned_on     : date d'obtention ; NULL : pas encore obtenu
---   - legislature   : législature de l'obtention ; à défaut, celle de la
---                     mesure (taux et classements), NULL pour un compteur
+--   - legislature   : celle de current_value (taux et classements) ; pour un
+--                     compteur, celle de l'obtention, NULL tant qu'il n'est pas obtenu
 --   - current_value : où il en est, dans l'unité du badge
 --                     (ref_deputes_badges.unit) : nombre d'occurrences,
 --                     taux en %, ou place en « top N % » à la dernière fin de
@@ -338,7 +338,7 @@ SELECT
     acteur_uid::text                                AS acteur_uid,
     badge::text                                     AS badge,
     e.earned_on,
-    COALESCE(e.legislature, c.legislature)::int     AS legislature,
+    COALESCE(c.legislature, e.legislature)::int     AS legislature,
     c.current_value::numeric                        AS current_value,
     COALESCE(o.times_earned, 0)::int                AS times_earned,
     o.history
