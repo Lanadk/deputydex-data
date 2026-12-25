@@ -817,5 +817,12 @@
         "earned_on": "date",
         "legislature": "integer",
         "current_value": "numeric"
+    },
+    "agg_groupes_badges": {
+        "groupe_code": "text",
+        "badge": "text",
+        "earned_on": "date",
+        "legislature": "integer",
+        "current_value": "numeric"
     }
 }

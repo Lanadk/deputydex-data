@@ -11,7 +11,7 @@ import { runAsCli, runDomainAggregation } from "../domainAggregation";
 
 // Exportée pour aggregation.ts (refresh) et registry.ts (recreateView) : la seule
 // liste des vues du domaine.
-export const VIEWS = ["agg_deputes_badges"];
+export const VIEWS = ["agg_deputes_badges", "agg_groupes_badges"];
 
 export const main = (): Promise<void> => runDomainAggregation("create", "badges", VIEWS);
 
