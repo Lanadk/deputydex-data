@@ -63,8 +63,9 @@
 --   - times_earned  : nombre d'obtentions (0 : pas encore obtenu) : une par
 --                     législature pour un taux ou un classement, une par
 --                     seuil franchi pour un compteur
---   - history       : taux et classements, chaque obtention (législature et
---                     date) ; NULL pour un compteur
+--   - history       : taux et classements, chaque obtention (législature,
+--                     date, et valeur à la fin de cette législature) ; NULL
+--                     pour un compteur
 -- ============================================================
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_deputes_badges AS
@@ -282,17 +283,30 @@ WITH thresholds AS (
      -- ---------- Nombre d'obtentions ----------
      -- Taux et classements : une par législature où la condition a été remplie.
      -- Compteurs : une à chaque fois que le seuil est de nouveau franchi.
+     -- Valeur de chaque législature, à sa dernière fin de mois.
+     legislature_values AS (
+         (SELECT DISTINCT ON (acteur_uid, badge, legislature)
+              acteur_uid, badge::text AS badge, legislature, CEIL(rank * 100.0 / population) AS value
+          FROM rankings
+          ORDER BY acteur_uid, badge, legislature, month DESC)
+         UNION ALL
+         (SELECT DISTINCT ON (acteur_uid, legislature)
+              acteur_uid, 'loyalist', legislature, TRUNC(votes_with_group * 100 / votes, 1)
+          FROM loyalty_totals
+          ORDER BY acteur_uid, legislature, as_of DESC)
+     ),
      obtentions AS (
          SELECT acteur_uid,
                 badge,
                 COUNT(*)::int AS times_earned,
-                jsonb_agg(jsonb_build_object('legislature', legislature, 'earnedOn', earned_on)
+                jsonb_agg(jsonb_build_object('legislature', legislature, 'earnedOn', l.earned_on, 'value', v.value)
                           ORDER BY legislature) AS history
          FROM (SELECT acteur_uid, badge, legislature, MIN(earned_on) AS earned_on
                FROM (SELECT acteur_uid, badge, legislature, earned_on FROM top_ranked
                      UNION ALL
                      SELECT acteur_uid, badge, legislature, earned_on FROM loyalists) r
                GROUP BY acteur_uid, badge, legislature) l
+                  LEFT JOIN legislature_values v USING (acteur_uid, badge, legislature)
          GROUP BY acteur_uid, badge
          UNION ALL
          SELECT acteur_uid, badge, times, NULL::jsonb FROM counted WHERE times > 0
