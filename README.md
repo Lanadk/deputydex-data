@@ -207,6 +207,17 @@ DB_PASSWORD_READER=toto
 
 En fin d'update, la dernière étape d'`updateAll` vide le cache serveur du front. Sans configuration (poste local), elle est ignorée ; en prod, sa configuration est déployée par `deputydex-cd`.
 
+#### Alerte en cas d'échec (mail)
+
+`updateAll` signale chaque run à [healthchecks.io](https://healthchecks.io), qui envoie un mail en cas
+d'échec (avec l'étape et la fin du log) ou sans succès depuis 36 h.
+
+1. Créer un « check » : **Period** 1 jour, **Grace Time** 12 h, intégration e-mail activée.
+2. Mettre son URL de ping dans `HEALTHCHECK_URL` (en prod : vault de `deputydex-cd`). Cette URL est un secret.
+3. Vérifier : `npx ts-node src/workflow/_common/job/notifyHealthcheck.ts fail`, puis `... ok`.
+
+Sans `HEALTHCHECK_URL` (poste local), aucun ping n'est envoyé.
+
 ### 4. Premier setup
 
 ```bash
