@@ -778,5 +778,11 @@
         "jours_annonces_non_tenus": "integer",
         "positions_publiees": "integer",
         "positions_contredites": "integer"
+    },
+    "agg_deputes_badges": {
+        "acteur_uid": "text",
+        "badge": "text",
+        "earned_on": "date",
+        "legislature": "integer"
     }
 }
