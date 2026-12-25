@@ -83,6 +83,31 @@ async function main(): Promise<void> {
         },
         {
             kind: "sqlFile",
+            label: "Creating presidential elections referentials table",
+            path: path.join(scriptsDir, "presidentielles/referentials/ref_pres_elections.sql"),
+        },
+        {
+            kind: "sqlFile",
+            label: "Creating presidential themes referentials table",
+            path: path.join(scriptsDir, "presidentielles/referentials/ref_pres_themes.sql"),
+        },
+        {
+            kind: "sqlFile",
+            label: "Creating presidential 2027 candidates referentials table",
+            path: path.join(scriptsDir, "presidentielles/referentials/ref_pres_candidats_2027.sql"),
+        },
+        {
+            kind: "sqlFile",
+            label: "Creating presidential 2027 programmes referentials table",
+            path: path.join(scriptsDir, "presidentielles/referentials/ref_pres_programmes_2027.sql"),
+        },
+        {
+            kind: "sqlFile",
+            label: "Creating presidential 2027 proposals referentials table",
+            path: path.join(scriptsDir, "presidentielles/referentials/ref_pres_propositions_2027.sql"),
+        },
+        {
+            kind: "sqlFile",
             label: "[VERIFY] Final row counts",
             path: path.join(scriptsDir, "_shared/verify_final_count_ref_tables.sql"),
         },
