@@ -14,10 +14,12 @@
 -- Deux familles de badges :
 --   - compteurs, cumulés sur toutes les législatures : la date est celle de la
 --     N-ième occurrence (N = threshold) ;
---   - taux et classements, évalués par législature à chaque fin de mois
---     terminé, sur les valeurs cumulées depuis le début de la législature : la
---     date est le dernier jour d'activité du premier mois où la condition est
---     remplie.
+--   - taux et classements, mesurés par législature à chaque fin de mois
+--     terminé, sur les valeurs cumulées depuis le début de la législature.
+--     Un taux est obtenu dès le premier mois où la condition est remplie ;
+--     un classement ne se juge que sur la place finale d'une législature
+--     terminée (absente de param_current_legislatures). La date est le
+--     dernier jour d'activité du mois retenu.
 --
 -- Badges :
 --   - united            : part moyenne des votants qui suivent la position
@@ -210,7 +212,8 @@ WITH thresholds AS (
                 t.month,
                 t.as_of,
                 v.badge,
-                RANK() OVER (PARTITION BY v.badge, t.legislature, t.month ORDER BY v.value DESC) AS value
+                RANK() OVER (PARTITION BY v.badge, t.legislature, t.month ORDER BY v.value DESC) AS value,
+                t.month = MAX(t.month) OVER (PARTITION BY t.legislature)                          AS last_month
          FROM running_totals t
                   CROSS JOIN LATERAL (
              VALUES ('full-house', t.votes_cast::numeric / NULLIF(t.votes_expected, 0)),
@@ -236,7 +239,11 @@ WITH thresholds AS (
 
          UNION ALL
 
-         SELECT r.legislature, r.code, r.month, r.as_of, r.badge, r.value, r.value <= s.threshold
+         -- En tête en cours de route ne suffit pas : seule compte la place finale.
+         SELECT r.legislature, r.code, r.month, r.as_of, r.badge, r.value,
+                r.value <= s.threshold
+                    AND r.last_month
+                    AND r.legislature NOT IN (SELECT number FROM param_current_legislatures)
          FROM rankings r
                   JOIN thresholds s ON s.badge = r.badge
      ),
