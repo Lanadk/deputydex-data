@@ -37,16 +37,34 @@ describe('badges des groupes : agg_groupes_badges (integration)', () => {
         await pool.query(`DROP MATERIALIZED VIEW IF EXISTS ${[...ALL_VIEWS].reverse().join(', ')} CASCADE`);
         await pool.query(`DELETE FROM amendements WHERE uid LIKE 'AM_IT_BG%'`);
         await pool.query(`DELETE FROM scrutins WHERE uid LIKE 'VT_IT_BG%'`);
+        await pool.query(`DELETE FROM deputes WHERE id IN ($1, $2)`, [A, B]);
+        await pool.query(`DELETE FROM mandats WHERE uid LIKE 'PM_IT_BG%'`);
         await pool.query(`DELETE FROM acteurs WHERE uid IN ($1, $2)`, [A, B]);
         await pool.query(`DELETE FROM ref_groupes WHERE groupe_id IN ($1, $2, $3)`, [A1, A2, B1]);
         await pool.query(`DELETE FROM groupes_parlementaires WHERE id IN ($1, $2, $3)`, [A1, A2, B1]);
         await pool.query(`DELETE FROM ref_groupes_badges`);
+        await pool.query(`DELETE FROM param_current_legislatures WHERE number = $1`, [L2]);
+        await pool.query(`DELETE FROM param_legislatures WHERE number = $1`, [L2]);
     }
 
     const addMembership = (acteur: string, groupe: string, leg: number, start: string, end: string) =>
         pool.query(
             `INSERT INTO acteurs_groupes (acteur_uid, groupe_id, groupe_legislature, date_debut, date_fin, row_hash, legislature_snapshot)
              VALUES ($1, $2, $3, $4, $5, $6, $3)`, [acteur, groupe, leg, start, end, h(`${groupe}-${acteur}-${start}`)]);
+
+    const addMandat = (acteur: string, leg: number) =>
+        pool.query(
+            `INSERT INTO mandats (uid, acteur_uid, legislature, type_organe, date_debut, date_fin, mandature_date_prise_fonction,
+                                  preseance, nomin_principale, code_qualite, lib_qualite, lib_qualite_sex, organe_uid,
+                                  row_hash, legislature_snapshot)
+             VALUES ($1, $2, $3, 'ASSEMBLEE', $4, $5, $4, 0, 0, 'Membre', 'Membre', 'Membre', 'PO_IT_BG_AN', $6, $3)`,
+            [`PM_IT_BG_${leg}_${acteur}`, acteur, leg, leg === L1 ? '2011-01-01' : '2012-01-01',
+                leg === L1 ? '2011-12-31' : '2012-12-31', h(`m-${leg}-${acteur}`)]);
+
+    const addVote = (n: number, acteur: string, groupe: string, leg: number) =>
+        pool.query(
+            `INSERT INTO votes_deputes (scrutin_uid, depute_id, groupe_id, position, row_hash, legislature_snapshot)
+             VALUES ($1, $2, $3, 'pour', $4, $5)`, [`VT_IT_BG_${n}`, acteur, groupe, h(`v-${n}-${acteur}`), leg]);
 
     async function addScrutin(n: number, day: string, leg: number, groups: Array<[string, number, number]>) {
         const uid = `VT_IT_BG_${n}`;
@@ -71,6 +89,7 @@ describe('badges des groupes : agg_groupes_badges (integration)', () => {
 
         const thresholds: Array<[string, string, number, number]> = [
             ['united', 'percent', 98, 2], ['workshop', 'count', 2, 0], ['institution', 'count', 2, 0],
+            ['full-house', 'rank', 1, 1],
         ];
         for (const [index, [badge, unit, threshold, minBase]] of thresholds.entries()) {
             await pool.query(
@@ -85,6 +104,15 @@ describe('badges des groupes : agg_groupes_badges (integration)', () => {
         }
         for (const a of [A, B]) {
             await pool.query(`INSERT INTO acteurs (uid, row_hash, legislature_snapshot) VALUES ($1, $2, $3)`, [a, h(a), L1]);
+            await pool.query(`INSERT INTO deputes (id, row_hash, legislature_snapshot) VALUES ($1, $2, $3)`, [a, h(`d-${a}`), L1]);
+        }
+        // La 94e législature est en cours, la 93e est terminée.
+        await pool.query(`INSERT INTO param_legislatures (number) VALUES ($1)`, [L2]);
+        await pool.query(
+            `INSERT INTO param_current_legislatures (legislature_id, number)
+             SELECT id, number FROM param_legislatures WHERE number = $1`, [L2]);
+        for (const [acteur, leg] of [[A, L1], [A, L2], [B, L1]] as Array<[string, number]>) {
+            await addMandat(acteur, leg);
         }
         // Deux affiliations de A au même groupe se touchent le 1er mars 2011.
         await addMembership(A, A1, L1, '2011-01-01', '2011-03-01');
@@ -97,6 +125,17 @@ describe('badges des groupes : agg_groupes_badges (integration)', () => {
         await addScrutin(2, '2011-01-12', L1, [[A1, 8, 0], [B1, 8, 1]]);
         await addScrutin(3, '2012-02-07', L2, [[A2, 8, 0]]);
         await addScrutin(4, '2012-02-08', L2, [[A2, 8, 0]]);
+
+        // Participation en 93e : A vote aux deux scrutins de janvier (ITA en tête),
+        // puis B seul aux quatre de février (ITB en tête à la fin). En 94e, seul A.
+        for (const n of [5, 6, 7, 8]) {
+            await addScrutin(n, `2011-02-0${n}`, L1, [[A1, 8, 0], [B1, 8, 1]]);
+            await addVote(n, B, B1, L1);
+        }
+        await addVote(1, A, A1, L1);
+        await addVote(2, A, A1, L1);
+        await addVote(1, B, B1, L1);
+        await addVote(3, A, A2, L2);
 
         await addAmendment(1, '2011-03-01', L1);
         await addAmendment(2, '2012-05-09', L2);
@@ -141,6 +180,16 @@ describe('badges des groupes : agg_groupes_badges (integration)', () => {
         // Quatre amendements, seuil 2 : le premier, déposé le jour commun aux deux affiliations, ne compte qu'une fois.
         expect(await badge('ITA', 'workshop')).toEqual(
             { earned_on: '2012-05-09', legislature: L2, value: 4, times_earned: 2, history: null });
+    });
+
+    it('ne juge un classement que sur la place finale d\'une législature terminée', async () => {
+        // ITA : en tête fin janvier 2011, deuxième à la fin, premier de la 94e encore en cours.
+        expect(await badge('ITA', 'full-house')).toEqual(
+            { earned_on: null, legislature: L2, value: 1, times_earned: 0, history: null });
+        expect(await badge('ITB', 'full-house')).toEqual({
+            earned_on: '2011-02-08', legislature: L1, value: 1, times_earned: 1,
+            history: [{ legislature: L1, earnedOn: '2011-02-08', value: 1 }],
+        });
     });
 
     it('cumule les législatures d\'un même code', async () => {

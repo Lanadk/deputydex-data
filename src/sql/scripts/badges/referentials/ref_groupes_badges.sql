@@ -19,7 +19,7 @@ VALUES
      'En moyenne, au moins 98 % des votants du groupe ont suivi sa position majoritaire sur une législature (500 scrutins au moins).',
      'bouclier', 98, 'percent', 500, 1),
     ('full-house', 'Hémicycle rempli',
-     'A été le groupe qui participe le plus aux scrutins publics d''une législature.',
+     'A terminé une législature en tête des groupes pour la participation aux scrutins publics.',
      'hemicycle', 1, 'rank', 6, 2),
     ('workshop', 'Atelier d''amendements',
      'Ses membres ont déposé au moins 20 000 amendements.',
@@ -31,7 +31,7 @@ VALUES
      'A voté comme au moins cinq autres groupes sur 70 % des scrutins d''une législature (500 scrutins au moins).',
      'engrenage', 70, 'percent', 500, 5),
     ('spokesperson', 'Porte-voix',
-     'A été le groupe qui prend le plus la parole en séance, rapporté à son effectif, sur une législature.',
+     'A terminé une législature en tête des groupes pour la prise de parole en séance, rapportée à son effectif.',
      'micro', 1, 'rank', 6, 6),
     ('lawmaker', 'Fabrique de lois',
      'Au moins 10 textes déposés par ses membres ont été promulgués.',
@@ -46,7 +46,7 @@ VALUES
      'Ses membres ont pris la parole dans au moins 300 séances de nuit (ouvertes à 21 h ou après).',
      'lune', 300, 'count', 0, 10),
     ('hecklers', 'Chahuteurs',
-     'A été le groupe qui interrompt le plus les débats en séance, rapporté à son effectif, sur une législature.',
+     'A terminé une législature en tête des groupes pour les interruptions en séance, rapportées à son effectif.',
      'bulle', 1, 'rank', 6, 11)
 ON CONFLICT (badge) DO UPDATE
     SET label         = EXCLUDED.label,
