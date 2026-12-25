@@ -6,6 +6,7 @@ CREATE TABLE "ref_deputes_badges" (
     "description" TEXT NOT NULL,
     "shape" VARCHAR(20) NOT NULL,
     "threshold" DECIMAL(10,2) NOT NULL,
+    "unit" VARCHAR(20) NOT NULL,
     "min_base" INTEGER NOT NULL DEFAULT 0,
     "display_order" INTEGER NOT NULL,
     "created_at" TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP,

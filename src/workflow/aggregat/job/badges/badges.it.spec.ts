@@ -93,8 +93,8 @@ describe('badges des députés : agg_deputes_badges (integration)', () => {
 
         for (const [index, [badge, [threshold, minBase]]] of Object.entries(THRESHOLDS).entries()) {
             await pool.query(
-                `INSERT INTO ref_deputes_badges (badge, label, description, shape, threshold, min_base, display_order)
-                 VALUES ($1, $2, $3, 'etoile', $4, $5, $6)`, [badge, badge, badge, threshold, minBase, index]);
+                `INSERT INTO ref_deputes_badges (badge, label, description, shape, threshold, unit, min_base, display_order)
+                 VALUES ($1, $2, $3, 'etoile', $4, 'count', $5, $6)`, [badge, badge, badge, threshold, minBase, index]);
         }
         await pool.query(`INSERT INTO groupes_parlementaires (id, row_hash, legislature_snapshot) VALUES ($1, $2, $3)`,
             [GROUP, h('g'), L1]);
@@ -137,7 +137,8 @@ describe('badges des députés : agg_deputes_badges (integration)', () => {
 
     const badges = async (acteur: string) => {
         const { rows } = await pool.query(
-            `SELECT badge, earned_on::text AS earned_on, legislature FROM agg_deputes_badges WHERE acteur_uid = $1 ORDER BY badge`,
+            `SELECT badge, earned_on::text AS earned_on, legislature FROM agg_deputes_badges
+             WHERE acteur_uid = $1 AND earned_on IS NOT NULL ORDER BY badge`,
             [acteur]);
         return Object.fromEntries(rows.map(r => [r.badge, [r.earned_on, r.legislature]]));
     };
@@ -157,6 +158,19 @@ describe('badges des députés : agg_deputes_badges (integration)', () => {
             // Deuxième législature : prise de fonction.
             veteran: ['2012-01-01', L2],
         });
+    });
+
+    it("donne l'avancement de chaque badge, obtenu ou non", async () => {
+        const progress = async (acteur: string) => {
+            const { rows } = await pool.query(
+                `SELECT badge, current_value::float8 AS value FROM agg_deputes_badges WHERE acteur_uid = $1`, [acteur]);
+            return Object.fromEntries(rows.map(r => [r.badge, r.value]));
+        };
+
+        // Compteurs : toutes les occurrences. Participation : seul classé de la dernière législature.
+        expect(await progress(A)).toMatchObject({ rebel: 2, writer: 3, veteran: 2, pillar: 100 });
+        // B : un amendement sur trois, une législature sur deux, et les deux tiers des votes avec le groupe en moins.
+        expect(await progress(B)).toMatchObject({ rebel: 2, writer: 1, veteran: 1 });
     });
 
     it('ne donne rien à qui ne remplit pas les conditions', async () => {

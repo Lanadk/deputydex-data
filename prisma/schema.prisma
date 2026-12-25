@@ -1036,6 +1036,8 @@ model RefDeputesBadges {
   shape         String   @db.VarChar(20)
   /// Valeur à atteindre : un nombre, ou un pourcentage selon le badge.
   threshold     Decimal  @db.Decimal(10, 2)
+  /// Unité du seuil et de l'avancement : `count`, `percent` ou `top_percent`.
+  unit          String   @db.VarChar(20)
   /// Base minimale avant d'évaluer un badge en pourcentage ou par classement.
   min_base      Int      @default(0)
   /// Rang d'affichage, du plus petit au plus grand.

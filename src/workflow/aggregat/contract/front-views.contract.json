@@ -783,6 +783,7 @@
         "acteur_uid": "text",
         "badge": "text",
         "earned_on": "date",
-        "legislature": "integer"
+        "legislature": "integer",
+        "current_value": "numeric"
     }
 }

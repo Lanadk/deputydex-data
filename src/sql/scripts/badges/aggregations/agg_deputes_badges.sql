@@ -1,8 +1,8 @@
 -- ============================================================
 -- VIEW : agg_deputes_badges
 -- ============================================================
--- Badges obtenus par les députés (étui de la fiche député), sur
--- l'ensemble des législatures couvertes. Seuils : ref_deputes_badges.
+-- Badges des députés (étui de la fiche député) : obtention et
+-- avancement, sur l'ensemble des législatures couvertes. Seuils : ref_deputes_badges.
 --
 -- La date d'obtention est le premier moment de l'historique où la
 -- condition est remplie. Rien n'est conservé d'un calcul à l'autre :
@@ -47,13 +47,19 @@
 -- parmi les votes de ses membres (scrutins ordinaires et solennels, au
 -- moins 5 votants dans le groupe), hors non inscrits.
 --
--- Une ligne par (député, badge obtenu).
+-- Une ligne par (député, badge) obtenu ou entamé ; pas de ligne : rien
+-- encore.
 --
 -- Colonnes :
 --   - acteur_uid  : député
 --   - badge       : clé du badge (ref_deputes_badges.badge)
---   - earned_on   : date d'obtention
---   - legislature : législature pendant laquelle il a été obtenu
+--   - earned_on     : date d'obtention ; NULL : pas encore obtenu
+--   - legislature   : législature de l'obtention ; à défaut, celle de la
+--                     mesure (taux et classements), NULL pour un compteur
+--   - current_value : où il en est, dans l'unité du badge
+--                     (ref_deputes_badges.unit) : nombre d'occurrences,
+--                     taux en %, ou place en « top N % » à la dernière fin de
+--                     mois
 -- ============================================================
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_deputes_badges AS
@@ -257,27 +263,60 @@ WITH thresholds AS (
          WHERE o.day >= (SELECT MIN(started_on) FROM depute_mandats)
      ),
      counted AS (
-         SELECT n.acteur_uid, n.badge::text AS badge, n.day AS earned_on, n.legislature
+         SELECT n.acteur_uid,
+                s.badge::text                                            AS badge,
+                MIN(n.day) FILTER (WHERE n.number = s.threshold)         AS earned_on,
+                MIN(n.legislature) FILTER (WHERE n.number = s.threshold) AS legislature,
+                COUNT(*)::numeric                                        AS current_value
          FROM numbered n
                   JOIN thresholds s ON s.badge = n.badge
-         WHERE n.number = s.threshold
+         GROUP BY n.acteur_uid, s.badge
      ),
 
+     -- ---------- Obtentions et avancement ----------
      earned AS (
          SELECT acteur_uid, badge, earned_on, legislature FROM top_ranked
          UNION ALL
          SELECT acteur_uid, badge, earned_on, legislature FROM loyalists
          UNION ALL
-         SELECT acteur_uid, badge, earned_on, legislature FROM counted
+         SELECT acteur_uid, badge, earned_on, legislature FROM counted WHERE earned_on IS NOT NULL
+     ),
+     first_earned AS (
+         SELECT DISTINCT ON (acteur_uid, badge) acteur_uid, badge, earned_on, legislature
+         FROM earned
+         ORDER BY acteur_uid, badge, earned_on, legislature
+     ),
+     -- Taux et classements : la dernière mesure de la dernière législature du député.
+     latest_ranks AS (
+         SELECT DISTINCT ON (acteur_uid, badge)
+             acteur_uid, badge, legislature, CEIL(rank * 100.0 / population) AS current_value
+         FROM rankings
+         ORDER BY acteur_uid, badge, legislature DESC, month DESC
+     ),
+     latest_loyalty AS (
+         SELECT DISTINCT ON (l.acteur_uid)
+             l.acteur_uid, s.badge, l.legislature,
+             -- Tronqué : n'affiche jamais un objectif qui n'est pas atteint.
+             CASE WHEN l.votes >= s.min_base THEN TRUNC(l.votes_with_group * 100 / l.votes, 1) END AS current_value
+         FROM loyalty_totals l
+                  JOIN thresholds s ON s.badge = 'loyalist'
+         ORDER BY l.acteur_uid, l.legislature DESC, l.as_of DESC
+     ),
+     current_values AS (
+         SELECT acteur_uid, badge, NULL::int AS legislature, current_value FROM counted
+         UNION ALL
+         SELECT acteur_uid, badge, legislature, current_value FROM latest_ranks
+         UNION ALL
+         SELECT acteur_uid, badge, legislature, current_value FROM latest_loyalty WHERE current_value IS NOT NULL
      )
--- La première obtention de chaque badge.
-SELECT DISTINCT ON (e.acteur_uid, e.badge)
-    e.acteur_uid::text AS acteur_uid,
-    e.badge::text      AS badge,
+SELECT
+    acteur_uid::text                                AS acteur_uid,
+    badge::text                                     AS badge,
     e.earned_on,
-    e.legislature::int AS legislature
-FROM earned e
-         JOIN deputes_ids d ON d.acteur_uid = e.acteur_uid
-ORDER BY e.acteur_uid, e.badge, e.earned_on, e.legislature;
+    COALESCE(e.legislature, c.legislature)::int     AS legislature,
+    c.current_value::numeric                        AS current_value
+FROM first_earned e
+         FULL JOIN current_values c USING (acteur_uid, badge)
+         JOIN deputes_ids d USING (acteur_uid);
 
 CREATE UNIQUE INDEX IF NOT EXISTS agg_deputes_badges_uq ON agg_deputes_badges (acteur_uid, badge);
