@@ -226,6 +226,16 @@ describe('présence : briques par source → mv_deputes_presence_jour → taux (
         ]);
     });
 
+    it('agg_methodologie_mesures : les chiffres cités par le site, par législature', async () => {
+        const { rows } = await pool.query(
+            `SELECT to_char(donnees_au, 'YYYY-MM-DD') AS donnees_au, votes_exprimes::int, votes_par_delegation::int,
+                    jours_seance_sans_scrutin, orateurs_moyens_sans_scrutin::float, presence_mediane
+             FROM agg_methodologie_mesures WHERE legislature = $1`, [LEG]);
+        // Trois votes exprimés dont un par délégation ; le 8, séance sans scrutin avec un orateur ;
+        // aucun député n'atteint 50 jours attendus : pas de médiane.
+        expect(rows).toEqual([{ donnees_au: '2001-01-20', votes_exprimes: 3, votes_par_delegation: 1, jours_seance_sans_scrutin: 1, orateurs_moyens_sans_scrutin: 1, presence_mediane: null }]);
+    });
+
     it('ministre : plus attendu dès sa nomination au Gouvernement, pas un mois plus tard', async () => {
         const jours = (await pool.query(
             `SELECT to_char(jour, 'YYYY-MM-DD') AS jour, attendu, present

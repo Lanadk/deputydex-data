@@ -93,10 +93,10 @@ mois actifs : comparer `jours_presence_par_mois` plutôt que les totaux.
 - **Votes par délégation exclus** : 274 326 votes sur 2,08 millions (13 %) sont émis par un collègue. Les taux les
   plus bas sont ceux de députés qui votent surtout par délégation (ex. 3 568 votes délégués pour 600 personnels).
 - **Calendrier des séances = séances tenues, pas l'agenda** : l'agenda marque « Confirmé » des séances qui n'ont
-  pas eu lieu (9 jours en législature 17 sans compte rendu ni scrutin, ex. le 18 décembre 2024 après la censure du
+  pas eu lieu (8 jours en législature 17 sans compte rendu ni scrutin, ex. le 18 décembre 2024 après la censure du
   gouvernement) et contient les séances à venir. Un compte rendu publié ou un scrutin prouve que la séance s'est
   tenue.
-- **Séances sans vote non attendues** : sur ~290 à 310 jours de séance tenus par législature, 31 (16) et 40 (17)
+- **Séances sans vote non attendues** : sur ~290 à 310 jours de séance tenus par législature, 32 (16) et 39 (17)
   n'ont aucun scrutin public — questions au Gouvernement, semaines de contrôle, déclarations du Gouvernement
   suivies d'un débat, installation du bureau (surtout des mardis et mercredis). L'hémicycle y est souvent plein,
   mais seuls les orateurs sont visibles : ~60 en moyenne sur 576 députés. Compter ces jours comme attendus
@@ -119,7 +119,7 @@ mois actifs : comparer `jours_presence_par_mois` plutôt que les totaux.
 | 16 | 59,1 % | 50,9 % | 47,6 % | 11,1 % | 23,1 % |
 | 17 | 56,4 % | 50,3 % | 36,9 % | 9,9 % | 21,3 % |
 
-Par député (législature 17, ≥ 50 jours attendus) : de ~12 % à ~82 %, médiane ~53 %.
+Par député (législature 17, ≥ 50 jours attendus) : de ~12 % à ~90 %, médiane ~57 % (décembre 2026).
 
 ## Limites
 
@@ -148,6 +148,7 @@ Par député (législature 17, ≥ 50 jours attendus) : de ~12 % à ~82 %, médi
 - `agg_assemblee_presence_jour` : une ligne par jour (députés attendus / présents, présence en séance, scrutins,
   `jour_semaine` ISO) — courbe journalière de l'Assemblée.
 - `agg_assemblee_presence_jour_semaine` : présence par jour de la semaine sur la législature (taux pondérés).
+- `agg_methodologie_mesures` : les chiffres cités dans les textes des pages Méthodologie du site, par législature.
   Législature 17 : ~68 % le mardi et ~74 % le mercredi (votes solennels, questions au Gouvernement), ~41 % le
   lundi et ~35 % le vendredi (circonscription).
 
