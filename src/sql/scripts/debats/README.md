@@ -73,10 +73,8 @@ votes (`votes_deputes`, hors délégation) et les questions orales.
 ## Statistiques de prise de parole
 
 `agg_debats_orateurs` (par orateur) et `agg_debats_camps` (par groupe politique, Gouvernement, autres)
-réunissent les prises de parole, les mots et le temps de parole sur trois périmètres (`scope_id`) : un
-débat, une séance, la législature. Elles lisent les paragraphes retenus par `agg_debats`.
+réunissent les prises de parole et les mots sur quatre périmètres (`scope_id`) : un débat, une séance, la
+législature, un type de débat de la législature (`type:qag`, `type:qosd`, `type:budget`, `type:texte`,
+`type:autre`). Elles lisent les paragraphes retenus par `agg_debats`.
 
-L'Assemblée ne publie pas le temps de parole : il est **estimé** d'une prise de parole au début de la
-suivante d'après `stime`, et écarté quand le débit sort de 80 à 300 mots par minute. Les annonces de la
-présidence portent un `stime` inexploitable : elles ne bornent aucune durée. En législature 17, environ
-90 % des mots sont chronométrés, à 130 mots par minute en moyenne.
+Pas de temps de parole : l'Assemblée ne le publie pas.

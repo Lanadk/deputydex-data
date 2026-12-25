@@ -1,8 +1,9 @@
 -- ============================================================
 -- VIEW : agg_debats_orateurs
 -- ============================================================
--- Prises de parole, mots et temps de parole de chaque orateur, sur
--- trois périmètres : un débat, une séance entière, la législature.
+-- Prises de parole et mots de chaque orateur, sur quatre périmètres :
+-- un débat, une séance entière, la législature, et la législature
+-- par type de débat.
 -- Les paragraphes sont ceux d'agg_debats (hors interruptions et
 -- hors présidence de séance).
 --
@@ -12,11 +13,12 @@
 -- Les mots sont comptés hors didascalies (« (Applaudissements.) »),
 -- la ponctuation isolée n'en est pas un.
 --
--- Temps de parole ESTIMÉ : l'Assemblée ne le publie pas. Il va du
--- début d'une prise de parole (position dans la vidéo) au début de
--- la suivante, et n'est retenu que si le débit obtenu est plausible
--- (80 à 300 mots par minute). nb_mots_chronometres dit sur combien
--- de mots il porte.
+-- Pas de temps de parole : l'Assemblée ne le publie pas.
+--
+-- Type de débat, d'après les intertitres du point de l'ordre du jour :
+-- « qag » (questions au Gouvernement), « qosd » (questions orales
+-- sans débat), « budget » (loi de finances et de financement de la
+-- Sécurité sociale), « texte » (autre texte discuté), « autre ».
 --
 -- Camp : « gouvernement » si le compte rendu donne à l'orateur, dans
 -- la séance, une qualité de membre du Gouvernement ; sinon le code
@@ -25,18 +27,25 @@
 -- Colonnes :
 --   - legislature                : législature de l'archive
 --   - scope_id                   : debat_id (agg_debats), uid du compte
---                                  rendu (séance), ou 'legislature'
+--                                  rendu (séance), 'legislature', ou
+--                                  'type:<type de débat>'
 --   - orateur_key                : acteur, sinon nom imprimé
 --   - acteur_uid                 : NULL sans fiche acteur
 --   - orateur_nom
 --   - camp
---   - nb_prises_de_parole, nb_mots, nb_mots_chronometres
---   - temps_de_parole_secondes   : NULL si aucune prise de parole
---                                  n'a pu être chronométrée
+--   - nb_prises_de_parole, nb_mots
 -- ============================================================
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_debats_orateurs AS
-WITH paragraphes AS (
+WITH types AS (
+    SELECT compte_rendu_uid || '-' || COALESCE(valeur_pts_odj, '0') AS debat_id,
+           bool_or(code_grammaire LIKE 'QG\_%')                      AS qag,
+           bool_or(code_grammaire LIKE 'QOSD\_%')                    AS qosd,
+           bool_or(code_grammaire LIKE 'DISC\_%' OR code_grammaire = 'TITRE_TEXTE_DISCUSSION') AS texte
+    FROM debats_points
+    GROUP BY 1
+),
+     paragraphes AS (
     SELECT d.legislature,
            i.compte_rendu_uid,
            d.debat_id,
@@ -45,8 +54,11 @@ WITH paragraphes AS (
            i.acteur_uid,
            btrim(i.orateurs_libelle)                        AS libelle,
            COALESCE(i.acteur_uid, btrim(i.orateurs_libelle)) AS orateur_key,
-           i.stime,
            NULLIF(NULLIF(btrim(p.titre), ''), d.titre)      AS chapitre,
+           ty.qag,
+           ty.qosd,
+           ty.texte,
+           bool_or(i.type_debat IN ('PLF', 'PLFSS')) OVER (PARTITION BY d.debat_id) AS budget,
            (SELECT COUNT(*)
             FROM regexp_matches(
                      regexp_replace(
@@ -64,6 +76,7 @@ WITH paragraphes AS (
              CROSS JOIN LATERAL unnest(d.intervention_ids) AS u(id)
              JOIN debats_interventions i ON i.id = u.id
              LEFT JOIN debats_points p ON p.id = i.point_id
+             LEFT JOIN types ty ON ty.debat_id = d.debat_id
 ),
      -- Un paragraphe sans intertitre reste dans le chapitre du précédent.
      groupes_de_chapitre AS (
@@ -100,26 +113,20 @@ WITH paragraphes AS (
                 compte_rendu_uid,
                 numero,
                 debat_id,
+                CASE
+                    WHEN qag THEN 'qag'
+                    WHEN qosd THEN 'qosd'
+                    WHEN budget THEN 'budget'
+                    WHEN texte THEN 'texte'
+                    ELSE 'autre'
+                    END                             AS type_debat,
                 orateur_key,
                 acteur_uid,
                 gouvernement,
                 MAX(libelle)                        AS libelle,
-                SUM(mots)::int                      AS mots,
-                (array_agg(stime ORDER BY ordre, id))[1] AS debut
+                SUM(mots)::int                      AS mots
          FROM numerotes
-         GROUP BY legislature, compte_rendu_uid, numero, debat_id, orateur_key, acteur_uid, gouvernement
-     ),
-     durees AS (
-         SELECT *,
-                lead(debut) OVER (PARTITION BY compte_rendu_uid ORDER BY numero) - debut AS duree
-         FROM prises_de_parole
-     ),
-     chronometrees AS (
-         SELECT *,
-                CASE
-                    WHEN duree > 0 AND mots * 60 / duree BETWEEN 80 AND 300 THEN duree
-                    END AS temps
-         FROM durees
+         GROUP BY legislature, compte_rendu_uid, numero, debat_id, type_debat, orateur_key, acteur_uid, gouvernement
      ),
      identites AS (
          SELECT s.legislature,
@@ -144,6 +151,7 @@ WITH paragraphes AS (
          SELECT t.legislature,
                 t.compte_rendu_uid,
                 t.debat_id,
+                t.type_debat,
                 t.orateur_key,
                 t.acteur_uid,
                 COALESCE(i.nom, t.libelle) AS orateur_nom,
@@ -151,25 +159,23 @@ WITH paragraphes AS (
                     WHEN t.gouvernement THEN 'gouvernement'
                     ELSE COALESCE(i.groupe_code, 'autres')
                     END                    AS camp,
-                t.mots,
-                t.temps
-         FROM chronometrees t
+                t.mots
+         FROM prises_de_parole t
                   LEFT JOIN identites i ON i.legislature = t.legislature AND i.acteur_uid = t.acteur_uid
      )
 SELECT legislature,
-       COALESCE(debat_id, compte_rendu_uid, 'legislature')::text AS scope_id,
+       COALESCE(debat_id, compte_rendu_uid, 'type:' || type_debat, 'legislature')::text AS scope_id,
        orateur_key::text                                        AS orateur_key,
        MAX(acteur_uid)::text                                    AS acteur_uid,
        MAX(orateur_nom)::text                                   AS orateur_nom,
        camp::text                                               AS camp,
        COUNT(*)::int                                            AS nb_prises_de_parole,
-       SUM(mots)::int                                           AS nb_mots,
-       COALESCE(SUM(mots) FILTER (WHERE temps IS NOT NULL), 0)::int AS nb_mots_chronometres,
-       ROUND(SUM(temps))::int                                   AS temps_de_parole_secondes
+       SUM(mots)::int                                           AS nb_mots
 FROM attribuees
 GROUP BY GROUPING SETS (
     (legislature, orateur_key, camp, debat_id),
     (legislature, orateur_key, camp, compte_rendu_uid),
+    (legislature, orateur_key, camp, type_debat),
     (legislature, orateur_key, camp)
     );
 

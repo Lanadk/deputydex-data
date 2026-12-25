@@ -7,9 +7,7 @@
         "orateur_nom": "text",
         "camp": "text",
         "nb_prises_de_parole": "integer",
-        "nb_mots": "integer",
-        "nb_mots_chronometres": "integer",
-        "temps_de_parole_secondes": "integer"
+        "nb_mots": "integer"
     },
     "agg_debats_camps": {
         "legislature": "integer",
@@ -17,9 +15,7 @@
         "camp": "text",
         "nb_orateurs": "integer",
         "nb_prises_de_parole": "integer",
-        "nb_mots": "integer",
-        "nb_mots_chronometres": "integer",
-        "temps_de_parole_secondes": "integer"
+        "nb_mots": "integer"
     },
     "agg_groupes_questions": {
         "legislature": "integer",
