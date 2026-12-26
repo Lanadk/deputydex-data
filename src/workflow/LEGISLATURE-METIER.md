@@ -23,9 +23,10 @@ qui rejoue référentiels et enrichment puis `syncViews.ts --yes`. Celui-ci recr
 a changé, et celles qui les lisent, puis vide le cache du front.
 
 1. **Choisir le moment.** Ne pas merger entre 4h55 et la fin de l'update de 5h.
-2. **Durée.** Quelques minutes (toutes les vues concernées se construisent en moins de 7 minutes en local).
-   Chaque domaine est recréé dans une transaction : pendant ce temps, les lectures du front sur ses vues
-   **attendent**. Préférer une heure creuse.
+2. **Durée.** Environ 13 minutes en local : la cascade recrée 106 fois des vues (certaines plusieurs
+   fois). Chaque domaine est recréé dans une transaction, pendant laquelle les lectures du front sur
+   ses vues **attendent** : surtout `amendements` (4 min 30), `scrutins` (2 min 30, 26 vues) et
+   `groups` (2 min). Prévoir une heure creuse.
 3. **Merger la PR**, puis suivre le workflow « Deploy ETL (prod) » dans deputydex-cd. La sortie de
    `syncViews` liste les vues recréées.
 4. **Préchauffer le cache** (facultatif, sinon le cron s'en charge le lendemain) : menu, option `w`.
