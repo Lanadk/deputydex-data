@@ -30,11 +30,11 @@ SELECT
     rg.code AS groupe_code,
     m.legislature,
     CASE
-        WHEN EXTRACT(YEAR FROM AGE(a.date_naissance::date)) < 30 THEN '<30'
-        WHEN EXTRACT(YEAR FROM AGE(a.date_naissance::date)) < 40 THEN '30-39'
-        WHEN EXTRACT(YEAR FROM AGE(a.date_naissance::date)) < 50 THEN '40-49'
-        WHEN EXTRACT(YEAR FROM AGE(a.date_naissance::date)) < 60 THEN '50-59'
-        WHEN EXTRACT(YEAR FROM AGE(a.date_naissance::date)) < 70 THEN '60-69'
+        WHEN EXTRACT(YEAR FROM AGE(lr.date_reference, a.date_naissance)) < 30 THEN '<30'
+        WHEN EXTRACT(YEAR FROM AGE(lr.date_reference, a.date_naissance)) < 40 THEN '30-39'
+        WHEN EXTRACT(YEAR FROM AGE(lr.date_reference, a.date_naissance)) < 50 THEN '40-49'
+        WHEN EXTRACT(YEAR FROM AGE(lr.date_reference, a.date_naissance)) < 60 THEN '50-59'
+        WHEN EXTRACT(YEAR FROM AGE(lr.date_reference, a.date_naissance)) < 70 THEN '60-69'
         ELSE '70+'
         END                                         AS tranche_age,
     COUNT(DISTINCT a.uid)                           AS nb_acteurs,
@@ -53,6 +53,8 @@ SELECT
 FROM members_at_ref_date m
          INNER JOIN acteurs a
                     ON a.uid = m.acteur_uid
+         INNER JOIN legislatures_ref lr
+                    ON lr.legislature = m.legislature
          INNER JOIN ref_groupes rg
                     ON rg.groupe_id = m.groupe_id
                         AND rg.groupe_legislature = m.legislature
