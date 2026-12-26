@@ -24,7 +24,7 @@ législature n'ait pas un domaine.
 | acteurs (dont organes, mandats) | oui | oui | oui | oui | oui |
 | scrutins | oui | oui | oui | oui | oui |
 | amendements | non | non | non | non | non |
-| dossiers_legislatifs (et documents) | non | non | non | non | non |
+| dossiers_legislatifs (et documents) | oui | oui | oui | oui | oui |
 | reunions | non | non | non | non | non |
 | questions (3 jeux) | non | non | non | non | non |
 | debats | non | non | non | non | non |
@@ -53,6 +53,14 @@ Base neuve contenant les 15e, 16e et 17e :
   (`mandats.legislature = 14`) : vérifier que rien ne propose la 14e à l'affichage.
 - Groupes de la 15e référencés par les votes (à prévoir côté front : couleurs, filiation) :
   `LAREM, LR, DEM, MODEM, NI, UDI-AGIR, SOC, LC, NG, UDI-A-I, UDI-I, UDI_I, LT, AGIR-E, GDR, FI, EDS`.
+
+## Dossiers et documents
+
+- 4980 dossiers et 10 506 documents parsés pour autant de fichiers sources.
+- Seuls 9 documents de la 15e renseignent `organesReferents` : limite de la source, pas du parseur.
+- Un dossier repris d'une législature à l'autre figure dans plusieurs archives. La projection gardait
+  la première importée (la 15e aurait écrasé les 16e et 17e) ; elle garde désormais la plus récente.
+  Cela change aussi l'arbitrage entre 16 et 17 (la 17e gagne).
 
 ## Sources restantes
 

@@ -61,6 +61,12 @@ VALUES
         (SELECT id FROM param_legislatures WHERE number = 15),
         'https://data.assemblee-nationale.fr/static/openData/repository/15/loi/scrutins/Scrutins_XV.json.zip',
         'Scrutins_XV.json.zip'
+    ),
+    (
+        (SELECT id FROM ref_data_domains WHERE code = 'dossiers_legislatifs'),
+        (SELECT id FROM param_legislatures WHERE number = 15),
+        'https://data.assemblee-nationale.fr/static/openData/repository/15/loi/dossiers_legislatifs/Dossiers_Legislatifs_XV.json.zip',
+        'Dossiers_Legislatifs_XV.json.zip'
     )
 ON CONFLICT DO NOTHING;
 
