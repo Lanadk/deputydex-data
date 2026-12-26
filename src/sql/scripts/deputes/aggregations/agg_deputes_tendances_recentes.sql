@@ -14,9 +14,9 @@
 --     pour, contre ou s'est abstenu (même définition que
 --     agg_deputes_stats_votes ; votes_deputes ne contient que les
 --     députés ayant pris part au vote)
---   - votes_rebelles : votes exprimés différents de la position
---     majoritaire de son groupe sur le scrutin (même règle que
---     total_rebel de agg_deputes_stats_votes / isVoteRebelle côté front)
+--   - votes_rebelles : votes exprimés différents de la position de son
+--     groupe (position_reference de mv_scrutins_groupes_positions, même
+--     règle que total_rebel de agg_deputes_stats_votes)
 --   - amendements_deposes : amendements dont le député est l'auteur
 --     (pas les co-signatures), déposés dans la fenêtre
 --
@@ -62,15 +62,14 @@ WITH periodes AS (
              sp.legislature,
              vd.depute_id                                                                   AS depute_uid,
              COUNT(*) FILTER (WHERE vd.position IN ('pour', 'contre', 'abstention'))::int   AS votes_exprimes,
-             COUNT(*) FILTER (WHERE sg.position_majoritaire IS NOT NULL
-                                 AND vd.position IN ('pour', 'contre', 'abstention')
-                                 AND vd.position != sg.position_majoritaire)::int           AS votes_rebelles
+             COUNT(*) FILTER (WHERE vd.position IN ('pour', 'contre', 'abstention')
+                                 AND vd.position != gp.position_reference)::int           AS votes_rebelles
          FROM scrutins_periode sp
                   JOIN votes_deputes vd
                        ON vd.scrutin_uid = sp.uid
-                  LEFT JOIN scrutins_groupes sg
-                            ON sg.scrutin_uid = vd.scrutin_uid
-                                AND sg.groupe_id = vd.groupe_id
+                  LEFT JOIN mv_scrutins_groupes_positions gp
+                            ON gp.scrutin_uid = vd.scrutin_uid
+                                AND gp.groupe_id = vd.groupe_id
          GROUP BY sp.legislature, vd.depute_id
      ),
      amendements_periode AS (
