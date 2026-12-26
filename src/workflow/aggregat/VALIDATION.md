@@ -37,6 +37,7 @@ Ordre de travail : présence, puis rémunération (art. 159), puis votes (partic
 | presence | agg_groupes_presence_mensuelle | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
 | presence | agg_groupes_presence_annuelle | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
 | presence | agg_assemblee_presence | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
+| acteurs | agg_assemblee_parite_mensuelle | ✔ | – | — |
 | presence | agg_assemblee_presence_mensuelle | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
 | presence | agg_assemblee_presence_annuelle | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
 | presence | agg_assemblee_presence_jour | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |

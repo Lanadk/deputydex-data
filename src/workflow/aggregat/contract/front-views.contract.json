@@ -572,6 +572,15 @@
         "jours_commission": "integer",
         "jours_presence_par_mois": "numeric"
     },
+    "agg_assemblee_parite_mensuelle": {
+        "legislature": "integer",
+        "date_point": "date",
+        "nb_deputes": "integer",
+        "nb_femmes": "integer",
+        "pct_femmes": "numeric",
+        "pct_femmes_moyen": "numeric",
+        "terminee": "boolean"
+    },
     "agg_assemblee_presence_mensuelle": {
         "legislature": "integer",
         "mois": "date",

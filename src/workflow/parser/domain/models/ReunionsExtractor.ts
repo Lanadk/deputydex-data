@@ -102,11 +102,13 @@ export class ReunionsExtractor implements IExtractor {
         const xsiType = r['@xsi:type'];
         const typeReunion = TYPES_REUNION[xsiType];
         if (!typeReunion) throw new Error(`Unknown reunion type ${xsiType} for ${uid}`);
-        // Une réunion à l'initiative d'un député (sous-type DEP, législature 16)
+        // Une réunion à l'initiative d'un député (sous-type DEP, législatures 15 et 16)
         // n'est rattachée à aucun organe : c'est le demandeur qui l'identifie.
+        // La 15e écrit aussi `demandeurs`, avec parfois une liste : on garde le premier.
         const organeUid = extractNilableValue(r.organeReuniRef);
-        const demandeurActeurUid = extractNilableValue(r.demandeur?.acteur?.acteurRef);
-        const demandeurOrganeUid = extractNilableValue(r.demandeur?.organe?.organeRef);
+        const demandeur = r.demandeur ?? r.demandeurs;
+        const demandeurActeurUid = extractNilableValue(asArray(demandeur?.acteur)[0]?.acteurRef);
+        const demandeurOrganeUid = extractNilableValue(asArray(demandeur?.organe)[0]?.organeRef);
         if (!organeUid && !demandeurActeurUid && !demandeurOrganeUid) {
             throw new Error(`Missing organeReuniRef and demandeur for ${uid}`);
         }

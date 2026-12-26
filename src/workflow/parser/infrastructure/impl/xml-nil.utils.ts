@@ -28,8 +28,13 @@ export function toIntOrNull(val: any): number | null {
     return Number.isNaN(n) ? null : n;
 }
 
-/** Date avec fuseau (« 2024-10-01+02:00 ») → date seule (« 2024-10-01 »), ou null. */
+/**
+ * Date avec fuseau (« 2024-10-01+02:00 ») ou au format français (« 01/10/2024 »,
+ * questions de la 15e) → date ISO seule (« 2024-10-01 »), ou null.
+ */
 export function toDateOrNull(val: any): string | null {
     const raw = extractNilableValue(val);
-    return raw ? raw.slice(0, 10) : null;
+    if (!raw) return null;
+    const fr = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(raw);
+    return fr ? `${fr[3]}-${fr[2]}-${fr[1]}` : raw.slice(0, 10);
 }

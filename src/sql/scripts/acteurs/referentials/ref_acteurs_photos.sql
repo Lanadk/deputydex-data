@@ -3038,3 +3038,2611 @@ INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, 
   acteur_uid = EXCLUDED.acteur_uid,
   legislature = EXCLUDED.legislature,
   photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3115, 'PA605036', 15, '/tribun/15/photos_deputes_nobg/605036_Damien_Abad.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3116, 'PA719866', 15, '/tribun/15/photos_deputes_nobg/719866_Caroline_Abadie.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3117, 'PA720242', 15, '/tribun/15/photos_deputes_nobg/720242_Bérangère_Abba.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3118, 'PA719146', 15, '/tribun/15/photos_deputes_nobg/719146_Jean-Félix_Acquaviva.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3119, 'PA722038', 15, '/tribun/15/photos_deputes_nobg/722038_Damien_Adam.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3120, 'PA721036', 15, '/tribun/15/photos_deputes_nobg/721036_Lénaïck_Adam.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3121, 'PA718954', 15, '/tribun/15/photos_deputes_nobg/718954_Saïd_Ahamada.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3122, 'PA605963', 15, '/tribun/15/photos_deputes_nobg/605963_Éric_Alauzet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3123, 'PA724827', 15, '/tribun/15/photos_deputes_nobg/724827_Ramlati_Ali.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3124, 'PA720798', 15, '/tribun/15/photos_deputes_nobg/720798_Louis_Aliot.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3125, 'PA720124', 15, '/tribun/15/photos_deputes_nobg/720124_Aude_Amadou.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3126, 'PA721278', 15, '/tribun/15/photos_deputes_nobg/721278_Patrice_Anato.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3127, 'PA606675', 15, '/tribun/15/photos_deputes_nobg/606675_François_André.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3128, 'PA721158', 15, '/tribun/15/photos_deputes_nobg/721158_Pieyre-Alexandre_Anglade.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3129, 'PA719318', 15, '/tribun/15/photos_deputes_nobg/719318_Emmanuelle_Anthoine.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3130, 'PA719100', 15, '/tribun/15/photos_deputes_nobg/719100_Jean-Philippe_Ardouin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3131, 'PA720310', 15, '/tribun/15/photos_deputes_nobg/720310_Christophe_Arend.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3132, 'PA721674', 15, '/tribun/15/photos_deputes_nobg/721674_Stéphanie_Atger.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3133, 'PA722190', 15, '/tribun/15/photos_deputes_nobg/722190_Gabriel_Attal.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3134, 'PA609726', 15, '/tribun/15/photos_deputes_nobg/609726_Julien_Aubert.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3135, 'PA719806', 15, '/tribun/15/photos_deputes_nobg/719806_Sophie_Auconie.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3136, 'PA721666', 15, '/tribun/15/photos_deputes_nobg/721666_Edith_Audibert.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3137, 'PA588884', 15, '/tribun/15/photos_deputes_nobg/588884_Clémentine_Autain.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3138, 'PA721624', 15, '/tribun/15/photos_deputes_nobg/721624_Laetitia_Avia.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3139, 'PA642764', 15, '/tribun/15/photos_deputes_nobg/642764_Joël_Aviragnet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3140, 'PA610634', 15, '/tribun/15/photos_deputes_nobg/610634_Bruno_Nestor_Azerot.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3141, 'PA719770', 15, '/tribun/15/photos_deputes_nobg/719770_Florian_Bachelier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3142, 'PA718744', 15, '/tribun/15/photos_deputes_nobg/718744_Delphine_Bagarry.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3143, 'PA721776', 15, '/tribun/15/photos_deputes_nobg/721776_Didier_Baichère.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3144, 'PA719558', 15, '/tribun/15/photos_deputes_nobg/719558_Erwan_Balanant.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3145, 'PA722082', 15, '/tribun/15/photos_deputes_nobg/722082_Françoise_Ballet-Blu.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3146, 'PA720256', 15, '/tribun/15/photos_deputes_nobg/720256_Géraldine_Bannier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3147, 'PA642724', 15, '/tribun/15/photos_deputes_nobg/642724_Frédéric_Barbier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3148, 'PA610681', 15, '/tribun/15/photos_deputes_nobg/610681_Ericka_Bareigts.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3149, 'PA721836', 15, '/tribun/15/photos_deputes_nobg/721836_Jean-Noël_Barrot.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3150, 'PA721046', 15, '/tribun/15/photos_deputes_nobg/721046_Nathalie_Bassire.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3151, 'PA335999', 15, '/tribun/15/photos_deputes_nobg/335999_Delphine_Batho.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3152, 'PA342415', 15, '/tribun/15/photos_deputes_nobg/342415_Marie-Noëlle_Battistel.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3153, 'PA721522', 15, '/tribun/15/photos_deputes_nobg/721522_Xavier_Batut.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3154, 'PA719942', 15, '/tribun/15/photos_deputes_nobg/719942_Stéphane_Baudu.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3155, 'PA642847', 15, '/tribun/15/photos_deputes_nobg/642847_Thibault_Bazin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3156, 'PA718884', 15, '/tribun/15/photos_deputes_nobg/718884_Valérie_Bazin-Malgras.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3157, 'PA722170', 15, '/tribun/15/photos_deputes_nobg/722170_Sophie_Beaudouin-Hubiere.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3158, 'PA720210', 15, '/tribun/15/photos_deputes_nobg/720210_Valérie_Beauvais.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3159, 'PA642935', 15, '/tribun/15/photos_deputes_nobg/642935_Olivier_Becht.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3160, 'PA720362', 15, '/tribun/15/photos_deputes_nobg/720362_Belkhir_Belhaddad.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3161, 'PA719910', 15, '/tribun/15/photos_deputes_nobg/719910_Mounir_Belhamiti.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3162, 'PA441', 15, '/tribun/15/photos_deputes_nobg/441_Huguette_Bello.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3163, 'PA774952', 15, '/tribun/15/photos_deputes_nobg/774952_Philippe_Benassaya.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3164, 'PA720968', 15, '/tribun/15/photos_deputes_nobg/720968_Justine_Benin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3165, 'PA332228', 15, '/tribun/15/photos_deputes_nobg/332228_Thierry_Benoit.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3166, 'PA722046', 15, '/tribun/15/photos_deputes_nobg/722046_Aurore_Bergé.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3167, 'PA720430', 15, '/tribun/15/photos_deputes_nobg/720430_Ugo_Bernalicis.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3168, 'PA719488', 15, '/tribun/15/photos_deputes_nobg/719488_Philippe_Berta.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3169, 'PA719218', 15, '/tribun/15/photos_deputes_nobg/719218_Hervé_Berville.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3170, 'PA718876', 15, '/tribun/15/photos_deputes_nobg/718876_Grégory_Besson-Moreau.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3171, 'PA722312', 15, '/tribun/15/photos_deputes_nobg/722312_Barbara_Bessot_Ballot.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3172, 'PA720822', 15, '/tribun/15/photos_deputes_nobg/720822_Bruno_Bilde.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3173, 'PA508', 15, '/tribun/15/photos_deputes_nobg/508_Gisèle_Biémouret.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3174, 'PA720668', 15, '/tribun/15/photos_deputes_nobg/720668_Emmanuel_Blairy.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3175, 'PA718990', 15, '/tribun/15/photos_deputes_nobg/718990_Anne_Blanc.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3176, 'PA719024', 15, '/tribun/15/photos_deputes_nobg/719024_Christophe_Blanchet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3177, 'PA608641', 15, '/tribun/15/photos_deputes_nobg/608641_Yves_Blein.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3178, 'PA774954', 15, '/tribun/15/photos_deputes_nobg/774954_Anne-Laure_Blin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3179, 'PA720576', 15, '/tribun/15/photos_deputes_nobg/720576_Pascal_Bois.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3180, 'PA720162', 15, '/tribun/15/photos_deputes_nobg/720162_Philippe_Bolo.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3181, 'PA563', 15, '/tribun/15/photos_deputes_nobg/563_Jacques_Bompard.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3182, 'PA721344', 15, '/tribun/15/photos_deputes_nobg/721344_Bruno_Bonnell.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3183, 'PA721410', 15, '/tribun/15/photos_deputes_nobg/721410_Émilie_Bonnivard.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3184, 'PA718756', 15, '/tribun/15/photos_deputes_nobg/718756_Aude_Bono-Vandorme.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3185, 'PA266793', 15, '/tribun/15/photos_deputes_nobg/266793_Jean-Yves_Bony.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3186, 'PA719980', 15, '/tribun/15/photos_deputes_nobg/719980_Julien_Borowczyk.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3187, 'PA642695', 15, '/tribun/15/photos_deputes_nobg/642695_Éric_Bothorel.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3188, 'PA721816', 15, '/tribun/15/photos_deputes_nobg/721816_Ian_Boucard.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3189, 'PA267337', 15, '/tribun/15/photos_deputes_nobg/267337_Claire_Bouchet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3190, 'PA336316', 15, '/tribun/15/photos_deputes_nobg/336316_Jean-Claude_Bouchet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3191, 'PA721576', 15, '/tribun/15/photos_deputes_nobg/721576_Sylvie_Bouchet_Bellecourt.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3192, 'PA606507', 15, '/tribun/15/photos_deputes_nobg/606507_Florent_Boudié.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3193, 'PA267233', 15, '/tribun/15/photos_deputes_nobg/267233_Christophe_Bouillon.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3194, 'PA604', 15, '/tribun/15/photos_deputes_nobg/604_Bernard_Bouley.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3195, 'PA342240', 15, '/tribun/15/photos_deputes_nobg/342240_Jean-Luc_Bourgeaux.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3196, 'PA608083', 15, '/tribun/15/photos_deputes_nobg/608083_Brigitte_Bourguignon.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3197, 'PA721608', 15, '/tribun/15/photos_deputes_nobg/721608_Jean-Louis_Bourlanges.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3198, 'PA722030', 15, '/tribun/15/photos_deputes_nobg/722030_Pierre-Yves_Bournazel.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3199, 'PA719032', 15, '/tribun/15/photos_deputes_nobg/719032_Bertrand_Bouyx.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3200, 'PA718710', 15, '/tribun/15/photos_deputes_nobg/718710_Pascale_Boyer.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3201, 'PA330684', 15, '/tribun/15/photos_deputes_nobg/330684_Valérie_Boyer.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3202, 'PA721832', 15, '/tribun/15/photos_deputes_nobg/721832_Sandra_Boëlle.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3203, 'PA721908', 15, '/tribun/15/photos_deputes_nobg/721908_Yaël_Braun-Pivet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3204, 'PA713448', 15, '/tribun/15/photos_deputes_nobg/713448_Marine_Brenier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3205, 'PA330008', 15, '/tribun/15/photos_deputes_nobg/330008_Xavier_Breton.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3206, 'PA755549', 15, '/tribun/15/photos_deputes_nobg/755549_Sylvain_Brial.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3207, 'PA267766', 15, '/tribun/15/photos_deputes_nobg/267766_Guy_Bricout.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3208, 'PA605069', 15, '/tribun/15/photos_deputes_nobg/605069_Jean-Louis_Bricout.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3209, 'PA672', 15, '/tribun/15/photos_deputes_nobg/672_Jean-Jacques_Bridey.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3210, 'PA342601', 15, '/tribun/15/photos_deputes_nobg/342601_Pascal_Brindeau.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3211, 'PA721336', 15, '/tribun/15/photos_deputes_nobg/721336_Blandine_Brocard.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3212, 'PA223837', 15, '/tribun/15/photos_deputes_nobg/223837_Bernard_Brochand.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3213, 'PA721118', 15, '/tribun/15/photos_deputes_nobg/721118_Moetai_Brotherson.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3214, 'PA720772', 15, '/tribun/15/photos_deputes_nobg/720772_Vincent_Bru.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3215, 'PA721328', 15, '/tribun/15/photos_deputes_nobg/721328_Anne_Brugnera.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3216, 'PA719890', 15, '/tribun/15/photos_deputes_nobg/719890_Danielle_Brulebois.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3217, 'PA718838', 15, '/tribun/15/photos_deputes_nobg/718838_Fabrice_Brun.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3218, 'PA720546', 15, '/tribun/15/photos_deputes_nobg/720546_Alain_Bruneel.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3219, 'PA720116', 15, '/tribun/15/photos_deputes_nobg/720116_Anne-France_Brunet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3220, 'PA722000', 15, '/tribun/15/photos_deputes_nobg/722000_Stéphane_Buchou.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3221, 'PA689', 15, '/tribun/15/photos_deputes_nobg/689_Marie-George_Buffet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3222, 'PA720622', 15, '/tribun/15/photos_deputes_nobg/720622_Carole_Bureau-Bonnard.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3223, 'PA719496', 15, '/tribun/15/photos_deputes_nobg/719496_Pierre_Cabaré.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3224, 'PA721750', 15, '/tribun/15/photos_deputes_nobg/721750_Céline_Calvez.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3225, 'PA720298', 15, '/tribun/15/photos_deputes_nobg/720298_Émilie_Cariou.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3226, 'PA746', 15, '/tribun/15/photos_deputes_nobg/746_Gilles_Carrez.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3227, 'PA429893', 15, '/tribun/15/photos_deputes_nobg/429893_Luc_Carvounas.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3228, 'PA605131', 15, '/tribun/15/photos_deputes_nobg/605131_Christophe_Castaner.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3229, 'PA719138', 15, '/tribun/15/photos_deputes_nobg/719138_Michel_Castellani.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3230, 'PA720520', 15, '/tribun/15/photos_deputes_nobg/720520_Anne-Laure_Cattelot.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3231, 'PA767', 15, '/tribun/15/photos_deputes_nobg/767_Jacques_Cattin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3232, 'PA719922', 15, '/tribun/15/photos_deputes_nobg/719922_Lionel_Causse.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3233, 'PA721352', 15, '/tribun/15/photos_deputes_nobg/721352_Danièle_Cazarian.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3234, 'PA721166', 15, '/tribun/15/photos_deputes_nobg/721166_Samantha_Cazebonne.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3235, 'PA719472', 15, '/tribun/15/photos_deputes_nobg/719472_Jean-René_Cazeneuve.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3236, 'PA720814', 15, '/tribun/15/photos_deputes_nobg/720814_Sébastien_Cazenove.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3237, 'PA719440', 15, '/tribun/15/photos_deputes_nobg/719440_Anthony_Cellier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3238, 'PA720182', 15, '/tribun/15/photos_deputes_nobg/720182_Pascale_Cesar.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3239, 'PA721860', 15, '/tribun/15/photos_deputes_nobg/721860_Jean-François_Cesarini.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3240, 'PA719748', 15, '/tribun/15/photos_deputes_nobg/719748_Émilie_Chalas.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3241, 'PA719790', 15, '/tribun/15/photos_deputes_nobg/719790_Philippe_Chalumeau.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3242, 'PA719448', 15, '/tribun/15/photos_deputes_nobg/719448_Annie_Chapelier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3243, 'PA721218', 15, '/tribun/15/photos_deputes_nobg/721218_Sylvie_Charrière.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3244, 'PA719170', 15, '/tribun/15/photos_deputes_nobg/719170_Fannette_Charvier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3245, 'PA267306', 15, '/tribun/15/photos_deputes_nobg/267306_André_Chassaigne.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3246, 'PA719250', 15, '/tribun/15/photos_deputes_nobg/719250_Philippe_Chassaing.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3247, 'PA720468', 15, '/tribun/15/photos_deputes_nobg/720468_Sébastien_Chenu.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3248, 'PA856', 15, '/tribun/15/photos_deputes_nobg/856_Gérard_Cherpion.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3249, 'PA722126', 15, '/tribun/15/photos_deputes_nobg/722126_Guillaume_Chiche.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3250, 'PA760658', 15, '/tribun/15/photos_deputes_nobg/760658_Francis_Chouat.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3251, 'PA642868', 15, '/tribun/15/photos_deputes_nobg/642868_Paul_Christophe.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3252, 'PA267429', 15, '/tribun/15/photos_deputes_nobg/267429_Dino_Cinieri.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3253, 'PA330240', 15, '/tribun/15/photos_deputes_nobg/330240_Éric_Ciotti.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3254, 'PA702054', 15, '/tribun/15/photos_deputes_nobg/702054_Stéphane_Claireaux.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3255, 'PA719294', 15, '/tribun/15/photos_deputes_nobg/719294_Mireille_Clapot.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3256, 'PA336439', 15, '/tribun/15/photos_deputes_nobg/336439_Jean-Michel_Clément.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3257, 'PA719740', 15, '/tribun/15/photos_deputes_nobg/719740_Jean-Charles_Colas-Roy.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3258, 'PA719814', 15, '/tribun/15/photos_deputes_nobg/719814_Fabienne_Colboc.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3259, 'PA606212', 15, '/tribun/15/photos_deputes_nobg/606212_Gilbert_Collard.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3260, 'PA718910', 15, '/tribun/15/photos_deputes_nobg/718910_Claire_Colomb-Pitollat.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3261, 'PA719286', 15, '/tribun/15/photos_deputes_nobg/719286_Paul-André_Colombani.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3262, 'PA721202', 15, '/tribun/15/photos_deputes_nobg/721202_Éric_Coquerel.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3263, 'PA721210', 15, '/tribun/15/photos_deputes_nobg/721210_Alexis_Corbière.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3264, 'PA720928', 15, '/tribun/15/photos_deputes_nobg/720928_David_Corceiro.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3265, 'PA718850', 15, '/tribun/15/photos_deputes_nobg/718850_Pierre_Cordier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3266, 'PA719118', 15, '/tribun/15/photos_deputes_nobg/719118_François_Cormier-Bouligeon.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3267, 'PA722390', 15, '/tribun/15/photos_deputes_nobg/722390_Josiane_Corneloup.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3268, 'PA923', 15, '/tribun/15/photos_deputes_nobg/923_François_Cornut-Gentille.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3269, 'PA719624', 15, '/tribun/15/photos_deputes_nobg/719624_Bérangère_Couillard.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3270, 'PA721808', 15, '/tribun/15/photos_deputes_nobg/721808_Michèle_Crouzet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3271, 'PA719266', 15, '/tribun/15/photos_deputes_nobg/719266_Jean-Pierre_Cubertafon.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3272, 'PA720932', 15, '/tribun/15/photos_deputes_nobg/720932_Dominique_Da_Silva.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3273, 'PA332523', 15, '/tribun/15/photos_deputes_nobg/332523_Marie-Christine_Dalloz.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3274, 'PA720268', 15, '/tribun/15/photos_deputes_nobg/720268_Olivier_Damaisin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3275, 'PA607155', 15, '/tribun/15/photos_deputes_nobg/607155_Yves_Daniel.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3276, 'PA719914', 15, '/tribun/15/photos_deputes_nobg/719914_Geneviève_Darrieussecq.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3277, 'PA998', 15, '/tribun/15/photos_deputes_nobg/998_Olivier_Dassault.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3278, 'PA719484', 15, '/tribun/15/photos_deputes_nobg/719484_Catherine_Daufès-Roux.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3279, 'PA1008', 15, '/tribun/15/photos_deputes_nobg/1008_Alain_David.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3280, 'PA719710', 15, '/tribun/15/photos_deputes_nobg/719710_Dominique_David.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3281, 'PA720538', 15, '/tribun/15/photos_deputes_nobg/720538_Jennifer_De_Temmerman.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3282, 'PA1029', 15, '/tribun/15/photos_deputes_nobg/1029_Bernard_Deflesselles.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3283, 'PA721398', 15, '/tribun/15/photos_deputes_nobg/721398_Typhanie_Degois.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3284, 'PA718694', 15, '/tribun/15/photos_deputes_nobg/718694_Marc_Delatte.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3285, 'PA267450', 15, '/tribun/15/photos_deputes_nobg/267450_Rémi_Delatte.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3286, 'PA722218', 15, '/tribun/15/photos_deputes_nobg/722218_Cécile_Delpirou.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3287, 'PA719258', 15, '/tribun/15/photos_deputes_nobg/719258_Michel_Delpon.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3288, 'PA267241', 15, '/tribun/15/photos_deputes_nobg/267241_Stéphane_Demilly.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3289, 'PA720598', 15, '/tribun/15/photos_deputes_nobg/720598_Marguerite_Deprez-Audebert.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3290, 'PA720696', 15, '/tribun/15/photos_deputes_nobg/720696_Béatrice_Descamps.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3291, 'PA330909', 15, '/tribun/15/photos_deputes_nobg/330909_Vincent_Descoeur.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3292, 'PA720862', 15, '/tribun/15/photos_deputes_nobg/720862_Frédéric_Descrozaille.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3293, 'PA718926', 15, '/tribun/15/photos_deputes_nobg/718926_Pierre_Dharréville.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3294, 'PA720386', 15, '/tribun/15/photos_deputes_nobg/720386_Fabien_Di_Filippo.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3295, 'PA720438', 15, '/tribun/15/photos_deputes_nobg/720438_Christophe_Di_Pompeo.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3296, 'PA267440', 15, '/tribun/15/photos_deputes_nobg/267440_Éric_Diard.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3297, 'PA722382', 15, '/tribun/15/photos_deputes_nobg/722382_Benjamin_Dirx.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3298, 'PA712015', 15, '/tribun/15/photos_deputes_nobg/712015_Julien_Dive.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3299, 'PA722236', 15, '/tribun/15/photos_deputes_nobg/722236_Jean-Baptiste_Djebbari.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3300, 'PA721718', 15, '/tribun/15/photos_deputes_nobg/721718_Stéphanie_Do.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3301, 'PA718894', 15, '/tribun/15/photos_deputes_nobg/718894_Loïc_Dombreval.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3302, 'PA267289', 15, '/tribun/15/photos_deputes_nobg/267289_Jean-Pierre_Door.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3303, 'PA608292', 15, '/tribun/15/photos_deputes_nobg/608292_Jeanine_Dubié.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3304, 'PA719162', 15, '/tribun/15/photos_deputes_nobg/719162_Jacqueline_Dubois.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3305, 'PA342935', 15, '/tribun/15/photos_deputes_nobg/342935_Marianne_Dubois.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3306, 'PA719660', 15, '/tribun/15/photos_deputes_nobg/719660_Christelle_Dubos.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3307, 'PA719684', 15, '/tribun/15/photos_deputes_nobg/719684_Coralie_Dubost.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3308, 'PA720154', 15, '/tribun/15/photos_deputes_nobg/720154_Nicole_Dubré-Chirat.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3309, 'PA608826', 15, '/tribun/15/photos_deputes_nobg/608826_Virginie_Duby-Muller.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3310, 'PA720046', 15, '/tribun/15/photos_deputes_nobg/720046_Audrey_Dufeu.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3311, 'PA718720', 15, '/tribun/15/photos_deputes_nobg/718720_Jean-Paul_Dufrègne.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3312, 'PA606202', 15, '/tribun/15/photos_deputes_nobg/606202_Françoise_Dumas.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3313, 'PA721194', 15, '/tribun/15/photos_deputes_nobg/721194_Frédérique_Dumas.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3314, 'PA1198', 15, '/tribun/15/photos_deputes_nobg/1198_Laurence_Dumont.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3315, 'PA720684', 15, '/tribun/15/photos_deputes_nobg/720684_Pierre-Henri_Dumont.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3316, 'PA721094', 15, '/tribun/15/photos_deputes_nobg/721094_Philippe_Dunoyer.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3317, 'PA643175', 15, '/tribun/15/photos_deputes_nobg/643175_Stella_Dupont.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3318, 'PA1206', 15, '/tribun/15/photos_deputes_nobg/1206_Nicolas_Dupont-Aignan.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3319, 'PA330357', 15, '/tribun/15/photos_deputes_nobg/330357_Olivier_Dussopt.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3320, 'PA720652', 15, '/tribun/15/photos_deputes_nobg/720652_Bruno_Duvergé.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3321, 'PA719830', 15, '/tribun/15/photos_deputes_nobg/719830_Nicolas_Démoulin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3322, 'PA783468', 15, '/tribun/15/photos_deputes_nobg/783468_Lamia_El_Aaraje.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3323, 'PA720996', 15, '/tribun/15/photos_deputes_nobg/720996_M_jid_El_Guerrab.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3324, 'PA720002', 15, '/tribun/15/photos_deputes_nobg/720002_Sarah_El_Haïry.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3325, 'PA719692', 15, '/tribun/15/photos_deputes_nobg/719692_Jean-François_Eliaou.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3326, 'PA720924', 15, '/tribun/15/photos_deputes_nobg/720924_Nathalie_Elimas.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3327, 'PA607193', 15, '/tribun/15/photos_deputes_nobg/607193_Sophie_Errante.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3328, 'PA719044', 15, '/tribun/15/photos_deputes_nobg/719044_Nadia_Essayan.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3329, 'PA719616', 15, '/tribun/15/photos_deputes_nobg/719616_Christophe_Euzet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3330, 'PA720664', 15, '/tribun/15/photos_deputes_nobg/720664_José_Evrard.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3331, 'PA719570', 15, '/tribun/15/photos_deputes_nobg/719570_Catherine_Fabre.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3332, 'PA721564', 15, '/tribun/15/photos_deputes_nobg/721564_Élise_Fajgeles.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3333, 'PA605694', 15, '/tribun/15/photos_deputes_nobg/605694_Olivier_Falorni.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3334, 'PA1276', 15, '/tribun/15/photos_deputes_nobg/1276_Michel_Fanget.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3335, 'PA334149', 15, '/tribun/15/photos_deputes_nobg/334149_Daniel_Fasquelle.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3336, 'PA721896', 15, '/tribun/15/photos_deputes_nobg/721896_Elsa_Faucillon.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3337, 'PA609332', 15, '/tribun/15/photos_deputes_nobg/609332_Olivier_Faure.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3338, 'PA719960', 15, '/tribun/15/photos_deputes_nobg/719960_Valéria_Faure-Muntian.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3339, 'PA721702', 15, '/tribun/15/photos_deputes_nobg/721702_Jean-Michel_Fauvergue.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3340, 'PA267042', 15, '/tribun/15/photos_deputes_nobg/267042_Yannick_Favennec-Bécot.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3341, 'PA606171', 15, '/tribun/15/photos_deputes_nobg/606171_Richard_Ferrand.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3342, 'PA643103', 15, '/tribun/15/photos_deputes_nobg/643103_Jean-Jacques_Ferrara.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3343, 'PA719938', 15, '/tribun/15/photos_deputes_nobg/719938_Marc_Fesneau.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3344, 'PA720286', 15, '/tribun/15/photos_deputes_nobg/720286_Caroline_Fiat.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3345, 'PA267780', 15, '/tribun/15/photos_deputes_nobg/267780_Agnès_Firmin_Le_Bodo.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3346, 'PA722134', 15, '/tribun/15/photos_deputes_nobg/722134_Jean-Marie_Fiévet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3347, 'PA721742', 15, '/tribun/15/photos_deputes_nobg/721742_Isabelle_Florennes.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3348, 'PA267673', 15, '/tribun/15/photos_deputes_nobg/267673_Philippe_Folliot.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3349, 'PA718706', 15, '/tribun/15/photos_deputes_nobg/718706_Emmanuelle_Fontaine-Domeizel.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3350, 'PA721384', 15, '/tribun/15/photos_deputes_nobg/721384_Pascale_Fontenel-Personne.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3351, 'PA1327', 15, '/tribun/15/photos_deputes_nobg/1327_Nicolas_Forissier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3352, 'PA721142', 15, '/tribun/15/photos_deputes_nobg/721142_Paula_Forteza.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3353, 'PA720030', 15, '/tribun/15/photos_deputes_nobg/720030_Alexandre_Freschi.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3354, 'PA722284', 15, '/tribun/15/photos_deputes_nobg/722284_Bruno_Fuchs.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3355, 'PA722366', 15, '/tribun/15/photos_deputes_nobg/722366_Jean-Luc_Fugit.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3356, 'PA266774', 15, '/tribun/15/photos_deputes_nobg/266774_Laurent_Furst.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3357, 'PA719480', 15, '/tribun/15/photos_deputes_nobg/719480_Olivier_Gaillard.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3358, 'PA721246', 15, '/tribun/15/photos_deputes_nobg/721246_Albane_Gaillot.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3359, 'PA720198', 15, '/tribun/15/photos_deputes_nobg/720198_Grégory_Galbadon.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3360, 'PA721992', 15, '/tribun/15/photos_deputes_nobg/721992_Patricia_Gallerneau.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3361, 'PA719736', 15, '/tribun/15/photos_deputes_nobg/719736_Camille_Galliard-Minier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3362, 'PA720178', 15, '/tribun/15/photos_deputes_nobg/720178_Laurent_Garcia.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3363, 'PA333285', 15, '/tribun/15/photos_deputes_nobg/333285_Guillaume_Garot.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3364, 'PA722358', 15, '/tribun/15/photos_deputes_nobg/722358_Thomas_Gassilloud.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3365, 'PA721760', 15, '/tribun/15/photos_deputes_nobg/721760_Maud_Gatel.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3366, 'PA267324', 15, '/tribun/15/photos_deputes_nobg/267324_Jean-Jacques_Gaultier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3367, 'PA721364', 15, '/tribun/15/photos_deputes_nobg/721364_Raphaël_Gauvain.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3368, 'PA720806', 15, '/tribun/15/photos_deputes_nobg/720806_Laurence_Gayte.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3369, 'PA720006', 15, '/tribun/15/photos_deputes_nobg/720006_Luc_Geismar.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3370, 'PA721024', 15, '/tribun/15/photos_deputes_nobg/721024_Anne_Genetet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3371, 'PA605991', 15, '/tribun/15/photos_deputes_nobg/605991_Annie_Genevard.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3372, 'PA719326', 15, '/tribun/15/photos_deputes_nobg/719326_Séverine_Gipson.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3373, 'PA337633', 15, '/tribun/15/photos_deputes_nobg/337633_Annick_Girardin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3374, 'PA720222', 15, '/tribun/15/photos_deputes_nobg/720222_Éric_Girardin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3375, 'PA267336', 15, '/tribun/15/photos_deputes_nobg/267336_Joël_Giraud.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3376, 'PA718674', 15, '/tribun/15/photos_deputes_nobg/718674_Olga_Givernet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3377, 'PA1498', 15, '/tribun/15/photos_deputes_nobg/1498_Claude_Goasguen.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3378, 'PA721784', 15, '/tribun/15/photos_deputes_nobg/721784_Valérie_Gomez-Bassac.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3379, 'PA610775', 15, '/tribun/15/photos_deputes_nobg/610775_Philippe_Gomès.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3380, 'PA266797', 15, '/tribun/15/photos_deputes_nobg/266797_Philippe_Gosselin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3381, 'PA721296', 15, '/tribun/15/photos_deputes_nobg/721296_Guillaume_Gouffier_Valente.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3382, 'PA720560', 15, '/tribun/15/photos_deputes_nobg/720560_Perrine_Goulet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3383, 'PA719330', 15, '/tribun/15/photos_deputes_nobg/719330_Fabien_Gouttefarde.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3384, 'PA720170', 15, '/tribun/15/photos_deputes_nobg/720170_Carole_Grandjean.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3385, 'PA722062', 15, '/tribun/15/photos_deputes_nobg/722062_Florence_Granjus.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3386, 'PA720790', 15, '/tribun/15/photos_deputes_nobg/720790_Romain_Grau.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3387, 'PA267318', 15, '/tribun/15/photos_deputes_nobg/267318_Jean-Carles_Grelier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3388, 'PA721560', 15, '/tribun/15/photos_deputes_nobg/721560_Benjamin_Griveaux.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3389, 'PA721764', 15, '/tribun/15/photos_deputes_nobg/721764_Olivia_Grégoire.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3390, 'PA721792', 15, '/tribun/15/photos_deputes_nobg/721792_Émilie_Guerel.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3391, 'PA721498', 15, '/tribun/15/photos_deputes_nobg/721498_Stanislas_Guerini.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3392, 'PA721126', 15, '/tribun/15/photos_deputes_nobg/721126_Claire_Guion-Firmin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3393, 'PA721880', 15, '/tribun/15/photos_deputes_nobg/721880_Marie_Guévenoux.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3394, 'PA719108', 15, '/tribun/15/photos_deputes_nobg/719108_Raphaël_Gérard.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3395, 'PA783457', 15, '/tribun/15/photos_deputes_nobg/783457_Victor_Habert-Dassault.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3396, 'PA1592', 15, '/tribun/15/photos_deputes_nobg/1592_David_Habib.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3397, 'PA695100', 15, '/tribun/15/photos_deputes_nobg/695100_Meyer_Habib.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3398, 'PA722054', 15, '/tribun/15/photos_deputes_nobg/722054_Nadia_Hai.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3399, 'PA719652', 15, '/tribun/15/photos_deputes_nobg/719652_Véronique_Hammerer.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3400, 'PA720326', 15, '/tribun/15/photos_deputes_nobg/720326_Brahim_Hammouche.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3401, 'PA720054', 15, '/tribun/15/photos_deputes_nobg/720054_Yannick_Haury.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3402, 'PA774956', 15, '/tribun/15/photos_deputes_nobg/774956_Yves_Hemedinger.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3403, 'PA722094', 15, '/tribun/15/photos_deputes_nobg/722094_Christine_Hennion.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3404, 'PA722070', 15, '/tribun/15/photos_deputes_nobg/722070_Pierre_Henriet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3405, 'PA1630', 15, '/tribun/15/photos_deputes_nobg/1630_Michel_Herbillon.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3406, 'PA267355', 15, '/tribun/15/photos_deputes_nobg/267355_Antoine_Herth.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3407, 'PA608416', 15, '/tribun/15/photos_deputes_nobg/608416_Patrick_Hetzel.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3408, 'PA721150', 15, '/tribun/15/photos_deputes_nobg/721150_Alexandre_Holroyd.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3409, 'PA720454', 15, '/tribun/15/photos_deputes_nobg/720454_Dimitri_Houbron.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3410, 'PA722150', 15, '/tribun/15/photos_deputes_nobg/722150_Sacha_Houlié.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3411, 'PA720610', 15, '/tribun/15/photos_deputes_nobg/720610_Myriane_Houplain.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3412, 'PA719700', 15, '/tribun/15/photos_deputes_nobg/719700_Philippe_Huppé.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3413, 'PA333818', 15, '/tribun/15/photos_deputes_nobg/333818_Christian_Hutin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3414, 'PA267200', 15, '/tribun/15/photos_deputes_nobg/267200_Sébastien_Huyghe.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3415, 'PA718794', 15, '/tribun/15/photos_deputes_nobg/718794_Danièle_Hérin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3416, 'PA331835', 15, '/tribun/15/photos_deputes_nobg/331835_Monique_Iborra.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3417, 'PA722374', 15, '/tribun/15/photos_deputes_nobg/722374_Cyrille_Isaac-Sibille.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3418, 'PA1695', 15, '/tribun/15/photos_deputes_nobg/1695_Christian_Jacob.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3419, 'PA720354', 15, '/tribun/15/photos_deputes_nobg/720354_Jean-Michel_Jacques.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3420, 'PA719874', 15, '/tribun/15/photos_deputes_nobg/719874_Élodie_Jacquier-Laforge.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3421, 'PA720074', 15, '/tribun/15/photos_deputes_nobg/720074_Caroline_Janvier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3422, 'PA719060', 15, '/tribun/15/photos_deputes_nobg/719060_Christophe_Jerretie.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3423, 'PA719778', 15, '/tribun/15/photos_deputes_nobg/719778_François_Jolivet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3424, 'PA719210', 15, '/tribun/15/photos_deputes_nobg/719210_Bruno_Joncour.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3425, 'PA720038', 15, '/tribun/15/photos_deputes_nobg/720038_Sandrine_Josso.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3426, 'PA643192', 15, '/tribun/15/photos_deputes_nobg/643192_Chantal_Jourdan.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3427, 'PA332614', 15, '/tribun/15/photos_deputes_nobg/332614_Régis_Juanico.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3428, 'PA722344', 15, '/tribun/15/photos_deputes_nobg/722344_Hubert_Julien-Laferrière.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3429, 'PA722202', 15, '/tribun/15/photos_deputes_nobg/722202_Sébastien_Jumel.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3430, 'PA267801', 15, '/tribun/15/photos_deputes_nobg/267801_Yves_Jégo.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3431, 'PA267901', 15, '/tribun/15/photos_deputes_nobg/267901_Mansour_Kamardine.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3432, 'PA719994', 15, '/tribun/15/photos_deputes_nobg/719994_Catherine_Kamowski.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3433, 'PA335054', 15, '/tribun/15/photos_deputes_nobg/335054_Marietta_Karamanli.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3434, 'PA719372', 15, '/tribun/15/photos_deputes_nobg/719372_Guillaume_Kasbarian.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3435, 'PA721514', 15, '/tribun/15/photos_deputes_nobg/721514_Stéphanie_Kerbarh.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3436, 'PA719230', 15, '/tribun/15/photos_deputes_nobg/719230_Yannick_Kerlogot.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3437, 'PA719052', 15, '/tribun/15/photos_deputes_nobg/719052_Loïc_Kervran.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3438, 'PA719186', 15, '/tribun/15/photos_deputes_nobg/719186_Fadila_Khattabi.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3439, 'PA722300', 15, '/tribun/15/photos_deputes_nobg/722300_Anissa_Khedher.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3440, 'PA721644', 15, '/tribun/15/photos_deputes_nobg/721644_Rodrigue_Kokouendo.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3441, 'PA605084', 15, '/tribun/15/photos_deputes_nobg/605084_Jacques_Krabal.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3442, 'PA720202', 15, '/tribun/15/photos_deputes_nobg/720202_Sonia_Krimi.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3443, 'PA720214', 15, '/tribun/15/photos_deputes_nobg/720214_Aina_Kuric.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3444, 'PA721506', 15, '/tribun/15/photos_deputes_nobg/721506_Brigitte_Kuster.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3445, 'PA721012', 15, '/tribun/15/photos_deputes_nobg/721012_Manuéla_Kéclard-Mondésir.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3446, 'PA719842', 15, '/tribun/15/photos_deputes_nobg/719842_Mustapha_Laabid.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3447, 'PA719798', 15, '/tribun/15/photos_deputes_nobg/719798_Daniel_Labaronne.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3448, 'PA643004', 15, '/tribun/15/photos_deputes_nobg/643004_Grégory_Labille.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3449, 'PA720846', 15, '/tribun/15/photos_deputes_nobg/720846_Bastien_Lachaud.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3450, 'PA609245', 15, '/tribun/15/photos_deputes_nobg/609245_Valérie_Lacroute.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3451, 'PA268019', 15, '/tribun/15/photos_deputes_nobg/268019_Jean-Christophe_Lagarde.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3452, 'PA719504', 15, '/tribun/15/photos_deputes_nobg/719504_Jean-Luc_Lagleize.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3453, 'PA719918', 15, '/tribun/15/photos_deputes_nobg/719918_Fabien_Lainé.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3454, 'PA721004', 15, '/tribun/15/photos_deputes_nobg/721004_Amélia_Lakrafi.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3455, 'PA605518', 15, '/tribun/15/photos_deputes_nobg/605518_François-Michel_Lambert.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3456, 'PA1809', 15, '/tribun/15/photos_deputes_nobg/1809_Jérôme_Lambert.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3457, 'PA719382', 15, '/tribun/15/photos_deputes_nobg/719382_Luc_Lamirault.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3458, 'PA643205', 15, '/tribun/15/photos_deputes_nobg/643205_Anne-Christine_Lang.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3459, 'PA718978', 15, '/tribun/15/photos_deputes_nobg/718978_Mohamed_Laqhila.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3460, 'PA721434', 15, '/tribun/15/photos_deputes_nobg/721434_Frédérique_Lardet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3461, 'PA718868', 15, '/tribun/15/photos_deputes_nobg/718868_Michel_Larive.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3462, 'PA267785', 15, '/tribun/15/photos_deputes_nobg/267785_Guillaume_Larrivé.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3463, 'PA719396', 15, '/tribun/15/photos_deputes_nobg/719396_Jean-Charles_Larsonneur.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3464, 'PA1838', 15, '/tribun/15/photos_deputes_nobg/1838_Jean_Lassalle.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3465, 'PA720764', 15, '/tribun/15/photos_deputes_nobg/720764_Florence_Lasserre.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3466, 'PA721984', 15, '/tribun/15/photos_deputes_nobg/721984_Philippe_Latombe.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3467, 'PA720022', 15, '/tribun/15/photos_deputes_nobg/720022_Michel_Lauzzana.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3468, 'PA719664', 15, '/tribun/15/photos_deputes_nobg/719664_Pascal_Lavergne.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3469, 'PA720916', 15, '/tribun/15/photos_deputes_nobg/720916_Fiona_Lazaar.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3470, 'PA719728', 15, '/tribun/15/photos_deputes_nobg/719728_Gaël_Le_Bohec.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3471, 'PA719412', 15, '/tribun/15/photos_deputes_nobg/719412_Sandrine_Le_Feur.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3472, 'PA588886', 15, '/tribun/15/photos_deputes_nobg/588886_Stéphane_Le_Foll.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3473, 'PA1874', 15, '/tribun/15/photos_deputes_nobg/1874_Marc_Le_Fur.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3474, 'PA719404', 15, '/tribun/15/photos_deputes_nobg/719404_Didier_Le_Gac.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3475, 'PA721466', 15, '/tribun/15/photos_deputes_nobg/721466_Gilles_Le_Gendre.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3476, 'PA345722', 15, '/tribun/15/photos_deputes_nobg/345722_Constance_Le_Grip.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3477, 'PA331481', 15, '/tribun/15/photos_deputes_nobg/331481_Bruno_Le_Maire.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3478, 'PA719388', 15, '/tribun/15/photos_deputes_nobg/719388_Annaïg_Le_Meur.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3479, 'PA719756', 15, '/tribun/15/photos_deputes_nobg/719756_Christine_Le_Nabour.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3480, 'PA720342', 15, '/tribun/15/photos_deputes_nobg/720342_Nicole_Le_Peih.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3481, 'PA720614', 15, '/tribun/15/photos_deputes_nobg/720614_Marine_Le_Pen.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3482, 'PA719006', 15, '/tribun/15/photos_deputes_nobg/719006_Fabrice_Le_Vigoureux.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3483, 'PA721852', 15, '/tribun/15/photos_deputes_nobg/721852_Marie_Lebec.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3484, 'PA774962', 15, '/tribun/15/photos_deputes_nobg/774962_Karine_Lebon.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3485, 'PA722228', 15, '/tribun/15/photos_deputes_nobg/722228_Jean-Claude_Leclabart.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3486, 'PA340853', 15, '/tribun/15/photos_deputes_nobg/340853_Sébastien_Leclerc.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3487, 'PA784314', 15, '/tribun/15/photos_deputes_nobg/784314_Christophe_Leclercq.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3488, 'PA335612', 15, '/tribun/15/photos_deputes_nobg/335612_Jean-Paul_Lecoq.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3489, 'PA712014', 15, '/tribun/15/photos_deputes_nobg/712014_Vincent_Ledoux.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3490, 'PA722008', 15, '/tribun/15/photos_deputes_nobg/722008_Martine_Leguille-Balloy.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3491, 'PA722320', 15, '/tribun/15/photos_deputes_nobg/722320_Christophe_Lejeune.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3492, 'PA721632', 15, '/tribun/15/photos_deputes_nobg/721632_Patricia_Lemoine.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3493, 'PA721450', 15, '/tribun/15/photos_deputes_nobg/721450_Marion_Lenne.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3494, 'PA1960', 15, '/tribun/15/photos_deputes_nobg/1960_Maurice_Leroy.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3495, 'PA721134', 15, '/tribun/15/photos_deputes_nobg/721134_Roland_Lescure.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3496, 'PA774958', 15, '/tribun/15/photos_deputes_nobg/774958_Gérard_Leseul.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3497, 'PA337483', 15, '/tribun/15/photos_deputes_nobg/337483_Serge_Letchimy.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3498, 'PA267378', 15, '/tribun/15/photos_deputes_nobg/267378_Geneviève_Levy.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3499, 'PA719858', 15, '/tribun/15/photos_deputes_nobg/719858_Monique_Limon.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3500, 'PA720378', 15, '/tribun/15/photos_deputes_nobg/720378_Richard_Lioger.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3501, 'PA720446', 15, '/tribun/15/photos_deputes_nobg/720446_Brigitte_Liso.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3502, 'PA721996', 15, '/tribun/15/photos_deputes_nobg/721996_Patrick_Loiseau.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3503, 'PA720680', 15, '/tribun/15/photos_deputes_nobg/720680_Ludovic_Loquet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3504, 'PA721932', 15, '/tribun/15/photos_deputes_nobg/721932_Marie-France_Lorho.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3505, 'PA721054', 15, '/tribun/15/photos_deputes_nobg/721054_David_Lorion.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3506, 'PA718918', 15, '/tribun/15/photos_deputes_nobg/718918_Alexandra_Louis.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3507, 'PA608016', 15, '/tribun/15/photos_deputes_nobg/608016_Véronique_Louwagie.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3508, 'PA721530', 15, '/tribun/15/photos_deputes_nobg/721530_Aude_Luquet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3509, 'PA606712', 15, '/tribun/15/photos_deputes_nobg/606712_Gilles_Lurton.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3510, 'PA722244', 15, '/tribun/15/photos_deputes_nobg/722244_Marie-Ange_Magne.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3511, 'PA720230', 15, '/tribun/15/photos_deputes_nobg/720230_Lise_Magnier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3512, 'PA717167', 15, '/tribun/15/photos_deputes_nobg/717167_Mounir_Mahjoubi.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3513, 'PA717379', 15, '/tribun/15/photos_deputes_nobg/717379_Sylvain_Maillard.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3514, 'PA719718', 15, '/tribun/15/photos_deputes_nobg/719718_Laurence_Maillart-Méhaignerie.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3515, 'PA722178', 15, '/tribun/15/photos_deputes_nobg/722178_Jacques_Maire.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3516, 'PA720988', 15, '/tribun/15/photos_deputes_nobg/720988_Josette_Manin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3517, 'PA346054', 15, '/tribun/15/photos_deputes_nobg/346054_Emmanuel_Maquet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3518, 'PA334116', 15, '/tribun/15/photos_deputes_nobg/334116_Jacqueline_Maquet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3519, 'PA721946', 15, '/tribun/15/photos_deputes_nobg/721946_Jacques_Marilossian.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3520, 'PA606098', 15, '/tribun/15/photos_deputes_nobg/606098_Olivier_Marleix.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3521, 'PA2086', 15, '/tribun/15/photos_deputes_nobg/2086_Franck_Marlin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3522, 'PA719080', 15, '/tribun/15/photos_deputes_nobg/719080_Sandra_Marsaud.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3523, 'PA719154', 15, '/tribun/15/photos_deputes_nobg/719154_Didier_Martin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3524, 'PA346218', 15, '/tribun/15/photos_deputes_nobg/346218_Jean-Louis_Masson.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3525, 'PA720146', 15, '/tribun/15/photos_deputes_nobg/720146_Denis_Masséglia.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3526, 'PA720976', 15, '/tribun/15/photos_deputes_nobg/720976_Max_Mathiasin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3527, 'PA721800', 15, '/tribun/15/photos_deputes_nobg/721800_Fabien_Matras.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3528, 'PA720728', 15, '/tribun/15/photos_deputes_nobg/720728_Jean-Paul_Mattei.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3529, 'PA721726', 15, '/tribun/15/photos_deputes_nobg/721726_Sereine_Mauborgne.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3530, 'PA677483', 15, '/tribun/15/photos_deputes_nobg/677483_Stéphane_Mazars.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3531, 'PA720870', 15, '/tribun/15/photos_deputes_nobg/720870_Jean_François_Mbaye.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3532, 'PA719436', 15, '/tribun/15/photos_deputes_nobg/719436_Nicolas_Meizonnet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3533, 'PA719338', 15, '/tribun/15/photos_deputes_nobg/719338_Graziella_Melchior.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3534, 'PA720370', 15, '/tribun/15/photos_deputes_nobg/720370_Ludovic_Mendes.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3535, 'PA2155', 15, '/tribun/15/photos_deputes_nobg/2155_Gérard_Menuel.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3536, 'PA719072', 15, '/tribun/15/photos_deputes_nobg/719072_Thomas_Mesnier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3537, 'PA719640', 15, '/tribun/15/photos_deputes_nobg/719640_Sophie_Mette.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3538, 'PA719272', 15, '/tribun/15/photos_deputes_nobg/719272_Frédérique_Meunier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3539, 'PA722280', 15, '/tribun/15/photos_deputes_nobg/722280_Philippe_Meyer.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3540, 'PA719882', 15, '/tribun/15/photos_deputes_nobg/719882_Marjolaine_Meynier-Millefert.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3541, 'PA719130', 15, '/tribun/15/photos_deputes_nobg/719130_Monica_Michel-Brassart.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3542, 'PA721734', 15, '/tribun/15/photos_deputes_nobg/721734_Philippe_Michel-Kleisbauer.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3543, 'PA720738', 15, '/tribun/15/photos_deputes_nobg/720738_Thierry_Michels.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3544, 'PA721418', 15, '/tribun/15/photos_deputes_nobg/721418_Patrick_Mignola.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3545, 'PA721976', 15, '/tribun/15/photos_deputes_nobg/721976_Bruno_Millienne.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3546, 'PA720630', 15, '/tribun/15/photos_deputes_nobg/720630_Maxime_Minot.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3547, 'PA719668', 15, '/tribun/15/photos_deputes_nobg/719668_Patricia_Mirallès.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3548, 'PA719952', 15, '/tribun/15/photos_deputes_nobg/719952_Jean-Michel_Mis.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3549, 'PA607619', 15, '/tribun/15/photos_deputes_nobg/607619_Paul_Molac.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3550, 'PA719242', 15, '/tribun/15/photos_deputes_nobg/719242_Jean-Baptiste_Moreau.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3551, 'PA266788', 15, '/tribun/15/photos_deputes_nobg/266788_Pierre_Morel-À-L_Huissier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3552, 'PA721876', 15, '/tribun/15/photos_deputes_nobg/721876_Adrien_Morenas.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3553, 'PA720516', 15, '/tribun/15/photos_deputes_nobg/720516_Florence_Morlighem.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3554, 'PA719850', 15, '/tribun/15/photos_deputes_nobg/719850_Cendra_Motin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3555, 'PA720908', 15, '/tribun/15/photos_deputes_nobg/720908_Naïma_Moutchou.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3556, 'PA721254', 15, '/tribun/15/photos_deputes_nobg/721254_Isabelle_Muller-Quoy.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3557, 'PA721656', 15, '/tribun/15/photos_deputes_nobg/721656_Cécile_Muschotti.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3558, 'PA2150', 15, '/tribun/15/photos_deputes_nobg/2150_Jean-Luc_Mélenchon.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3559, 'PA719608', 15, '/tribun/15/photos_deputes_nobg/719608_Emmanuelle_Ménard.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3560, 'PA783463', 15, '/tribun/15/photos_deputes_nobg/783463_Sophie_Métadier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3561, 'PA719456', 15, '/tribun/15/photos_deputes_nobg/719456_Sandrine_Mörch.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3562, 'PA719464', 15, '/tribun/15/photos_deputes_nobg/719464_Sébastien_Nadot.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3563, 'PA721486', 15, '/tribun/15/photos_deputes_nobg/721486_Christophe_Naegelen.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3564, 'PA643157', 15, '/tribun/15/photos_deputes_nobg/643157_Philippe_Naillet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3565, 'PA610654', 15, '/tribun/15/photos_deputes_nobg/610654_Jean-Philippe_Nilor.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3566, 'PA719520', 15, '/tribun/15/photos_deputes_nobg/719520_Mickaël_Nogal.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3567, 'PA720644', 15, '/tribun/15/photos_deputes_nobg/720644_Jérôme_Nury.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3568, 'PA721956', 15, '/tribun/15/photos_deputes_nobg/721956_Delphine_O.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3569, 'PA719364', 15, '/tribun/15/photos_deputes_nobg/719364_Claire_O_Petit.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3570, 'PA721960', 15, '/tribun/15/photos_deputes_nobg/721960_Danièle_Obono.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3571, 'PA720108', 15, '/tribun/15/photos_deputes_nobg/720108_Valérie_Oppelt.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3572, 'PA720278', 15, '/tribun/15/photos_deputes_nobg/720278_Matthieu_Orphelin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3573, 'PA720492', 15, '/tribun/15/photos_deputes_nobg/720492_Catherine_Osson.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3574, 'PA720334', 15, '/tribun/15/photos_deputes_nobg/720334_Jimmy_Pahun.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3575, 'PA720606', 15, '/tribun/15/photos_deputes_nobg/720606_Ludovic_Pajot.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3576, 'PA720402', 15, '/tribun/15/photos_deputes_nobg/720402_Xavier_Paluszkiewicz.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3577, 'PA333421', 15, '/tribun/15/photos_deputes_nobg/333421_Bertrand_Pancher.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3578, 'PA719632', 15, '/tribun/15/photos_deputes_nobg/719632_Sophie_Panonacle.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3579, 'PA720892', 15, '/tribun/15/photos_deputes_nobg/720892_Mathilde_Panot.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3580, 'PA721636', 15, '/tribun/15/photos_deputes_nobg/721636_Jean-François_Parigi.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3581, 'PA719202', 15, '/tribun/15/photos_deputes_nobg/719202_Didier_Paris.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3582, 'PA720944', 15, '/tribun/15/photos_deputes_nobg/720944_Zivka_Park.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3583, 'PA720480', 15, '/tribun/15/photos_deputes_nobg/720480_Charlotte_Parmentier-Lecocq.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3584, 'PA335532', 15, '/tribun/15/photos_deputes_nobg/335532_George_Pau-Langevin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3585, 'PA718784', 15, '/tribun/15/photos_deputes_nobg/718784_Éric_Pauget.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3586, 'PA607595', 15, '/tribun/15/photos_deputes_nobg/607595_Hervé_Pellois.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3587, 'PA719946', 15, '/tribun/15/photos_deputes_nobg/719946_Guillaume_Peltier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3588, 'PA718802', 15, '/tribun/15/photos_deputes_nobg/718802_Alain_Perea.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3589, 'PA720414', 15, '/tribun/15/photos_deputes_nobg/720414_Patrice_Perrot.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3590, 'PA2377', 15, '/tribun/15/photos_deputes_nobg/2377_Bernard_Perrut.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3591, 'PA721568', 15, '/tribun/15/photos_deputes_nobg/721568_Pierre_Person.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3592, 'PA718930', 15, '/tribun/15/photos_deputes_nobg/718930_Anne-Laurence_Petel.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3593, 'PA721442', 15, '/tribun/15/photos_deputes_nobg/721442_Christelle_Petex.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3594, 'PA721182', 15, '/tribun/15/photos_deputes_nobg/721182_Frédéric_Petit.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3595, 'PA721234', 15, '/tribun/15/photos_deputes_nobg/721234_Maud_Petit.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3596, 'PA720500', 15, '/tribun/15/photos_deputes_nobg/720500_Valérie_Petit.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3597, 'PA721270', 15, '/tribun/15/photos_deputes_nobg/721270_Stéphane_Peu.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3598, 'PA718736', 15, '/tribun/15/photos_deputes_nobg/718736_Bénédicte_Peyrol.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3599, 'PA721710', 15, '/tribun/15/photos_deputes_nobg/721710_Michèle_Peyron.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3600, 'PA721372', 15, '/tribun/15/photos_deputes_nobg/721372_Damien_Pichereau.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3601, 'PA720512', 15, '/tribun/15/photos_deputes_nobg/720512_Laurent_Pietraszewski.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3602, 'PA336175', 15, '/tribun/15/photos_deputes_nobg/336175_Sylvia_Pinel.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3603, 'PA721844', 15, '/tribun/15/photos_deputes_nobg/721844_Béatrice_Piron.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3604, 'PA608172', 15, '/tribun/15/photos_deputes_nobg/608172_Christine_Pirès_Beaune.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3605, 'PA721872', 15, '/tribun/15/photos_deputes_nobg/721872_Brune_Poirson.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3606, 'PA267260', 15, '/tribun/15/photos_deputes_nobg/267260_Bérengère_Poletti.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3607, 'PA693008', 15, '/tribun/15/photos_deputes_nobg/693008_Napole_Polutele.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3608, 'PA609520', 15, '/tribun/15/photos_deputes_nobg/609520_Barbara_Pompili.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3609, 'PA2449', 15, '/tribun/15/photos_deputes_nobg/2449_Jean-Pierre_Pont.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3610, 'PA719528', 15, '/tribun/15/photos_deputes_nobg/719528_Jean-François_Portarrieu.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3611, 'PA719020', 15, '/tribun/15/photos_deputes_nobg/719020_Nathalie_Porte.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3612, 'PA607553', 15, '/tribun/15/photos_deputes_nobg/607553_Dominique_Potier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3613, 'PA720590', 15, '/tribun/15/photos_deputes_nobg/720590_Benoit_Potterie.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3614, 'PA759192', 15, '/tribun/15/photos_deputes_nobg/759192_Jean-Luc_Poudroux.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3615, 'PA720720', 15, '/tribun/15/photos_deputes_nobg/720720_Josy_Poueyto.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3616, 'PA719600', 15, '/tribun/15/photos_deputes_nobg/719600_Éric_Poulliat.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3617, 'PA721916', 15, '/tribun/15/photos_deputes_nobg/721916_Natalia_Pouzyreff.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3618, 'PA720100', 15, '/tribun/15/photos_deputes_nobg/720100_Aurélien_Pradié.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3619, 'PA722194', 15, '/tribun/15/photos_deputes_nobg/722194_Florence_Provendier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3620, 'PA719578', 15, '/tribun/15/photos_deputes_nobg/719578_Loïc_Prud_homme.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3621, 'PA608011', 15, '/tribun/15/photos_deputes_nobg/608011_Joaquim_Pueyo.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3622, 'PA720802', 15, '/tribun/15/photos_deputes_nobg/720802_Catherine_Pujol.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3623, 'PA405480', 15, '/tribun/15/photos_deputes_nobg/405480_François_Pupponi.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3624, 'PA722090', 15, '/tribun/15/photos_deputes_nobg/722090_Bénédicte_Pételle.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3625, 'PA720422', 15, '/tribun/15/photos_deputes_nobg/720422_Adrien_Quatennens.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3626, 'PA2492', 15, '/tribun/15/photos_deputes_nobg/2492_Didier_Quentin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3627, 'PA643127', 15, '/tribun/15/photos_deputes_nobg/643127_Bruno_Questel.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3628, 'PA609590', 15, '/tribun/15/photos_deputes_nobg/609590_Valérie_Rabault.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3629, 'PA718944', 15, '/tribun/15/photos_deputes_nobg/718944_Cathy_Racon-Bouzon.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3630, 'PA721286', 15, '/tribun/15/photos_deputes_nobg/721286_Alain_Ramadier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3631, 'PA721070', 15, '/tribun/15/photos_deputes_nobg/721070_Nadia_Ramassamy.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3632, 'PA720092', 15, '/tribun/15/photos_deputes_nobg/720092_Richard_Ramos.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3633, 'PA721888', 15, '/tribun/15/photos_deputes_nobg/721888_Pierre-Alain_Raphan.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3634, 'PA721062', 15, '/tribun/15/photos_deputes_nobg/721062_Jean-Hugues_Ratenon.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3635, 'PA720552', 15, '/tribun/15/photos_deputes_nobg/720552_Isabelle_Rauch.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3636, 'PA719002', 15, '/tribun/15/photos_deputes_nobg/719002_Julien_Ravier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3637, 'PA722398', 15, '/tribun/15/photos_deputes_nobg/722398_Rémy_Rebeyrotte.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3638, 'PA721678', 15, '/tribun/15/photos_deputes_nobg/721678_Robin_Reda.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3639, 'PA266776', 15, '/tribun/15/photos_deputes_nobg/266776_Frédéric_Reiss.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3640, 'PA2529', 15, '/tribun/15/photos_deputes_nobg/2529_Jean-Luc_Reitzer.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3641, 'PA721824', 15, '/tribun/15/photos_deputes_nobg/721824_Hugues_Renson.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3642, 'PA719676', 15, '/tribun/15/photos_deputes_nobg/719676_Muriel_Ressiguier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3643, 'PA721438', 15, '/tribun/15/photos_deputes_nobg/721438_Jacques_Rey.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3644, 'PA330788', 15, '/tribun/15/photos_deputes_nobg/330788_Bernard_Reynès.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3645, 'PA335758', 15, '/tribun/15/photos_deputes_nobg/335758_Franck_Riester.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3646, 'PA720900', 15, '/tribun/15/photos_deputes_nobg/720900_Cécile_Rilhac.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3647, 'PA721426', 15, '/tribun/15/photos_deputes_nobg/721426_Véronique_Riotton.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3648, 'PA720066', 15, '/tribun/15/photos_deputes_nobg/720066_Stéphanie_Rist.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3649, 'PA722252', 15, '/tribun/15/photos_deputes_nobg/722252_Marie-Pierre_Rixain.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3650, 'PA718810', 15, '/tribun/15/photos_deputes_nobg/718810_Mireille_Robert.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3651, 'PA610733', 15, '/tribun/15/photos_deputes_nobg/610733_Thierry_Robert.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3652, 'PA266808', 15, '/tribun/15/photos_deputes_nobg/266808_Vincent_Rolland.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3653, 'PA722022', 15, '/tribun/15/photos_deputes_nobg/722022_Laëtitia_Romeiro_Dias.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3654, 'PA721538', 15, '/tribun/15/photos_deputes_nobg/721538_Muriel_Roques-Etienne.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3655, 'PA721458', 15, '/tribun/15/photos_deputes_nobg/721458_Xavier_Roseren.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3656, 'PA721600', 15, '/tribun/15/photos_deputes_nobg/721600_Laurianne_Rossi.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3657, 'PA342196', 15, '/tribun/15/photos_deputes_nobg/342196_Claudia_Rouaux.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3658, 'PA343493', 15, '/tribun/15/photos_deputes_nobg/343493_Gwendal_Rouillard.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3659, 'PA718902', 15, '/tribun/15/photos_deputes_nobg/718902_Cédric_Roussel.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3660, 'PA720692', 15, '/tribun/15/photos_deputes_nobg/720692_Fabien_Roussel.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3661, 'PA721226', 15, '/tribun/15/photos_deputes_nobg/721226_Sabine_Rubin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3662, 'PA722292', 15, '/tribun/15/photos_deputes_nobg/722292_Thomas_Rudigoz.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3663, 'PA722142', 15, '/tribun/15/photos_deputes_nobg/722142_François_Ruffin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3664, 'PA721616', 15, '/tribun/15/photos_deputes_nobg/721616_Pacôme_Rupin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3665, 'PA267527', 15, '/tribun/15/photos_deputes_nobg/267527_Martial_Saddier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3666, 'PA702052', 15, '/tribun/15/photos_deputes_nobg/702052_Maina_Sage.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3667, 'PA720878', 15, '/tribun/15/photos_deputes_nobg/720878_Laurent_Saint-Martin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3668, 'PA720138', 15, '/tribun/15/photos_deputes_nobg/720138_Laetitia_Saint-Paul.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3669, 'PA721110', 15, '/tribun/15/photos_deputes_nobg/721110_Nicole_Sanquer.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3670, 'PA774960', 15, '/tribun/15/photos_deputes_nobg/774960_Isabelle_Santiago.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3671, 'PA719972', 15, '/tribun/15/photos_deputes_nobg/719972_Nathalie_Sarles.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3672, 'PA340343', 15, '/tribun/15/photos_deputes_nobg/340343_Hervé_Saulignac.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3673, 'PA722078', 15, '/tribun/15/photos_deputes_nobg/722078_Jacques_Savatier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3674, 'PA748954', 15, '/tribun/15/photos_deputes_nobg/748954_Antoine_Savignat.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3675, 'PA721314', 15, '/tribun/15/photos_deputes_nobg/721314_Raphaël_Schellenberger.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3676, 'PA720780', 15, '/tribun/15/photos_deputes_nobg/720780_Jean-Bernard_Sempastous.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3677, 'PA267204', 15, '/tribun/15/photos_deputes_nobg/267204_Jean-Marie_Sermier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3678, 'PA722308', 15, '/tribun/15/photos_deputes_nobg/722308_Nathalie_Serre.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3679, 'PA720960', 15, '/tribun/15/photos_deputes_nobg/720960_Olivier_Serva.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3680, 'PA610667', 15, '/tribun/15/photos_deputes_nobg/610667_Gabriel_Serville.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3681, 'PA721768', 15, '/tribun/15/photos_deputes_nobg/721768_Marie_Silin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3682, 'PA719592', 15, '/tribun/15/photos_deputes_nobg/719592_Benoit_Simian.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3683, 'PA720488', 15, '/tribun/15/photos_deputes_nobg/720488_Valérie_Six.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3684, 'PA346876', 15, '/tribun/15/photos_deputes_nobg/346876_Thierry_Solère.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3685, 'PA719420', 15, '/tribun/15/photos_deputes_nobg/719420_Denis_Sommer.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3686, 'PA721174', 15, '/tribun/15/photos_deputes_nobg/721174_Joachim_Son-Forget.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3687, 'PA720190', 15, '/tribun/15/photos_deputes_nobg/720190_Bertrand_Sorre.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3688, 'PA334654', 15, '/tribun/15/photos_deputes_nobg/334654_Éric_Straumann.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3689, 'PA720754', 15, '/tribun/15/photos_deputes_nobg/720754_Bruno_Studer.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3690, 'PA722118', 15, '/tribun/15/photos_deputes_nobg/722118_Sira_Sylla.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3691, 'PA267794', 15, '/tribun/15/photos_deputes_nobg/267794_Michèle_Tabarot.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3692, 'PA720952', 15, '/tribun/15/photos_deputes_nobg/720952_Aurélien_Taché.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3693, 'PA719350', 15, '/tribun/15/photos_deputes_nobg/719350_Marie_Tamarelle-Verhaeghe.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3694, 'PA721690', 15, '/tribun/15/photos_deputes_nobg/721690_Buon_Tan.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3695, 'PA719550', 15, '/tribun/15/photos_deputes_nobg/719550_Liliana_Tanguy.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3696, 'PA722086', 15, '/tribun/15/photos_deputes_nobg/722086_Adrien_Taquet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3697, 'PA2792', 15, '/tribun/15/photos_deputes_nobg/2792_Jean-Charles_Taugourdeau.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3698, 'PA718860', 15, '/tribun/15/photos_deputes_nobg/718860_Bénédicte_Taurine.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3699, 'PA2796', 15, '/tribun/15/photos_deputes_nobg/2796_Guy_Teissier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3700, 'PA720246', 15, '/tribun/15/photos_deputes_nobg/720246_Sylvain_Templier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3701, 'PA721584', 15, '/tribun/15/photos_deputes_nobg/721584_Jean_Terlier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3702, 'PA720854', 15, '/tribun/15/photos_deputes_nobg/720854_Stéphane_Testé.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3703, 'PA720672', 15, '/tribun/15/photos_deputes_nobg/720672_Robert_Therry.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3704, 'PA720568', 15, '/tribun/15/photos_deputes_nobg/720568_Agnès_Thill.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3705, 'PA719822', 15, '/tribun/15/photos_deputes_nobg/719822_Sabine_Thillaye.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3706, 'PA722336', 15, '/tribun/15/photos_deputes_nobg/722336_Vincent_Thiébaut.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3707, 'PA643089', 15, '/tribun/15/photos_deputes_nobg/643089_Jean-Louis_Thiériot.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3708, 'PA720830', 15, '/tribun/15/photos_deputes_nobg/720830_Valérie_Thomas.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3709, 'PA719302', 15, '/tribun/15/photos_deputes_nobg/719302_Alice_Thourot.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3710, 'PA720014', 15, '/tribun/15/photos_deputes_nobg/720014_Huguette_Tiegna.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3711, 'PA608741', 15, '/tribun/15/photos_deputes_nobg/608741_Sylvie_Tolmont.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3712, 'PA334768', 15, '/tribun/15/photos_deputes_nobg/334768_Jean-Louis_Touraine.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3713, 'PA2828', 15, '/tribun/15/photos_deputes_nobg/2828_Alain_Tourret.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3714, 'PA719540', 15, '/tribun/15/photos_deputes_nobg/719540_Élisabeth_Toutut-Picard.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3715, 'PA718780', 15, '/tribun/15/photos_deputes_nobg/718780_Laurence_Trastour-Isnart.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3716, 'PA607395', 15, '/tribun/15/photos_deputes_nobg/607395_Stéphane_Travert.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3717, 'PA720394', 15, '/tribun/15/photos_deputes_nobg/720394_Nicole_Trisse.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3718, 'PA718682', 15, '/tribun/15/photos_deputes_nobg/718682_Stéphane_Trompille.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3719, 'PA719092', 15, '/tribun/15/photos_deputes_nobg/719092_Frédérique_Tuffnell.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3720, 'PA722162', 15, '/tribun/15/photos_deputes_nobg/722162_Nicolas_Turquois.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3721, 'PA608695', 15, '/tribun/15/photos_deputes_nobg/608695_Cécile_Untermaier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3722, 'PA643145', 15, '/tribun/15/photos_deputes_nobg/643145_Hélène_Vainqueur-Christophe.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3723, 'PA643134', 15, '/tribun/15/photos_deputes_nobg/643134_Isabelle_Valentin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3724, 'PA718768', 15, '/tribun/15/photos_deputes_nobg/718768_Alexandra_Valetta_Ardisson.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3725, 'PA719930', 15, '/tribun/15/photos_deputes_nobg/719930_Boris_Vallaud.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3726, 'PA267622', 15, '/tribun/15/photos_deputes_nobg/267622_Manuel_Valls.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3727, 'PA718728', 15, '/tribun/15/photos_deputes_nobg/718728_Laurence_Vanceunebrock.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3728, 'PA720586', 15, '/tribun/15/photos_deputes_nobg/720586_Pierre_Vatin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3729, 'PA722240', 15, '/tribun/15/photos_deputes_nobg/722240_Pierre_Venteau.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3730, 'PA267585', 15, '/tribun/15/photos_deputes_nobg/267585_Francis_Vercamer.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3731, 'PA334843', 15, '/tribun/15/photos_deputes_nobg/334843_Patrice_Verchère.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3732, 'PA721542', 15, '/tribun/15/photos_deputes_nobg/721542_Marie-Christine_Verdier-Jouclas.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3733, 'PA709315', 15, '/tribun/15/photos_deputes_nobg/709315_Arnaud_Viala.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3734, 'PA721968', 15, '/tribun/15/photos_deputes_nobg/721968_Michel_Vialay.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3735, 'PA720704', 15, '/tribun/15/photos_deputes_nobg/720704_Laurence_Vichnievsky.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3736, 'PA340357', 15, '/tribun/15/photos_deputes_nobg/340357_Michèle_Victory.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3737, 'PA722102', 15, '/tribun/15/photos_deputes_nobg/722102_Annie_Vidal.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3738, 'PA607090', 15, '/tribun/15/photos_deputes_nobg/607090_Jean-Pierre_Vigier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3739, 'PA331582', 15, '/tribun/15/photos_deputes_nobg/331582_Philippe_Vigier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3740, 'PA606639', 15, '/tribun/15/photos_deputes_nobg/606639_Patrick_Vignal.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3741, 'PA719512', 15, '/tribun/15/photos_deputes_nobg/719512_Corinne_Vignon.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3742, 'PA722260', 15, '/tribun/15/photos_deputes_nobg/722260_Cédric_Villani.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3743, 'PA421348', 15, '/tribun/15/photos_deputes_nobg/421348_André_Villiers.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3744, 'PA721474', 15, '/tribun/15/photos_deputes_nobg/721474_Stéphane_Viry.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3745, 'PA721170', 15, '/tribun/15/photos_deputes_nobg/721170_Stéphane_Vojetta.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3746, 'PA721262', 15, '/tribun/15/photos_deputes_nobg/721262_Guillaume_Vuilletet.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3747, 'PA642788', 15, '/tribun/15/photos_deputes_nobg/642788_Olivier_Véran.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3748, 'PA2952', 15, '/tribun/15/photos_deputes_nobg/2952_Jean-Luc_Warsmann.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3749, 'PA720746', 15, '/tribun/15/photos_deputes_nobg/720746_Sylvain_Waserman.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3750, 'PA2960', 15, '/tribun/15/photos_deputes_nobg/2960_Éric_Woerth.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3751, 'PA722268', 15, '/tribun/15/photos_deputes_nobg/722268_Martine_Wonner.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3752, 'PA722110', 15, '/tribun/15/photos_deputes_nobg/722110_Hubert_Wulfranc.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3753, 'PA720318', 15, '/tribun/15/photos_deputes_nobg/720318_Hélène_Zannier.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3754, 'PA721864', 15, '/tribun/15/photos_deputes_nobg/721864_Souad_Zitouni.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3755, 'PA718962', 15, '/tribun/15/photos_deputes_nobg/718962_Jean-Marc_Zulesi.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3756, 'PA267330', 15, '/tribun/15/photos_deputes_nobg/267330_Michel_Zumkeller.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3757, 'PA942', 15, '/tribun/15/photos_deputes_nobg/942_Charles_de_Courson.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3758, 'PA719194', 15, '/tribun/15/photos_deputes_nobg/719194_Yolaine_de_Courson.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3759, 'PA267735', 15, '/tribun/15/photos_deputes_nobg/267735_Claude_de_Ganay.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3760, 'PA331567', 15, '/tribun/15/photos_deputes_nobg/331567_Laure_de_La_Raudière.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3761, 'PA719310', 15, '/tribun/15/photos_deputes_nobg/719310_Célia_de_Lavergne.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3762, 'PA721670', 15, '/tribun/15/photos_deputes_nobg/721670_Amélie_de_Montchalin.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3763, 'PA332747', 15, '/tribun/15/photos_deputes_nobg/332747_François_de_Rugy.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3764, 'PA717151', 15, '/tribun/15/photos_deputes_nobg/717151_Marielle_de_Sarnez.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3765, 'PA721924', 15, '/tribun/15/photos_deputes_nobg/721924_Michèle_de_Vaucouleurs.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;
+INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (3766, 'PA1012', 15, '/tribun/15/photos_deputes_nobg/1012_Charles_de_la_Verpillière.png', '2026-12-26 15:06:50.226') ON CONFLICT (id) DO UPDATE SET
+  acteur_uid = EXCLUDED.acteur_uid,
+  legislature = EXCLUDED.legislature,
+  photo_path = EXCLUDED.photo_path;

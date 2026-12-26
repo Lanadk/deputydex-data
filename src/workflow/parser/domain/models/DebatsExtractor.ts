@@ -104,6 +104,8 @@ export class DebatsExtractor implements IExtractor {
     private interventions: DebatIntervention[] = [];
     private orateurs: DebatInterventionOrateur[] = [];
     private errors: Array<{ file: string; error: string }> = [];
+    /** `id_syceron` des paragraphes du compte rendu en cours. */
+    private readonly paragraphesVus = new Set<string>();
 
     constructor(private readonly legislatureSnapshot: number) {
     }
@@ -144,6 +146,10 @@ export class DebatsExtractor implements IExtractor {
         const cr = data?.compteRendu;
         const uid = texteOuNull(cr?.uid);
         if (!uid) throw new Error('Missing compteRendu uid');
+        // Congrès (archive 15e) : pas une séance de l'Assemblée, et ses `id_syceron`
+        // reprennent ceux de comptes rendus de l'Assemblée.
+        if (uid.startsWith('CRSJ')) return;
+        this.paragraphesVus.clear();
         const meta = cr.metadonnees ?? {};
 
         const crObj = {
@@ -208,7 +214,10 @@ export class DebatsExtractor implements IExtractor {
 
     private ajouterIntervention(crUid: string, p: any, pointId: string | null): void {
         const id = texteOuNull(p['@id_syceron']);
-        if (!id) return;
+        // La 15e donne à la signature de fin de compte rendu l'identifiant de
+        // « La séance est levée » : le premier paragraphe est gardé.
+        if (!id || this.paragraphesVus.has(id)) return;
+        this.paragraphesVus.add(id);
         const orateurs = enfants(p.orateurs?.orateur);
 
         const obj = {
