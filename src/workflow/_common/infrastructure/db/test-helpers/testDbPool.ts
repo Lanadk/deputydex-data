@@ -1,4 +1,4 @@
-import { Pool } from 'pg';
+import { Pool, PoolConfig } from 'pg';
 import { config } from 'dotenv';
 import { existsSync } from 'fs';
 import { resolve } from 'path';
@@ -25,13 +25,14 @@ function requireEnv(name: string): string {
     return value;
 }
 
-export function createTestPool(): Pool {
+export function createTestPool(overrides: PoolConfig = {}): Pool {
     return new Pool({
         host: requireEnv('DB_HOST'),
         port: Number(requireEnv('DB_PORT')),
         database: requireEnv('DB_NAME'),
         user: requireEnv('DB_USER_WRITER'),
         password: requireEnv('DB_PASSWORD_WRITER'),
+        ...overrides,
     });
 }
 
