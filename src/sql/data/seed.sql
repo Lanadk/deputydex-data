@@ -9,6 +9,7 @@ CREATE EXTENSION IF NOT EXISTS unaccent;
 
 INSERT INTO param_legislatures (number, start_date, end_date)
 VALUES
+    (15, '2017-06-21', '2022-06-21'),
     (16, '2022-06-28', '2024-06-09'),
     (17, '2024-07-18', NULL)
 ON CONFLICT (number) DO NOTHING;
@@ -41,6 +42,27 @@ VALUES
     ('questions_ecrites', 'Questions écrites'),
     ('debats', 'Comptes rendus intégraux des séances publiques (Syceron)')
 ON CONFLICT (code) DO NOTHING;
+
+-- ============================================
+-- SOURCES DE DONNÉES - Législature 15
+-- Voir src/workflow/LEGISLATURE-15.md avant d'ajouter un domaine.
+-- ============================================
+
+INSERT INTO param_data_sources (domain_id, legislature_id, download_url, file_name)
+VALUES
+    (
+        (SELECT id FROM ref_data_domains WHERE code = 'acteurs'),
+        (SELECT id FROM param_legislatures WHERE number = 15),
+        'https://data.assemblee-nationale.fr/static/openData/repository/15/amo/deputes_senateurs_ministres_legislature/AMO20_dep_sen_min_tous_mandats_et_organes_XV.json.zip',
+        'AMO20_dep_sen_min_tous_mandats_et_organes_XV.json.zip'
+    ),
+    (
+        (SELECT id FROM ref_data_domains WHERE code = 'scrutins'),
+        (SELECT id FROM param_legislatures WHERE number = 15),
+        'https://data.assemblee-nationale.fr/static/openData/repository/15/loi/scrutins/Scrutins_XV.json.zip',
+        'Scrutins_XV.json.zip'
+    )
+ON CONFLICT DO NOTHING;
 
 -- ============================================
 -- SOURCES DE DONNÉES - Législature 16
