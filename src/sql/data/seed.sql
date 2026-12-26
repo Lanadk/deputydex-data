@@ -53,8 +53,8 @@ VALUES
     (
         (SELECT id FROM ref_data_domains WHERE code = 'acteurs'),
         (SELECT id FROM param_legislatures WHERE number = 15),
-        'https://data.assemblee-nationale.fr/static/openData/repository/15/amo/deputes_senateurs_ministres_legislature/AMO20_dep_sen_min_tous_mandats_et_organes_XV.json.zip',
-        'AMO20_dep_sen_min_tous_mandats_et_organes_XV.json.zip'
+        'https://data.assemblee-nationale.fr/static/openData/repository/17/amo/tous_acteurs_mandats_organes_xi_legislature/AMO30_tous_acteurs_tous_mandats_tous_organes_historique.json.zip',
+        'AMO30_tous_acteurs_tous_mandats_tous_organes_historique.json.zip'
     ),
     (
         (SELECT id FROM ref_data_domains WHERE code = 'scrutins'),

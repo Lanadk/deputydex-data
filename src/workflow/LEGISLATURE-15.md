@@ -157,3 +157,18 @@ lignes de la législature courante absentes de l'import.
 5. Régler le point « Ne pas fusionner en l'état ».
 6. Production : relancer le seed (idempotent, vérifié sur la base d'essai), puis un `init` ou
    `update` complet.
+
+## Acteurs : archive historique AMO30
+
+Le jeu `AMO20` de la 15e n'a ni les Premiers ministres ni le Bureau de l'Assemblée. La source est
+l'archive historique `AMO30` (dépôt 17 de l'AN), qui contient tous les mandats depuis la 11e
+législature. À la lecture, seul ce qui chevauche la période de la 15e est gardé
+(`periodesArchivesHistoriques`, dans `parser/job/const.ts`).
+
+Importer les acteurs **et** les mandats (`importActeurs.ts` puis `importMandats.ts`), puis relancer
+référentiels, enrichissement et agrégats.
+
+## Photos
+
+`workflow/photos/trtPhotosDeputes.ts --legislature=15 --front=<dépôt du front>` (usage en tête du
+fichier). Les députés sans image officielle (erreur 404) restent sans photo.

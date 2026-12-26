@@ -13,7 +13,7 @@ import {
     scrutinsSourceDirectoryName,
     amendementsSourceDirectoryName, dossiersSourceDirectoryName, documentsSourceDirectoryName,
     reunionsSourceDirectoryName, questionsSourceDirectoryNames, debatsSourceDirectoryName,
-    parseFlushEveryFiles, debatsFlushEveryFiles
+    parseFlushEveryFiles, debatsFlushEveryFiles, periodesArchivesHistoriques
 } from "../const";
 import {ReunionsExtractor} from "../../domain/models/ReunionsExtractor";
 import {QuestionsExtractor} from "../../domain/models/QuestionsExtractor";
@@ -69,8 +69,8 @@ export class ParserJobFactory {
     // ==============================================================================
     private static createExtractor(domain: ParserDomain, legislatureSnapshot: number): IExtractor {
         switch (domain) {
-            case 'acteurs':  return new ActeursExtractor(legislatureSnapshot);
-            case 'organes':  return new OrganesExtractor(legislatureSnapshot);
+            case 'acteurs':  return new ActeursExtractor(legislatureSnapshot, periodesArchivesHistoriques[legislatureSnapshot]);
+            case 'organes':  return new OrganesExtractor(legislatureSnapshot, periodesArchivesHistoriques[legislatureSnapshot]);
             case 'scrutins': return new ScrutinsExtractor(legislatureSnapshot);
             case "amendements": return new AmendementExtractor(legislatureSnapshot);
             case "dossiers_legislatifs": return new DossiersParlementairesExtractor(legislatureSnapshot);
