@@ -1,3 +1,4 @@
+-- OK VALIDE (2026-12-26, fixtures + invariants + recoupement AN, voir aggregat/VALIDATION.md)
 -- ============================================================
 -- VIEW : agg_assemblee_questions_themes
 -- ============================================================
@@ -19,6 +20,7 @@
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_assemblee_questions_themes AS
 SELECT
     q.legislature_snapshot  AS legislature,
+    -- [etape:compte-par-theme]
     btrim(q.rubrique)       AS theme,
     COUNT(*)::int           AS nb_questions,
     COUNT(*) FILTER (WHERE q.type_question = 'QG')::int   AS nb_qg,
@@ -28,8 +30,11 @@ SELECT
         PARTITION BY q.legislature_snapshot
         ORDER BY COUNT(*) DESC, btrim(q.rubrique)
     ))::int                 AS rang
+    -- [/etape:compte-par-theme]
 FROM questions q
+-- [etape:questions-avec-rubrique]
 WHERE btrim(q.rubrique) <> ''
+-- [/etape:questions-avec-rubrique]
 GROUP BY 1, 2;
 
 CREATE UNIQUE INDEX IF NOT EXISTS agg_assemblee_questions_themes_uq ON agg_assemblee_questions_themes (legislature, theme);

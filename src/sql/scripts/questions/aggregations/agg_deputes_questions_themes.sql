@@ -1,3 +1,4 @@
+-- OK VALIDE (2026-12-26, fixtures + invariants + recoupement AN, voir aggregat/VALIDATION.md)
 -- ============================================================
 -- VIEW : agg_deputes_questions_themes
 -- ============================================================
