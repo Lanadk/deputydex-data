@@ -255,6 +255,23 @@ describe('ReunionsExtractor', () => {
             ]);
     });
 
+    it('lit `demandeurs` (législature 15), liste comprise : le premier demandeur', async () => {
+        const reunion = {
+            reunion: {
+                '@xsi:type': 'reunionInitParlementaire_type',
+                uid: 'RU_L15',
+                timeStampDebut: '2017-06-28T10:30:00.000+02:00',
+                typeReunion: 'DEP',
+                organeReuniRef: null,
+                demandeurs: { acteur: [{ acteurRef: 'PA722046' }, { acteurRef: 'PA267285' }] },
+            },
+        };
+        const extractor = await extract(reunion);
+
+        expect(extractor.getErrors()).toEqual([]);
+        expect(extractor.getTables().reunions[0].demandeur_acteur_uid).toBe('PA722046');
+    });
+
     it('consigne une erreur pour une réunion sans organe ni demandeur', async () => {
         const orpheline = { reunion: { ...SEANCE.reunion, organeReuniRef: null } };
         const extractor = await extract(orpheline);

@@ -85,6 +85,18 @@ VALUES
         (SELECT id FROM param_legislatures WHERE number = 15),
         'https://data.assemblee-nationale.fr/static/openData/repository/15/questions/questions_ecrites/Questions_ecrites_XV.json.zip',
         'Questions_ecrites_XV.json.zip'
+    ),
+    (
+        (SELECT id FROM ref_data_domains WHERE code = 'reunions'),
+        (SELECT id FROM param_legislatures WHERE number = 15),
+        'https://data.assemblee-nationale.fr/static/openData/repository/15/vp/reunions/Agenda_XV.json.zip',
+        'Agenda_XV.json.zip'
+    ),
+    (
+        (SELECT id FROM ref_data_domains WHERE code = 'debats'),
+        (SELECT id FROM param_legislatures WHERE number = 15),
+        'https://data.assemblee-nationale.fr/static/openData/repository/15/vp/syceronbrut/syseron.xml.zip',
+        'syseron.xml.zip'
     )
 ON CONFLICT DO NOTHING;
 

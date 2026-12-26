@@ -25,9 +25,9 @@ législature n'ait pas un domaine.
 | scrutins | oui | oui | oui | oui | oui |
 | amendements | non | non | non | non | non |
 | dossiers_legislatifs (et documents) | oui | oui | oui | oui | oui |
-| reunions | non | non | non | non | non |
+| reunions | oui | oui | oui | oui | oui |
 | questions (3 jeux) | oui | oui | oui | oui | oui |
-| debats | non | non | non | non | non |
+| debats | oui | oui | oui | oui | oui |
 
 Référentiels, enrichissement et agrégats : **pas encore lancés**. Front : **pas encore testé**.
 
@@ -68,6 +68,21 @@ Base neuve contenant les 15e, 16e et 17e :
 - Les dates de la 15e sont en `JJ/MM/AAAA` : `toDateOrNull` les convertit.
 - Aucune question de la 15e n'a de `ministere_uid` ni de `date_jo` d'attribution : la source ne donne
   que le libellé abrégé. L'agrégat par ministère regroupe par libellé, il n'est pas touché.
+
+## Réunions
+
+- 55 132 réunions pour 55 283 fichiers : 151 sans organe ni demandeur sont écartées.
+- La 15e écrit `demandeurs` (parfois une liste) là où la 16e écrit `demandeur` : le parseur lit les deux
+  et garde le premier.
+
+## Débats
+
+- 1560 comptes rendus. Les 2 comptes rendus du Congrès (`CRSJ…`) sont écartés : pas des séances de
+  l'Assemblée, identifiants en collision, et aucun en 16e ni 17e.
+- La signature de fin de compte rendu reprend l'identifiant de la dernière phrase : premier paragraphe gardé.
+- Seuls 326 comptes rendus (à partir de fin 2020) portent une référence de séance.
+- 23 orateurs (ministres non députés, environ 20 000 interventions) n'ont pas de fiche dans l'archive
+  acteurs de la 15e : le libellé de l'orateur est présent, pas le lien vers l'acteur.
 
 ## Sources restantes
 

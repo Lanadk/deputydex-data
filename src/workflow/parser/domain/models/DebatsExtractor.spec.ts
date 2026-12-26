@@ -191,6 +191,23 @@ describe('DebatsExtractor', () => {
         expect(extractor.getErrors()).toEqual([expect.objectContaining({ error: 'Missing compteRendu uid' })]);
     });
 
+    it('ignore un compte rendu du Congrès (législature 15)', async () => {
+        const congres = COMPTE_RENDU.replace('CRSANR5L17S2024D1N001', 'CRSJOCGR5L15S2017E1N001');
+        const extractor = await extract(congres);
+
+        expect(extractor.getErrors()).toEqual([]);
+        expect(Object.values(extractor.getTables()).every((t) => t.length === 0)).toBe(true);
+    });
+
+    it('garde le premier paragraphe quand un identifiant est répété dans un compte rendu', async () => {
+        const signature = COMPTE_RENDU.replace('</finSeance>',
+            '<paragraphe ordre_absolu_seance="100" id_syceron="3509301"><orateurs/><texte>Signature</texte></paragraphe></finSeance>');
+        const extractor = await extract(signature);
+        const repetes = extractor.getTables().debatsInterventions.filter((i) => i.id === '3509301');
+
+        expect(repetes.map((i) => i.texte)).toEqual(['(La séance est levée à dix-neuf heures.)']);
+    });
+
     it('clearTables vide toutes les tables', async () => {
         const extractor = await extract(COMPTE_RENDU);
         extractor.clearTables();
