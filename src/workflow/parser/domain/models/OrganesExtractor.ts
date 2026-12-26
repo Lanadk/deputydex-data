@@ -4,7 +4,7 @@ import {Organe} from "./entities/Organe.entity";
 import {IExtractor} from "../../infrastructure/IExtractor";
 import {computeRowHash} from "../../../../utils/hash";
 import {extractNilableValue, toIntOrNull} from "../../infrastructure/impl/xml-nil.utils";
-import {chevauche, PeriodeArchive} from "./periodeArchive";
+import {ArchivePeriod, overlaps} from "./archivePeriod";
 
 /**
  * Extrait les organes (fichiers `acteurs/json/organe/*.json` du jeu AMO) :
@@ -15,7 +15,7 @@ export class OrganesExtractor implements IExtractor {
     private organes: Organe[] = [];
     private errors: Array<{ file: string; error: string }> = [];
 
-    constructor(private readonly legislatureSnapshot: number, private readonly periode?: PeriodeArchive) {
+    constructor(private readonly legislatureSnapshot: number, private readonly period?: ArchivePeriod) {
     }
 
     async processFile(filePath: string): Promise<void> {
@@ -49,7 +49,7 @@ export class OrganesExtractor implements IExtractor {
         const codeType = extractNilableValue(organe.codeType);
         if (!codeType) throw new Error(`Missing codeType for ${uid}`);
 
-        if (this.periode && !chevauche(this.periode,
+        if (this.period && !overlaps(this.period,
             extractNilableValue(organe.viMoDe?.dateDebut), extractNilableValue(organe.viMoDe?.dateFin))) return;
 
         const organeObj = {

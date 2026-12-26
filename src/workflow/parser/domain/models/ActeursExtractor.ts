@@ -11,7 +11,7 @@ import {Mandat, MandatSuppleant} from "./entities/Mandat.entity";
 import {IExtractor} from "../../infrastructure/IExtractor";
 import {computeRowHash} from "../../../../utils/hash";
 import {extractNilableValue} from "../../infrastructure/impl/xml-nil.utils";
-import {chevauche, PeriodeArchive} from "./periodeArchive";
+import {ArchivePeriod, overlaps} from "./archivePeriod";
 
 
 export class ActeursExtractor implements IExtractor {
@@ -28,7 +28,7 @@ export class ActeursExtractor implements IExtractor {
     private mandatsSuppleants: MandatSuppleant[] = [];
     private errors: Array<{ file: string; error: string }> = [];
 
-    constructor(private readonly legislatureSnapshot: number, private readonly periode?: PeriodeArchive) {
+    constructor(private readonly legislatureSnapshot: number, private readonly period?: ArchivePeriod) {
     }
 
     async processFile(filePath: string): Promise<void> {
@@ -82,10 +82,10 @@ export class ActeursExtractor implements IExtractor {
         const uid = typeof acteur.uid === 'string' ? acteur.uid : acteur.uid['#text'];
 
         let mandats: any[] = [acteur.mandats?.mandat ?? []].flat().filter(Boolean);
-        if (this.periode) {
-            const periode = this.periode;
+        if (this.period) {
+            const period = this.period;
             mandats = mandats.filter((m) =>
-                chevauche(periode, extractNilableValue(m.dateDebut), extractNilableValue(m.dateFin)));
+                overlaps(period, extractNilableValue(m.dateDebut), extractNilableValue(m.dateFin)));
             // Personne sans aucun mandat sur la période : hors du périmètre.
             if (mandats.length === 0) return;
         }

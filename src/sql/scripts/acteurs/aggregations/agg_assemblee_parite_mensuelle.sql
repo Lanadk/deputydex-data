@@ -16,51 +16,51 @@
 -- ============================================================
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_assemblee_parite_mensuelle AS
-WITH periodes AS (
+WITH periods AS (
     SELECT pl.number AS legislature,
-           pl.start_date AS debut,
+           pl.start_date,
            pcl.number IS NULL AS terminee,
-           CASE WHEN pcl.number IS NULL THEN pl.end_date ELSE CURRENT_DATE END AS fin
+           CASE WHEN pcl.number IS NULL THEN pl.end_date ELSE CURRENT_DATE END AS end_date
     FROM param_legislatures pl
              LEFT JOIN param_current_legislatures pcl ON pcl.number = pl.number
 ),
-jours AS (
-    SELECT p.legislature, p.terminee, j::date AS jour
-    FROM periodes p
-             CROSS JOIN LATERAL generate_series(p.debut, p.fin, interval '1 day') AS j
+days AS (
+    SELECT p.legislature, p.terminee, d::date AS day
+    FROM periods p
+             CROSS JOIN LATERAL generate_series(p.start_date, p.end_date, interval '1 day') AS d
 ),
-par_jour AS (
-    SELECT j.legislature,
-           j.terminee,
-           j.jour,
+per_day AS (
+    SELECT d.legislature,
+           d.terminee,
+           d.day,
            COUNT(DISTINCT m.acteur_uid)::int                                      AS nb_deputes,
            COUNT(DISTINCT m.acteur_uid) FILTER (WHERE a.civilite = 'Mme')::int    AS nb_femmes
-    FROM jours j
-             JOIN mandats m ON m.legislature = j.legislature
+    FROM days d
+             JOIN mandats m ON m.legislature = d.legislature
                  AND m.type_organe = 'ASSEMBLEE'
-                 AND COALESCE(m.mandature_date_prise_fonction, m.date_debut) <= j.jour
-                 AND (m.date_fin IS NULL OR m.date_fin >= j.jour)
+                 AND COALESCE(m.mandature_date_prise_fonction, m.date_debut) <= d.day
+                 AND (m.date_fin IS NULL OR m.date_fin >= d.day)
              JOIN acteurs a ON a.uid = m.acteur_uid
-    GROUP BY j.legislature, j.terminee, j.jour
+    GROUP BY d.legislature, d.terminee, d.day
 ),
-bornes AS (
+bounds AS (
     SELECT legislature,
-           MIN(jour) AS premier,
-           MAX(jour) AS dernier,
+           MIN(day) AS first_day,
+           MAX(day) AS last_day,
            ROUND(100.0 * SUM(nb_femmes) / SUM(nb_deputes), 1) AS pct_femmes_moyen
-    FROM par_jour
+    FROM per_day
     GROUP BY legislature
 )
 SELECT p.legislature,
-       p.jour                                             AS date_point,
+       p.day                                              AS date_point,
        p.nb_deputes,
        p.nb_femmes,
        ROUND(100.0 * p.nb_femmes / p.nb_deputes, 1)       AS pct_femmes,
        b.pct_femmes_moyen,
        p.terminee
-FROM par_jour p
-         JOIN bornes b ON b.legislature = p.legislature
-WHERE p.jour IN (b.premier, b.dernier)
-   OR EXTRACT(DAY FROM p.jour) = 1;
+FROM per_day p
+         JOIN bounds b ON b.legislature = p.legislature
+WHERE p.day IN (b.first_day, b.last_day)
+   OR EXTRACT(DAY FROM p.day) = 1;
 
 CREATE UNIQUE INDEX IF NOT EXISTS agg_assemblee_parite_mensuelle_uq ON agg_assemblee_parite_mensuelle (legislature, date_point);
