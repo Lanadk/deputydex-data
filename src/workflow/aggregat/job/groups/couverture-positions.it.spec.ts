@@ -52,7 +52,7 @@ describe('agg_groupes_stats_couverture_scrutins et _votes_positions_politiques (
     };
 
     const scrutin = (uid: string, date: string, type: string) =>
-        pool.query(`INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, row_hash, legislature_snapshot) VALUES ($1, $2, $3, $4, $5)`,
+        pool.query(`INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, row_hash, legislature_snapshot, legislature) VALUES ($1, $2, $3, $4, $5, $5::int)`,
             [uid, date, type, h(uid), LEG]);
 
     // Groupe listé dans le décompte du scrutin (sans incidence sur la couverture).

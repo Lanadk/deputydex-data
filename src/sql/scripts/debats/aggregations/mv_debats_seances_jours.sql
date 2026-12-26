@@ -13,14 +13,14 @@
 -- prouve que la séance s'est tenue.
 --
 -- Colonnes :
---   - legislature    : législature de l'archive (legislature_snapshot)
+--   - legislature    : debats_comptes_rendus.legislature
 --   - jour           : date de la séance (heure de Paris)
 --   - comptes_rendus : nombre de séances ce jour-là (1 à 3)
 -- ============================================================
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS mv_debats_seances_jours AS
 SELECT
-    c.legislature_snapshot                            AS legislature,
+    c.legislature                            AS legislature,
     (c.date_seance AT TIME ZONE 'Europe/Paris')::date  AS jour,
     COUNT(*)::int                                     AS comptes_rendus
 FROM debats_comptes_rendus c

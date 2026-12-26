@@ -6,7 +6,7 @@
 -- sont posés en séance : leur réponse n'est pas un délai à mesurer.
 --
 -- Colonnes :
---   - legislature        : législature de l'archive (legislature_snapshot)
+--   - legislature        : questions.legislature
 --   - date_reference     : dernière date connue des questions de la
 --     législature (dépôt ou réponse) ; les attentes se mesurent à cette
 --     date, pas au jour du calcul
@@ -25,7 +25,7 @@
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_assemblee_questions_reponses AS
 -- [etape:date-de-reference]
 WITH reference AS (
-    SELECT legislature_snapshot AS legislature,
+    SELECT legislature,
            GREATEST(MAX(date_question), MAX(date_reponse)) AS date_reference
     FROM questions
     GROUP BY 1
@@ -56,7 +56,7 @@ SELECT
     (COUNT(*) FILTER (WHERE q.date_reponse >  q.date_question + INTERVAL '12 months'))::int AS nb_delai_plus
     -- [/etape:delais-de-reponse]
 FROM questions q
-JOIN reference r ON r.legislature = q.legislature_snapshot
+JOIN reference r ON r.legislature = q.legislature
 WHERE q.type_question = 'QE'
 GROUP BY 1, 2;
 

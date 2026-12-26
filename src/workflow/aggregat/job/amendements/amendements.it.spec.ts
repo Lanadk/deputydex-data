@@ -27,8 +27,8 @@ describe('vues des amendements (integration)', () => {
     const amendement = (n: number, type: string, acteur: string | null, sort: string | null, etat: string) =>
         pool.query(
             `INSERT INTO amendements (uid, type_auteur, acteur_uid, groupe_politique_ref, sort, etat_libelle,
-                                      date_depot, row_hash, legislature_snapshot)
-             VALUES ($1, $2, $3, $4, $5, $6, '2025-03-01', $7, $8)`,
+                                      date_depot, row_hash, legislature_snapshot, legislature)
+             VALUES ($1, $2, $3, $4, $5, $6, '2025-03-01', $7, $8, $8::int)`,
             [`AM_IT_${n}`, type, acteur, acteur ? G1 : null, sort, etat, `it-am-${n}`, LEG]);
 
     beforeAll(async () => {

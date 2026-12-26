@@ -88,7 +88,7 @@ WITH thresholds AS (
      -- ---------- Positions majoritaires des groupes ----------
      positions AS (
          SELECT s.uid                  AS scrutin_uid,
-                s.legislature_snapshot AS legislature,
+                s.legislature::int AS legislature,
                 s.date_scrutin         AS day,
                 g.code,
                 s.titre,
@@ -269,7 +269,7 @@ WITH thresholds AS (
          FROM amendements a
                   JOIN membres m
                        ON m.acteur_uid = a.acteur_uid
-                           AND m.legislature = a.legislature_snapshot
+                           AND m.legislature = a.legislature::int
                            AND m.date_debut <= a.date_depot
                            AND (m.date_fin IS NULL OR m.date_fin >= a.date_depot)
          WHERE a.type_auteur IN ('Député', 'Rapporteur')
@@ -279,6 +279,7 @@ WITH thresholds AS (
          -- Un texte ne compte qu'une fois par groupe, à sa promulgation.
          SELECT m.code, 'lawmaker', MIN(law.date_acte)::date, MIN(m.legislature), i.dossier_uid
          FROM dossier_initiateur i
+                  JOIN dossier_parlementaire d ON d.uid = i.dossier_uid
                   JOIN acte_legislatif law
                        ON law.dossier_uid = i.dossier_uid AND law.code_acte = 'PROM-PUB'
                   JOIN LATERAL (SELECT MIN(al.date_acte)::date AS day
@@ -286,7 +287,7 @@ WITH thresholds AS (
                                 WHERE al.dossier_uid = i.dossier_uid) tabled ON TRUE
                   JOIN membres m
                        ON m.acteur_uid = i.acteur_uid
-                           AND m.legislature = i.legislature_snapshot
+                           AND m.legislature = d.legislature
                            AND m.date_debut <= tabled.day
                            AND (m.date_fin IS NULL OR m.date_fin >= tabled.day)
          WHERE law.date_acte IS NOT NULL

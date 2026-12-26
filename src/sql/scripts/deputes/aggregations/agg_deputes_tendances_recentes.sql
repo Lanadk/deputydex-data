@@ -25,7 +25,7 @@
 -- par le front (règle métier dans le use-case).
 --
 -- Colonnes :
---   - legislature          : législature (legislature_snapshot)
+--   - legislature          : législature (scrutins.legislature)
 --   - depute_uid           : identifiant du député (acteur)
 --   - periode_debut        : premier jour de la fenêtre
 --   - periode_fin          : date du dernier scrutin de la législature
@@ -38,18 +38,18 @@
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_deputes_tendances_recentes AS
 WITH periodes AS (
     SELECT
-        s.legislature_snapshot                    AS legislature,
+        s.legislature::int                    AS legislature,
         (MAX(s.date_scrutin) - INTERVAL '29 days')::date AS periode_debut,
         MAX(s.date_scrutin)                       AS periode_fin
     FROM scrutins s
     WHERE s.date_scrutin IS NOT NULL
-    GROUP BY s.legislature_snapshot
+    GROUP BY s.legislature::int
 ),
      scrutins_periode AS (
          SELECT s.uid, p.legislature
          FROM scrutins s
                   JOIN periodes p
-                       ON p.legislature = s.legislature_snapshot
+                       ON p.legislature = s.legislature::int
                            AND s.date_scrutin BETWEEN p.periode_debut AND p.periode_fin
      ),
      nb_scrutins AS (
@@ -79,7 +79,7 @@ WITH periodes AS (
              COUNT(*)::int      AS amendements_deposes
          FROM amendements a
                   JOIN periodes p
-                       ON p.legislature = a.legislature_snapshot
+                       ON p.legislature = a.legislature::int
                            AND a.date_depot BETWEEN p.periode_debut AND p.periode_fin
          WHERE a.acteur_uid IS NOT NULL
          GROUP BY p.legislature, a.acteur_uid

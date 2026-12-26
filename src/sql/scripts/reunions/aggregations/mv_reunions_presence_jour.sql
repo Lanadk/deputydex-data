@@ -27,7 +27,7 @@
 --     présence volontaire (« Assistaient également »), comptée à part
 --
 -- Colonnes :
---   - legislature           : législature de l'archive (legislature_snapshot)
+--   - legislature           : reunions.legislature
 --   - acteur_uid            : député
 --   - jour                  : date (heure de Paris)
 --   - convocations          : réunions où il est membre de l'organe
@@ -42,7 +42,7 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS mv_reunions_presence_jour AS
 WITH reunions_tenues AS (
     -- Une réunion par (organe, heure de début), parmi celles qui ont une liste.
     SELECT DISTINCT ON (r.organe_uid, r.date_debut)
-        r.uid, r.organe_uid, r.date_debut, r.legislature_snapshot
+        r.uid, r.organe_uid, r.date_debut, r.legislature
     FROM reunions r
     WHERE r.etat = 'Confirmé'
       AND r.date_debut <= now()
@@ -51,7 +51,7 @@ WITH reunions_tenues AS (
 ),
 lignes AS (
     SELECT
-        r.legislature_snapshot                               AS legislature,
+        r.legislature                               AS legislature,
         p.acteur_uid,
         (r.date_debut AT TIME ZONE 'Europe/Paris')::date      AS jour,
         p.presence,

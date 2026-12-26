@@ -46,7 +46,7 @@ describe('agg_groupes_stats_votes_bilan (integration)', () => {
             [uid, acteur, LEG, type, debut, fin, h(uid)]);
 
     const scrutin = (uid: string, date: string, type: string | null = null) =>
-        pool.query(`INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, row_hash, legislature_snapshot) VALUES ($1, $2, $3, $4, $5)`,
+        pool.query(`INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, row_hash, legislature_snapshot, legislature) VALUES ($1, $2, $3, $4, $5, $5::int)`,
             [uid, date, type, h(uid), LEG]);
 
     const vote = (scrutinUid: string, acteur: string, groupe: string, position: string, cause?: string) =>

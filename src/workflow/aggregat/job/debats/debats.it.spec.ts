@@ -27,8 +27,8 @@ describe('vues des débats (integration)', () => {
     // Séance de la législature 90 rangée dans l'archive 91, comme la séance de février 2021 de l'archive 16.
     async function seanceDUneAutreLegislature() {
         await pool.query(
-            `INSERT INTO debats_comptes_rendus (uid, seance_uid, date_seance, row_hash, legislature_snapshot)
-             VALUES ('CR_IT_DEB_X', 'RUANR5L90S2000IDS1', '2000-03-01 09:00+01', 'it-deb-cr-x', $1)`, [LEG]);
+            `INSERT INTO debats_comptes_rendus (uid, seance_uid, date_seance, row_hash, legislature_snapshot, legislature)
+             VALUES ('CR_IT_DEB_X', 'RUANR5L90S2000IDS1', '2000-03-01 09:00+01', 'it-deb-cr-x', $1, $1::int)`, [LEG]);
         await pool.query(
             `INSERT INTO debats_interventions (id, compte_rendu_uid, ordre, acteur_uid, orateurs_libelle, texte,
                                                row_hash, legislature_snapshot)
@@ -76,8 +76,8 @@ describe('vues des débats (integration)', () => {
         pool = createTestPool();
         await nettoyer();
         await pool.query(
-            `INSERT INTO debats_comptes_rendus (uid, date_seance, row_hash, legislature_snapshot)
-             VALUES ('CR_IT_DEB_1', '2001-03-01 09:00+01', 'it-deb-cr', $1)`, [LEG]);
+            `INSERT INTO debats_comptes_rendus (uid, date_seance, row_hash, legislature_snapshot, legislature)
+             VALUES ('CR_IT_DEB_1', '2001-03-01 09:00+01', 'it-deb-cr', $1, $1::int)`, [LEG]);
         await point('IT_DEB_P0', null, 0, 'DISC_GENERALE_1', 'Discussion générale');
         await point('IT_DEB_P1', null, 1, 'TITRE_TEXTE_DISCUSSION', 'Budget');
         await point('IT_DEB_P2', 'IT_DEB_P0', 2, 'DISC_ARTICLES_3_1', 'Sous-point');
@@ -91,8 +91,8 @@ describe('vues des débats (integration)', () => {
         await pool.query(`UPDATE debats_interventions SET orateurs_libelle = 'Mme la présidente' WHERE id = 'IT_DEB_6'`);
 
         await pool.query(
-            `INSERT INTO debats_comptes_rendus (uid, date_seance, row_hash, legislature_snapshot)
-             VALUES ('CR_IT_DEB_S', '2002-03-01 09:00+01', 'it-deb-cr-s', $1)`, [LEG_STATS]);
+            `INSERT INTO debats_comptes_rendus (uid, date_seance, row_hash, legislature_snapshot, legislature)
+             VALUES ('CR_IT_DEB_S', '2002-03-01 09:00+01', 'it-deb-cr-s', $1, $1::int)`, [LEG_STATS]);
         await pool.query(
             `INSERT INTO debats_points (id, compte_rendu_uid, profondeur, ordre, valeur_pts_odj, code_grammaire, titre,
                                         row_hash, legislature_snapshot)
@@ -185,8 +185,8 @@ describe('vues des débats (integration)', () => {
         expect(await legislatures('agg_deputes_debats')).toEqual([]);
 
         await pool.query(
-            `INSERT INTO debats_comptes_rendus (uid, row_hash, legislature_snapshot)
-             VALUES ('CR_IT_DEB_90', 'it-deb-cr-90', 90)`);
+            `INSERT INTO debats_comptes_rendus (uid, row_hash, legislature_snapshot, legislature)
+             VALUES ('CR_IT_DEB_90', 'it-deb-cr-90', 90, 90)`);
         for (const vue of VUES) await pool.query(`REFRESH MATERIALIZED VIEW ${vue}`);
 
         expect(await legislatures('agg_debats')).toEqual([90]);

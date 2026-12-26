@@ -8,7 +8,7 @@ SELECT
     vd.depute_id            AS entity_id,
     s.date_scrutin::date    AS activity_date,
     'vote'::varchar         AS domain,
-    vd.legislature_snapshot AS legislature,
+    s.legislature::int AS legislature,
     s.uid                   AS ref_id,
 
     jsonb_build_object(
@@ -34,7 +34,7 @@ SELECT
     sg.groupe_id,
     s.date_scrutin::date,
     'scrutin',
-    s.legislature_snapshot,
+    s.legislature::int,
     s.uid,
 
     jsonb_build_object(
@@ -62,7 +62,7 @@ SELECT
     a.acteur_uid,
     a.date_depot::date,
     'amendement',
-    a.legislature_snapshot,
+    a.legislature::int,
     a.uid,
 
     jsonb_build_object(
@@ -88,7 +88,7 @@ SELECT
     ca.acteur_uid,
     a.date_depot::date,
     'amendement_co',
-    a.legislature_snapshot,
+    a.legislature::int,
     a.uid,
 
     jsonb_build_object(

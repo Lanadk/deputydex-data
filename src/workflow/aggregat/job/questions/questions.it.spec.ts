@@ -27,8 +27,8 @@ describe('vues des questions (integration)', () => {
 
     const question = (n: number, acteur: string, type: string, rubrique: string | null) =>
         pool.query(
-            `INSERT INTO questions (uid, type_question, acteur_uid, rubrique, row_hash, legislature_snapshot)
-             VALUES ($1, $2, $3, $4, $5, $6)`,
+            `INSERT INTO questions (uid, type_question, acteur_uid, rubrique, row_hash, legislature_snapshot, legislature)
+             VALUES ($1, $2, $3, $4, $5, $6, $6::int)`,
             [`QU_IT_${n}`, type, acteur, rubrique, `it-qu-${n}`, LEG]);
 
     beforeAll(async () => {

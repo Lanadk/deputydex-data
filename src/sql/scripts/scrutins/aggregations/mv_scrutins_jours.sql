@@ -14,7 +14,7 @@
 -- scrutins = 0.
 --
 -- Colonnes :
---   - legislature     : législature (legislature_snapshot)
+--   - legislature     : législature (scrutins.legislature)
 --   - jour            : date du scrutin
 --   - scrutins        : scrutins publics ce jour-là, hors motions de censure
 --   - motions_censure : motions de censure votées ce jour-là
@@ -22,7 +22,7 @@
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS mv_scrutins_jours AS
 SELECT
-    s.legislature_snapshot                                              AS legislature,
+    s.legislature::int                                              AS legislature,
     s.date_scrutin                                                      AS jour,
     -- [etape:scrutins-hors-censure]
     COUNT(*) FILTER (WHERE s.type_scrutin_code IS DISTINCT FROM 'MOC')::int AS scrutins,
