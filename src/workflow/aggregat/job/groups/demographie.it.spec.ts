@@ -5,10 +5,13 @@ import { createTestPool } from '../../../_common/infrastructure/db/test-helpers/
 import { aggregationScriptsDir } from '../domainAggregation';
 
 // Parité et âges : agg_groupes_stats_parite, _age, _tranche_age, agg_deputes_stats_age
-// et agg_acteurs_stats_age. Législatures fictives : 92 terminée hier, 93 courante.
+// et agg_acteurs_stats_age. Législatures fictives : 92 terminée en 2001, 93 courante,
+// 90 absente de param_legislatures (comme la « législature 0 » des mandats).
 //
-// Les naissances sont relatives à aujourd'hui (N ans et 6 mois), et la 92 se termine
-// hier : l'âge est N quelle que soit la date de référence, le test ne vieillit pas.
+// L'âge est calculé à la date de référence (fin de la législature terminée,
+// aujourd'hui sinon) : chaque naissance est posée N ans et 6 mois avant celle de
+// sa législature. L'âge attendu est N, et le test ne vieillit pas.
+const SANS_PARAM = 90;
 const ANCIENNE = 92;
 const COURANTE = 93;
 const GA = 'PO_IT_DEMO_A';
@@ -43,7 +46,7 @@ const TOUS = [...ANCIENS, ...COURANTS].map(([n]) => id(n));
 describe('parité et âges (integration)', () => {
     let pool: Pool;
     const h = (s: string) => `it-demo-${s}`;
-    let jour: (decalage: number) => string;
+    let aujourdHui: string;
 
     async function nettoyer() {
         await pool.query(`DROP MATERIALIZED VIEW IF EXISTS ${VUES.map(([, v]) => v).join(', ')} CASCADE`);
@@ -56,11 +59,11 @@ describe('parité et âges (integration)', () => {
         await pool.query(`DELETE FROM param_legislatures WHERE number IN ($1, $2)`, [ANCIENNE, COURANTE]);
     }
 
-    const acteur = (uid: string, civilite: string, age: number | null, leg: number) =>
+    const acteur = (uid: string, civilite: string, age: number | null, leg: number, reference: string) =>
         pool.query(
             `INSERT INTO acteurs (uid, civilite, date_naissance, row_hash, legislature_snapshot)
-             VALUES ($1, $2, (CURRENT_DATE - make_interval(years => $3::int, months => 6))::date, $4, $5)`,
-            [uid, civilite, age, h(uid), leg]);
+             VALUES ($1, $2, ($6::date - make_interval(years => $3::int, months => 6))::date, $4, $5)`,
+            [uid, civilite, age, h(uid), leg, reference]);
 
     const mandat = (suffixe: string, acteurUid: string, leg: number, type: string, debut: string, fin: string | null) =>
         pool.query(
@@ -80,12 +83,11 @@ describe('parité et âges (integration)', () => {
         pool = createTestPool();
         await nettoyer();
 
-        const dates = (await pool.query(
-            `SELECT n, to_char(CURRENT_DATE + n, 'YYYY-MM-DD') AS d FROM unnest(ARRAY[-400, -300, -100, -1, 30]) AS n`)).rows;
-        jour = (decalage) => dates.find(r => r.n === decalage).d;
+        aujourdHui = (await pool.query(`SELECT to_char(CURRENT_DATE, 'YYYY-MM-DD') AS d`)).rows[0].d;
 
-        await pool.query(`INSERT INTO param_legislatures (number, start_date, end_date) VALUES ($1, $2, $3), ($4, $2, NULL)`,
-            [ANCIENNE, jour(-400), jour(-1), COURANTE]);
+        await pool.query(
+            `INSERT INTO param_legislatures (number, start_date, end_date) VALUES ($1, '2001-01-01', '2001-12-31'), ($2, '2002-01-01', NULL)`,
+            [ANCIENNE, COURANTE]);
         await pool.query(
             `INSERT INTO param_current_legislatures (legislature_id, number)
              SELECT id, number FROM param_legislatures WHERE number = $1`, [COURANTE]);
@@ -95,19 +97,24 @@ describe('parité et âges (integration)', () => {
             await pool.query(`INSERT INTO ref_groupes (groupe_id, groupe_legislature, code, libelle) VALUES ($1, $2, $3, $3)`, [g, leg, code]);
         }
 
-        for (const [leg, groupe, liste] of [[ANCIENNE, GA, ANCIENS], [COURANTE, GC, COURANTS]] as const) {
+        // [législature, groupe, membres, date de référence, début, départ anticipé]
+        for (const [leg, groupe, liste, reference, debut, depart] of [
+            [ANCIENNE, GA, ANCIENS, '2001-12-31', '2001-01-01', '2001-06-30'],
+            [COURANTE, GC, COURANTS, aujourdHui, '2002-01-01', '2002-06-30'],
+        ] as const) {
             for (const [n, civilite, age, parti] of liste) {
-                await acteur(id(n), civilite, age, leg);
-                const fin = parti ? jour(-100) : null;
-                await mandat(n, id(n), leg, 'ASSEMBLEE', jour(-400), fin);
-                await membre(id(n), groupe, leg, jour(-400), fin);
+                await acteur(id(n), civilite, age, leg, reference);
+                const fin = parti ? depart : null;
+                await mandat(n, id(n), leg, 'ASSEMBLEE', debut, fin);
+                await membre(id(n), groupe, leg, debut, fin);
             }
         }
+        await mandat('C1_PARTI', id('C1'), SANS_PARAM, 'PARPOL', '2002-01-01', null);
         // PA_1 : deux appartenances et deux mandats couvrant la fin, compté une fois ;
         // un mandat en commission, type d'organe distinct.
-        await membre(id('1'), GA, ANCIENNE, jour(-300), null);
-        await mandat('1_BIS', id('1'), ANCIENNE, 'ASSEMBLEE', jour(-300), null);
-        await mandat('1_COM', id('1'), ANCIENNE, 'COMPER', jour(-300), null);
+        await membre(id('1'), GA, ANCIENNE, '2001-03-01', null);
+        await mandat('1_BIS', id('1'), ANCIENNE, 'ASSEMBLEE', '2001-03-01', null);
+        await mandat('1_COM', id('1'), ANCIENNE, 'COMPER', '2001-03-01', null);
 
         for (const [domaine, vue] of VUES) await runSqlFile(pool, path.join(aggregationScriptsDir(domaine), `${vue}.sql`));
     });
@@ -174,12 +181,14 @@ describe('parité et âges (integration)', () => {
     it('âge des acteurs : tranches par législature et type d\'organe', async () => {
         const { rows } = await pool.query(
             `SELECT legislature, type_organe, tranche_age, nb_acteurs::int, total_legislature::int, pourcentage::float
-             FROM agg_acteurs_stats_age WHERE legislature IN ($1, $2)
-             ORDER BY legislature, type_organe, tranche_age COLLATE "C"`, [ANCIENNE, COURANTE]);
+             FROM agg_acteurs_stats_age WHERE legislature IN ($1, $2, $3)
+             ORDER BY legislature, type_organe, tranche_age COLLATE "C"`, [SANS_PARAM, ANCIENNE, COURANTE]);
         const ligne = (type_organe: string, tranche_age: string, nb_acteurs: number, total_legislature: number,
                        pourcentage: number, legislature = ANCIENNE) =>
             ({ legislature, type_organe, tranche_age, nb_acteurs, total_legislature, pourcentage });
         expect(rows).toEqual([
+            // Sans date de fin connue : âge à aujourd'hui.
+            ligne('PARPOL', '40-49', 1, 1, 100, SANS_PARAM),
             ligne('ASSEMBLEE', '30-39', 2, 8, 25),
             ligne('ASSEMBLEE', '40-49', 1, 8, 12.5),
             ligne('ASSEMBLEE', '50-59', 2, 8, 25),
