@@ -123,6 +123,10 @@ describe('badges des députés : agg_deputes_badges (integration)', () => {
         await addAmendment(3, A, '2012-05-09', L2);
         await addAmendment(4, B, '2011-03-01', L1);
 
+        // Mars 2011 : seul C vote, quatre fois. A, en tête en janvier (100 %),
+        // termine la législature à 3 votes sur 7, C à 4 sur 7.
+        for (const n of [6, 7, 8, 9]) await addScrutin(n, `2011-03-0${n - 4}`, L1, { [C]: 'pour' });
+
         for (const [domain, views] of CHAIN) {
             for (const view of views) {
                 await runSqlFile(pool, path.join(aggregationScriptsDir(domain), `${view}.sql`));
@@ -145,9 +149,9 @@ describe('badges des députés : agg_deputes_badges (integration)', () => {
 
     it('date chaque badge au premier moment où sa condition est remplie, sur toutes les législatures', async () => {
         expect(await badges(A)).toEqual({
-            // 100 % de participation à la fin de janvier 2011 (dernier jour d'activité du mois) ;
-            // la législature est celle de la dernière mesure.
-            pillar: ['2011-01-19', L2],
+            // En tête en janvier 2011 mais pas à la fin de la 93e : seule la 94e,
+            // terminée en tête, donne le badge.
+            pillar: ['2012-02-08', L2],
             // 3 votes sur 3 avec le groupe, évalué à la fin du mois.
             loyalist: ['2011-01-19', L1],
             // Deuxième vote contraire, en 94e législature.
@@ -185,9 +189,10 @@ describe('badges des députés : agg_deputes_badges (integration)', () => {
         ]);
     });
 
-    it('ne donne rien à qui ne remplit pas les conditions', async () => {
+    it('juge un classement sur la place finale, pas sur une tête de passage', async () => {
         // B : deux votes contraires (rebel), mais ni participation de tête ni côté du résultat.
         expect(await badges(B)).toEqual({ rebel: ['2011-01-12', L1] });
-        expect(await badges(C)).toEqual({});
+        // C : absent en janvier, mais premier à la fin de la législature.
+        expect(await badges(C)).toEqual({ loyalist: ['2011-03-05', L1], pillar: ['2011-03-05', L1] });
     });
 });

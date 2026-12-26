@@ -828,5 +828,13 @@
         "current_value": "numeric",
         "times_earned": "integer",
         "history": "jsonb"
+    },
+    "mv_scrutins_groupes_positions": {
+        "scrutin_uid": "character varying",
+        "groupe_id": "character varying",
+        "legislature": "integer",
+        "votants": "integer",
+        "position": "text",
+        "position_reference": "text"
     }
 }

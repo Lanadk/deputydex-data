@@ -23,12 +23,12 @@ import { main as aggregateBadges } from "./badges/aggregation";
 const DOMAINS: Array<{ label: string; run: () => Promise<void> }> = [
     { label: "acteurs", run: aggregateActeurs },
     { label: "groupes", run: aggregateGroupes },
+    { label: "scrutins", run: aggregateScrutins },
     { label: "calendar", run: aggregateCalendar },
     { label: "deputes", run: aggregateDeputes },
     // Briques de la présence, puis la présence qui les consolide (ordre requis).
     { label: "reunions", run: aggregateReunions },
     { label: "debats", run: aggregateDebats },
-    { label: "scrutins", run: aggregateScrutins },
     { label: "presence", run: aggregatePresence },
     { label: "remuneration", run: aggregateRemuneration },
     // Lit la présence.

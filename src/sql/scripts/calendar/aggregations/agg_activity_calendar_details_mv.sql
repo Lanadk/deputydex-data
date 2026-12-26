@@ -42,12 +42,14 @@ SELECT
             'scrutin_uid', s.uid,
             'titre', s.titre,
             'date', s.date_scrutin,
-            'position_majoritaire', sg.position_majoritaire,
+            'position_majoritaire', gp.position,
             'resultat', s.resultat_libelle
     )
 
 FROM scrutins s
          JOIN scrutins_groupes sg ON sg.scrutin_uid = s.uid
+         LEFT JOIN mv_scrutins_groupes_positions gp
+                   ON gp.scrutin_uid = sg.scrutin_uid AND gp.groupe_id = sg.groupe_id
 WHERE s.date_scrutin IS NOT NULL
 
 UNION ALL

@@ -17,7 +17,7 @@
 INSERT INTO ref_deputes_badges (badge, label, description, shape, threshold, unit, min_base, display_order)
 VALUES
     ('pillar', 'Pilier de l''hémicycle',
-     'A figuré parmi les 10 % de députés qui participent le plus aux scrutins publics d''une législature.',
+     'A terminé une législature parmi les 10 % de députés qui participent le plus aux scrutins publics.',
      'hemicycle', 10, 'top_percent', 200, 1),
     ('rebel', 'Frondeur',
      'A voté au moins 100 fois contre la position majoritaire de son groupe.',
@@ -44,10 +44,10 @@ VALUES
      'A été rapporteur d''un texte devenu loi.',
      'cristal', 1, 'count', 0, 9),
     ('orator', 'Tribun',
-     'A figuré parmi les 10 % de députés qui prennent le plus la parole en séance sur une législature.',
+     'A terminé une législature parmi les 10 % de députés qui prennent le plus la parole en séance.',
      'micro', 10, 'top_percent', 6, 10),
     ('heckler', 'Interpellateur',
-     'A figuré parmi les 10 % de députés qui interrompent le plus les débats en séance sur une législature.',
+     'A terminé une législature parmi les 10 % de députés qui interrompent le plus les débats en séance.',
      'bulle', 10, 'top_percent', 6, 11)
 ON CONFLICT (badge) DO UPDATE
     SET label         = EXCLUDED.label,

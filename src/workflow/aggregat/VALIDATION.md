@@ -73,6 +73,7 @@ Ordre de travail : présence, puis rémunération (art. 159), puis votes (partic
 | groups | agg_groupes_stats_votes_bilan | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants) |
 | groups | agg_assemblee_stats_participation_legislature | – | ✔ | ✅ (2026-12-08, fixtures + invariants) |
 | deputes | agg_deputes_stats_votes | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants) |
+| scrutins | mv_scrutins_groupes_positions | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants) |
 | deputes | agg_deputes_cards | ✔ | – | — |
 | deputes | agg_deputes_tendances_recentes | ✔ | – | — |
 | deputes | agg_deputes_dossiers_contributions | ✔ | – | — |
@@ -101,6 +102,30 @@ Ordre de travail : présence, puis rémunération (art. 159), puis votes (partic
 | acteurs | agg_acteurs_stats_geographie_naissance | – | – | — |
 | calendar | agg_activity_calendar_mv | ✔ | – | — |
 | calendar | agg_activity_calendar_details_mv | ✔ | – | — |
+| amendements | mv_amendements_issues | – | – | — |
+| amendements | mv_amendements_volumes | – | – | — |
+| amendements | agg_assemblee_amendements | ✔ | ✔ | — |
+| amendements | agg_assemblee_amendements_dossiers | ✔ | – | — |
+| amendements | agg_deputes_amendements | ✔ | ✔ | — |
+| amendements | agg_groupes_amendements | ✔ | ✔ | — |
+| amendements | agg_groupes_amendements_cosignatures | ✔ | ✔ | — |
+| debats | agg_debats | ✔ | ✔ | — |
+| debats | agg_debats_camps | ✔ | ✔ | — |
+| debats | agg_debats_orateurs | ✔ | ✔ | — |
+| debats | agg_deputes_debats | ✔ | ✔ | — |
+| presence | agg_methodologie_mesures | ✔ | ✔ | — |
+| questions | agg_assemblee_questions | ✔ | ✔ | — |
+| questions | agg_assemblee_questions_ministeres | ✔ | ✔ | — |
+| questions | agg_assemblee_questions_reponses | ✔ | ✔ | — |
+| questions | agg_assemblee_questions_themes | ✔ | ✔ | — |
+| questions | agg_deputes_questions | ✔ | ✔ | — |
+| questions | agg_deputes_questions_themes | – | ✔ | — |
+| questions | agg_groupes_questions | ✔ | ✔ | — |
+| score | mv_deputes_score_valeurs | – | – | — |
+| score | agg_deputes_score | ✔ | – | — |
+| score | agg_deputes_score_themes | ✔ | – | — |
+| score | agg_groupes_score | ✔ | – | — |
+| score | agg_groupes_score_themes | ✔ | – | — |
 
 ---
 
@@ -654,7 +679,7 @@ Session en cours 2026-2027 : 7 SPS, 117 paliers provisoires dont 19 de ⅔, rien
 
 ## Fiche : participation aux votes (`agg_deputes_stats_votes` et vues de groupe)
 
-Statut : ✅ validée le 2026-12-08, les 5 vues portent l'en-tête `OK VALIDE`. Niveaux 1, 2 et 3 ✔ ; niveau 4 par les décomptes de scrutins.
+Statut : ✅ validée le 2026-12-08 (fidélité ajoutée le 2026-12-26, fiche « fidélité au groupe »), les 5 vues portent l'en-tête `OK VALIDE`. Niveaux 1, 2 et 3 ✔ ; niveau 4 par les décomptes de scrutins.
 
 Vues : `agg_deputes_stats_votes`, `agg_groupes_stats_participation_legislature`, `agg_groupes_stats_participation_mensuelle`, `agg_groupes_stats_votes_bilan`, `agg_assemblee_stats_participation_legislature`.
 
@@ -729,3 +754,57 @@ Bilan L17 : `nb_scrutins` 10 363 → 10 340 (motions de censure retirées).
 ### Recoupement (niveau 4, 2026-12-08)
 
 Les décomptes de scrutins (base de tous les taux) sont ceux recoupés avec le site de l'AN dans la fiche présence (scrutins 3709 et 10363). L'AN ne publie pas de taux de participation par député ou par groupe : pas d'autre recoupement officiel possible.
+
+---
+
+## Fiche : fidélité au groupe et votes rebelles (`mv_scrutins_groupes_positions`, `agg_deputes_stats_votes`)
+
+Statut : ✅ validée le 2026-12-26. Niveaux 1, 2 et 3 ✔. Niveau 4 : l'AN ne publie pas de fidélité par député.
+
+### Question
+
+« Quand ce député vote, vote-t-il comme son groupe ? » Lue par la fiche député (fidélité, votes rebelles), l'accueil (tendances récentes), la fiche scrutin et les votes récents (vote rebelle), et les badges « Fidèle au groupe » et « Frondeur ».
+
+### Ce qui était faux
+
+La fidélité lisait la position publiée (`scrutins_groupes.position_majoritaire`), écartée partout ailleurs (voir fiche proximité), et comptait censures, Congrès et non-inscrits. Les badges, eux, recalculaient : sur la même fiche, 150 députés de L17 avaient au moins 5 points d'écart entre les deux.
+
+### Définitions et formule
+
+- **Position du groupe** : la plus fréquente parmi pour, contre et abstentions, d'après `scrutins_groupes_agregats` (délégations comprises). Elle est calculée une seule fois, dans `mv_scrutins_groupes_positions`.
+- **Vote comparable** : vote exprimé, sur un scrutin `SPO` ou `SPS`, dans un groupe d'au moins 5 votants, sans égalité, hors non-inscrits (mêmes règles que la cohésion ; égalité traitée comme la proximité).
+
+```
+total_rebel   = #{votes comparables différents de la position du groupe}
+taux_fidelite = #{votes comparables identiques} / #{votes comparables}
+```
+
+Un député sans vote comparable (non-inscrit) a un taux vide.
+
+La fiche scrutin affiche la position de tout groupe ayant voté, mais ne signale un vote rebelle que s'il est comparable.
+
+### Tests (niveau 2)
+
+`stats-votes.it.spec.ts` : position publiée volontairement fausse, groupe de 4 votants, égalité, motion de censure, non-inscrit, pour la fidélité et les tendances récentes.
+
+### Contrôles sur la base (niveau 3, 2026-12-26)
+
+| Contrôle | Résultat |
+|---|---|
+| positions : doublons (scrutin, groupe) ; référence sous 5 votants ou différente de la position | ✔ 0 / 0 (169 399 lignes) |
+| recalcul indépendant depuis les votes individuels (`votes_deputes`), L16 (617 députés) et L17 (656) | ✔ 0 écart |
+| taux dans [0, 100], rebelles ≤ votes | ✔ 0 écart |
+| participation inchangée par député | ✔ 0 écart |
+| badge « Fidèle » contre fidélité affichée | L16 : 0 écart au-delà de 0,2 point ; L17 : 21 sur 568, au plus 0,8 (le badge s'arrête au dernier mois terminé) |
+
+Effet :
+
+| | avant | après |
+|---|---|---|
+| votes rebelles L16 | 14 450 | 12 084 |
+| votes rebelles L17 | 100 991 | 44 216 |
+| députés L17 dont la fidélité bouge d'au moins 5 points | | 183 (jusqu'à 50) |
+
+### Classements des badges (députés), 2026-12-26
+
+`pillar`, `orator` et `heckler` étaient obtenus dès une fin de mois passée dans le top 10 %. Ils ne se jugent plus que sur la place finale d'une législature terminée, comme les badges de groupes. Obtentions : Pilier 232 → 62, Tribun 153 → 60, Interpellateur 93 → 56. Le reste de la vue reste à valider.

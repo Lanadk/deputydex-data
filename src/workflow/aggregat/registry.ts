@@ -27,11 +27,12 @@ const repoRoot = path.resolve(__dirname, "../../..");
 const DOMAINS: Array<{ label: string; views: readonly string[] }> = [
     { label: "acteurs", views: ACTEURS_VIEWS },
     { label: "groups", views: GROUPES_VIEWS },
+    // Avant calendar, deputes et badges, qui lisent ses vues.
+    { label: "scrutins", views: SCRUTINS_VIEWS },
     { label: "calendar", views: CALENDAR_VIEWS },
     { label: "deputes", views: DEPUTES_VIEWS },
     { label: "reunions", views: REUNIONS_VIEWS },
     { label: "debats", views: DEBATS_VIEWS },
-    { label: "scrutins", views: SCRUTINS_VIEWS },
     { label: "presence", views: PRESENCE_VIEWS },
     { label: "remuneration", views: REMUNERATION_VIEWS },
     { label: "score", views: SCORE_VIEWS },
