@@ -29,7 +29,8 @@ législature n'ait pas un domaine.
 | questions (3 jeux) | oui | oui | oui | oui | oui |
 | debats | oui | oui | oui | oui | oui |
 
-Référentiels, enrichissement et agrégats : **pas encore lancés**. Front : **pas encore testé**.
+Référentiels, enrichissement et agrégats : **lancés** sur la base d'essai (sans amendements).
+Front : **pas encore testé**.
 
 ## Résultats de l'essai acteurs + scrutins
 
@@ -83,6 +84,21 @@ Base neuve contenant les 15e, 16e et 17e :
 - Seuls 326 comptes rendus (à partir de fin 2020) portent une référence de séance.
 - 23 orateurs (ministres non députés, environ 20 000 interventions) n'ont pas de fiche dans l'archive
   acteurs de la 15e : le libellé de l'orateur est présent, pas le lien vers l'acteur.
+
+## Mandats, groupes, agrégats
+
+- L'archive 15e laisse la plupart de ses mandats ouverts : ils sont clos au 2022-06-21 à la synchro des
+  mandats. La 17e en cours n'est pas touchée.
+- Les 17 groupes de la 15e sont au référentiel, sans année de fondation ni site pour les codes nouveaux
+  (LAREM, MODEM, FI, NG, LC, UDI-*, LT, EDS, AGIR-E) : à compléter avec des sources.
+- Sur base neuve, la création des vues échouait (scrutins créés après le calendrier) : ordre corrigé.
+- À vérifier avant publication : présence en séance de la 15e à 35,8 %, contre environ 50 % ensuite.
+
+## Amendements : téléchargement impossible au 2026-12-26
+
+Le serveur de l'AN coupe le transfert (618 Mo ; la 16e, 363 Mo, est tronquée aussi). Le téléchargeur
+du pipeline repart de zéro à chaque échec : il faudrait lui ajouter la reprise (Range).
+La source est déclarée au seed local mais **non commitée**.
 
 ## Sources restantes
 
