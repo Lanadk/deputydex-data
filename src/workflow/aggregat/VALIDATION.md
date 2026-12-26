@@ -109,10 +109,10 @@ Ordre de travail : présence, puis rémunération (art. 159), puis votes (partic
 | amendements | agg_deputes_amendements | ✔ | ✔ | — |
 | amendements | agg_groupes_amendements | ✔ | ✔ | — |
 | amendements | agg_groupes_amendements_cosignatures | ✔ | ✔ | — |
-| debats | agg_debats | ✔ | ✔ | — |
-| debats | agg_debats_camps | ✔ | ✔ | — |
-| debats | agg_debats_orateurs | ✔ | ✔ | — |
-| debats | agg_deputes_debats | ✔ | ✔ | — |
+| debats | agg_debats | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
+| debats | agg_debats_camps | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
+| debats | agg_debats_orateurs | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
+| debats | agg_deputes_debats | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
 | presence | agg_methodologie_mesures | ✔ | ✔ | — |
 | questions | agg_assemblee_questions | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
 | questions | agg_assemblee_questions_ministeres | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
@@ -886,3 +886,53 @@ Statut : ✅ validées le 2026-12-26. Niveaux 1 à 4 ✔.
 ### Recoupement (niveau 4, 2026-12-26)
 
 Sur `questions.assemblee-nationale.fr`, auteur et groupe identiques pour 16-1QE, 16-18710QE, 17-1QE, 17-10000QE, 16-1QG et 17-1QOSD ; 16-18711QE, après la dernière question écrite de la L16 en base, n'existe pas.
+
+---
+
+## Fiche : débats en séance (`agg_debats`, `agg_deputes_debats`, `agg_debats_orateurs`, `agg_debats_camps`)
+
+Statut : ✅ validées le 2026-12-26. Niveaux 1 à 4 ✔, le niveau 4 sur un débat.
+
+### Question
+
+« De quoi a-t-on débattu en séance, qui a pris la parole, et combien chaque groupe et le Gouvernement ont-ils parlé ? » Lues par la liste et la page des débats, la fiche député et le thème « Les prises de parole en séance » des chiffres clés.
+
+### Définitions
+
+- **Débat** : un point de l'ordre du jour d'une séance.
+- **Paragraphe** : un bloc de parole de la source, retours à la ligne compris. Hors interruptions et présidence de séance. C'est la colonne `prises_de_parole` d'`agg_debats` et d'`agg_deputes_debats`, affichée « paragraphes » par le front.
+- **Prise de parole** (`agg_debats_orateurs`, `agg_debats_camps`) : les paragraphes qui se suivent d'un même orateur, dans le même chapitre d'un débat.
+- **Mot** : hors didascalies et ponctuation isolée. Pas de temps de parole, l'Assemblée ne le publie pas.
+
+### Règles retenues (2026-12-26)
+
+1. **Gouvernement** : la qualité imprimée au compte rendu, valable pour toute la séance. Les dates des mandats ministériels ne sont pas utilisées : sans date de fin, elles classeraient d'anciens ministres au Gouvernement après leur retour sur les bancs (199 paragraphes en L17).
+2. **Groupe à la date de la séance**, comme la participation aux votes. Un groupe qui change de sigle compte sous chacun de ses sigles, un député qui change de groupe a une ligne par camp. Auparavant : le dernier groupe de la législature.
+3. **Sans groupe ce jour-là** : « autres » (29 paragraphes sur les deux législatures).
+4. **Une séance d'une autre législature** n'est comptée que dans la sienne, et seulement si celle-ci est importée. L'archive 16 contient la séance du 1er février 2021 (législature 15) : elle sort de la L16 et rejoindra la L15 à son import.
+
+### Limites connues
+
+- La source donne la qualité « ministre » à M. Pascal Lavergne, rapporteur, le 24/05/2024 : 69 paragraphes classés au Gouvernement.
+- Le nombre de paragraphes ne mesure pas la longueur d'une intervention : un bloc peut compter des dizaines de lignes.
+
+### Tests (niveau 2)
+
+`debats.it.spec.ts` : découpage par point de l'ordre du jour, interruptions et présidence exclues, prises de parole et mots par camp et par périmètre, changement de groupe après la séance, séance d'une autre législature.
+
+### Contrôles sur la base (niveau 3, 2026-12-26)
+
+| Contrôle | Résultat |
+|---|---|
+| un paragraphe dans un seul débat ; orateurs ≤ paragraphes | ✔ 0 écart |
+| `agg_deputes_debats` = paragraphes d'`agg_debats`, par député et par débat | ✔ 0 écart |
+| `agg_debats_camps` = somme d'`agg_debats_orateurs` | ✔ 0 écart |
+| prises de parole et mots : débats = séances = types = législature, par orateur et camp | ✔ 0 écart |
+| prises de parole ≤ paragraphes, par débat ; aucun débat sans statistiques | ✔ 0 écart |
+| camp = « gouvernement », « autres » ou un groupe de la législature | ✔ 0 écart |
+
+Effet des règles 2 et 4 : la L16 passe de 961 à 960 débats (133 505 à 133 404 paragraphes), la L17 est inchangée. SOC-NUPES réapparaît (641 502 mots, SOC passe de 1 022 957 à 378 429) et UDR passe de 12 204 à 214 709 mots (UDDPLR de 482 527 à 280 022).
+
+### Recoupement (niveau 4, 2026-12-26)
+
+Deuxième séance du 30/04/2026, débat sur l'accord avec le Canada (`CRSANR5L17S2026O1N217-3`), comparé à la page du compte rendu sur assemblee-nationale.fr : mêmes orateurs, dans le même ordre, avec les mêmes groupes et la même qualité ministérielle. En comptant les retours à la ligne, 11 passages sur 12 ont le nombre de paragraphes lu sur la page ; le 12e en a 20 en base contre 18 comptés.
