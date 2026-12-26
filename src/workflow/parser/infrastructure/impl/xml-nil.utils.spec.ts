@@ -34,6 +34,10 @@ describe('toDateOrNull', () => {
         expect(toDateOrNull('2024-10-01+02:00')).toBe('2024-10-01');
     });
 
+    it('convertit une date JJ/MM/AAAA en ISO', () => {
+        expect(toDateOrNull('27/09/2017')).toBe('2017-09-27');
+    });
+
     it('renvoie null pour une valeur absente ou nil', () => {
         expect(toDateOrNull(undefined)).toBeNull();
         expect(toDateOrNull(NIL)).toBeNull();

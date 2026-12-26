@@ -31,6 +31,14 @@ la référence technique côté contribution pour celui-ci.
 - Suivez le découpage hexagonal léger existant pour les workflows
   (`domain/`, `infrastructure/`, `job/`) plutôt que d'en inventer un
   nouveau.
+- **Langue des identifiants** : le vocabulaire métier reste en français et suit le
+  [`GLOSSARY.md`](https://github.com/Lanadk/deputydex/blob/main/GLOSSARY.md) du front
+  (`scrutin`, `depute`, `groupe`, `dossier`…) ; tout le reste s'écrit en anglais, y
+  compris les helpers, paramètres, variables locales, types, CTE SQL et code de test
+  (`readReferential`, pas `lireReferentiel`). On ne traduit pas un terme métier
+  (`scrutin`, pas `ballot`). Les colonnes et les vues lues par le front gardent leur
+  nom. Le code français déjà présent n'est pas un modèle, mais ne le renommez pas
+  hors sujet.
 - Pas de config de lint dans ce repo actuellement — respectez le style du
   code environnant.
 - **Ce dépôt est l'unique propriétaire du schéma de base de données.** Si
