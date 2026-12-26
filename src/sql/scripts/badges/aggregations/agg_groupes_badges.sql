@@ -1,3 +1,4 @@
+-- OK VALIDE (2026-12-26, fixtures + invariants sur la base, voir aggregat/VALIDATION.md)
 -- ============================================================
 -- VIEW : agg_groupes_badges
 -- ============================================================
@@ -16,10 +17,9 @@
 --     N-ième occurrence (N = threshold) ;
 --   - taux et classements, mesurés par législature à chaque fin de mois
 --     terminé, sur les valeurs cumulées depuis le début de la législature.
---     Un taux est obtenu dès le premier mois où la condition est remplie ;
---     un classement ne se juge que sur la place finale d'une législature
---     terminée (absente de param_current_legislatures). La date est le
---     dernier jour d'activité du mois retenu.
+--     Taux et classements ne se jugent que sur la valeur finale d'une
+--     législature terminée (absente de param_current_legislatures). La date
+--     est le dernier jour d'activité du mois retenu.
 --
 -- Badges :
 --   - united            : part moyenne des votants qui suivent la position
@@ -153,6 +153,7 @@ WITH thresholds AS (
                 month,
                 SUM(total) OVER w * 100 / SUM(base) OVER w                  AS value,
                 SUM(base) OVER w                                            AS base,
+                month = MAX(month) OVER (PARTITION BY badge, legislature, code) AS final_month,
                 MAX(last_day) OVER (PARTITION BY badge, legislature, month) AS as_of
          FROM vote_months
          WINDOW w AS (PARTITION BY badge, legislature, code ORDER BY month)
@@ -233,13 +234,15 @@ WITH thresholds AS (
                 r.badge,
                 -- Tronqué : n'affiche jamais un objectif qui n'est pas atteint.
                 TRUNC(r.value, 1)      AS value,
-                r.value >= s.threshold AS reached
+                r.value >= s.threshold
+                    AND r.final_month
+                    AND r.legislature NOT IN (SELECT number FROM param_current_legislatures) AS reached
          FROM rates r
                   JOIN thresholds s ON s.badge = r.badge AND r.base >= s.min_base
 
          UNION ALL
 
-         -- En tête en cours de route ne suffit pas : seule compte la place finale.
+         -- Comme les taux, en tête en cours de route ne suffit pas.
          SELECT r.legislature, r.code, r.month, r.as_of, r.badge, r.value,
                 r.value <= s.threshold
                     AND r.last_month

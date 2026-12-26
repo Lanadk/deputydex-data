@@ -1,3 +1,4 @@
+-- OK VALIDE (2026-12-26, fixtures + invariants sur la base, voir aggregat/VALIDATION.md)
 -- ============================================================
 -- VIEW : agg_deputes_badges
 -- ============================================================
@@ -15,10 +16,10 @@
 --     celle de la N-ième occurrence (N = threshold) ;
 --   - taux et classements, mesurés par législature à chaque fin de mois
 --     terminé, sur les valeurs cumulées depuis le début de la législature.
---     Un taux est obtenu dès le premier mois où la condition est remplie ;
---     un classement ne se juge que sur la place finale d'une législature
---     terminée (absente de param_current_legislatures), comme pour les
---     groupes. La date est le dernier jour d'activité du mois retenu.
+--     Taux et classements ne se jugent que sur la valeur finale d'une
+--     législature terminée (absente de param_current_legislatures), comme
+--     pour les groupes. La date est le dernier jour d'activité du mois
+--     retenu.
 --
 -- Badges :
 --   - pillar        : parmi les `threshold` % de députés au plus fort taux
@@ -40,7 +41,8 @@
 --   - contributor   : `threshold` dossiers législatifs dont il est auteur
 --                     ou rapporteur
 --   - rapporteur    : `threshold` textes devenus loi dont il a été
---                     rapporteur (date de promulgation)
+--                     rapporteur au fond ou rapporteur général (date de
+--                     promulgation) ; ni avis, ni rapport spécial du budget
 --   - night-owl     : prise de parole dans `threshold` séances ouvertes à
 --                     21 h ou après
 --   - veteran       : député dans `threshold` législatures couvertes
@@ -180,17 +182,23 @@ WITH thresholds AS (
      loyalty_totals AS (
          SELECT legislature,
                 acteur_uid,
+                month,
                 SUM(votes) OVER w                                    AS votes,
                 SUM(votes_with_group) OVER w                         AS votes_with_group,
                 MAX(last_day) OVER (PARTITION BY legislature, month) AS as_of
          FROM loyalty_months
          WINDOW w AS (PARTITION BY legislature, acteur_uid ORDER BY month)
      ),
+     -- Comme les classements : seule la valeur finale d'une législature
+     -- terminée donne le badge.
      loyalists AS (
          SELECT l.acteur_uid, s.badge, l.as_of AS earned_on, l.legislature
-         FROM loyalty_totals l
+         FROM (SELECT DISTINCT ON (acteur_uid, legislature) *
+               FROM loyalty_totals
+               ORDER BY acteur_uid, legislature, month DESC) l
                   JOIN thresholds s ON s.badge = 'loyalist'
-         WHERE l.votes >= s.min_base
+         WHERE l.legislature NOT IN (SELECT number FROM param_current_legislatures)
+           AND l.votes >= s.min_base
            AND l.votes_with_group * 100 >= l.votes * s.threshold
      ),
 
@@ -246,6 +254,7 @@ WITH thresholds AS (
                   JOIN acte_legislatif law
                        ON law.dossier_uid = al.dossier_uid AND law.code_acte = 'PROM-PUB'
          WHERE law.date_acte IS NOT NULL
+           AND r.type_rapporteur IN ('rapporteur', 'rapporteur général')
          GROUP BY r.acteur_uid, al.dossier_uid
 
          UNION ALL

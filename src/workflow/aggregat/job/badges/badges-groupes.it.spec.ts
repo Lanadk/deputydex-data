@@ -89,7 +89,7 @@ describe('badges des groupes : agg_groupes_badges (integration)', () => {
 
         const thresholds: Array<[string, string, number, number]> = [
             ['united', 'percent', 98, 2], ['workshop', 'count', 2, 0], ['institution', 'count', 2, 0],
-            ['full-house', 'rank', 1, 1],
+            ['full-house', 'rank', 1, 1], ['opposition', 'percent', 50, 1],
         ];
         for (const [index, [badge, unit, threshold, minBase]] of thresholds.entries()) {
             await pool.query(
@@ -132,6 +132,11 @@ describe('badges des groupes : agg_groupes_badges (integration)', () => {
             await addScrutin(n, `2011-02-0${n}`, L1, [[A1, 8, 0], [B1, 8, 1]]);
             await addVote(n, B, B1, L1);
         }
+        // Mars 2011, vote d'ensemble : ITA se partage en deux (sa part alignée tombe sous
+        // le seuil avant la fin de la 93e), ITB vote contre.
+        await addScrutin(9, '2011-03-02', L1, [[A1, 4, 4], [B1, 1, 8]]);
+        await pool.query(`UPDATE scrutins SET titre = 'l''ensemble du projet de loi it' WHERE uid = 'VT_IT_BG_9'`);
+
         await addVote(1, A, A1, L1);
         await addVote(2, A, A1, L1);
         await addVote(1, B, B1, L1);
@@ -161,13 +166,14 @@ describe('badges des groupes : agg_groupes_badges (integration)', () => {
         return rows[0];
     };
 
-    it('compte une obtention par législature, avec sa date et sa valeur', async () => {
-        expect(await badge('ITA', 'united')).toEqual({
-            earned_on: '2011-01-12', legislature: L2, value: 100, times_earned: 2,
-            history: [
-                { legislature: L1, earnedOn: '2011-01-12', value: 100 },
-                { legislature: L2, earnedOn: '2012-02-08', value: 100 },
-            ],
+    it('ne juge un taux que sur la valeur finale d\'une législature terminée', async () => {
+        // 100 % en janvier 2011, sous les 98 % à la fin de la 93e ; 100 % dans la 94e, en cours.
+        expect(await badge('ITA', 'united')).toEqual(
+            { earned_on: null, legislature: L2, value: 100, times_earned: 0, history: null });
+        // Atteint à la fin d'une législature terminée : obtenu, à la date de sa dernière mesure.
+        expect(await badge('ITB', 'opposition')).toEqual({
+            earned_on: '2011-03-02', legislature: L1, value: 100, times_earned: 1,
+            history: [{ legislature: L1, earnedOn: '2011-03-02', value: 100 }],
         });
     });
 
@@ -187,8 +193,8 @@ describe('badges des groupes : agg_groupes_badges (integration)', () => {
         expect(await badge('ITA', 'full-house')).toEqual(
             { earned_on: null, legislature: L2, value: 1, times_earned: 0, history: null });
         expect(await badge('ITB', 'full-house')).toEqual({
-            earned_on: '2011-02-08', legislature: L1, value: 1, times_earned: 1,
-            history: [{ legislature: L1, earnedOn: '2011-02-08', value: 1 }],
+            earned_on: '2011-03-02', legislature: L1, value: 1, times_earned: 1,
+            history: [{ legislature: L1, earnedOn: '2011-03-02', value: 1 }],
         });
     });
 
