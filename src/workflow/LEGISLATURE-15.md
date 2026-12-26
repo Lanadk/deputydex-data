@@ -26,7 +26,7 @@ législature n'ait pas un domaine.
 | amendements | non | non | non | non | non |
 | dossiers_legislatifs (et documents) | oui | oui | oui | oui | oui |
 | reunions | non | non | non | non | non |
-| questions (3 jeux) | non | non | non | non | non |
+| questions (3 jeux) | oui | oui | oui | oui | oui |
 | debats | non | non | non | non | non |
 
 Référentiels, enrichissement et agrégats : **pas encore lancés**. Front : **pas encore testé**.
@@ -61,6 +61,13 @@ Base neuve contenant les 15e, 16e et 17e :
 - Un dossier repris d'une législature à l'autre figure dans plusieurs archives. La projection gardait
   la première importée (la 15e aurait écrasé les 16e et 17e) ; elle garde désormais la plus récente.
   Cela change aussi l'arbitrage entre 16 et 17 (la 17e gagne).
+
+## Questions
+
+- 52 232 questions pour autant de fichiers (45 665 écrites, 4851 au Gouvernement, 1716 orales).
+- Les dates de la 15e sont en `JJ/MM/AAAA` : `toDateOrNull` les convertit.
+- Aucune question de la 15e n'a de `ministere_uid` ni de `date_jo` d'attribution : la source ne donne
+  que le libellé abrégé. L'agrégat par ministère regroupe par libellé, il n'est pas touché.
 
 ## Sources restantes
 

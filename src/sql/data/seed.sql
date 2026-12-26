@@ -67,6 +67,24 @@ VALUES
         (SELECT id FROM param_legislatures WHERE number = 15),
         'https://data.assemblee-nationale.fr/static/openData/repository/15/loi/dossiers_legislatifs/Dossiers_Legislatifs_XV.json.zip',
         'Dossiers_Legislatifs_XV.json.zip'
+    ),
+    (
+        (SELECT id FROM ref_data_domains WHERE code = 'questions_gouvernement'),
+        (SELECT id FROM param_legislatures WHERE number = 15),
+        'https://data.assemblee-nationale.fr/static/openData/repository/15/questions/questions_gouvernement/Questions_gouvernement_XV.json.zip',
+        'Questions_gouvernement_XV.json.zip'
+    ),
+    (
+        (SELECT id FROM ref_data_domains WHERE code = 'questions_orales_sans_debat'),
+        (SELECT id FROM param_legislatures WHERE number = 15),
+        'https://data.assemblee-nationale.fr/static/openData/repository/15/questions/questions_orales_sans_debat/Questions_orales_sans_debat_XV.json.zip',
+        'Questions_orales_sans_debat_XV.json.zip'
+    ),
+    (
+        (SELECT id FROM ref_data_domains WHERE code = 'questions_ecrites'),
+        (SELECT id FROM param_legislatures WHERE number = 15),
+        'https://data.assemblee-nationale.fr/static/openData/repository/15/questions/questions_ecrites/Questions_ecrites_XV.json.zip',
+        'Questions_ecrites_XV.json.zip'
     )
 ON CONFLICT DO NOTHING;
 
