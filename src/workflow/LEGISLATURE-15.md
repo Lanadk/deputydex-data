@@ -1,0 +1,113 @@
+# Ajout de la 15e législature : mode opératoire et reprise
+
+Document de travail, destiné à la personne ou à l'assistant IA qui reprend le chantier.
+À supprimer (ou réduire) quand la 15e sera en production.
+
+## ⚠️ Ne pas fusionner en l'état
+
+La branche `feat/legislature-15` ne déclare que **2 des 9 sources** de la 15e (acteurs, scrutins).
+Or le parsing et l'import bouclent sur **toutes** les législatures présentes dans `data/`, pour
+**tous** les domaines. Dès que `data/download/unzip/15/` existe :
+
+- `parse<Domaine>` échoue (`ENOENT … unzip/15/amendements`) ;
+- `import<Domaine>` échoue (`ENOENT … tables/15/amendements.json`) ;
+- le parsing global (`trtCheckCollecte`, donc les workflows `init` et `update`) passe par les
+  mêmes répertoires : la mise à jour des législatures 16 et 17 serait bloquée aussi.
+
+Avant de fusionner : soit les 9 sources sont ajoutées et testées, soit le pipeline accepte qu'une
+législature n'ait pas un domaine.
+
+## État au 2026-12-26
+
+| Domaine | Source au seed | Téléchargé | Parsé | Importé | Contrôlé |
+|---|---|---|---|---|---|
+| acteurs (dont organes, mandats) | oui | oui | oui | oui | oui |
+| scrutins | oui | oui | oui | oui | oui |
+| amendements | non | non | non | non | non |
+| dossiers_legislatifs (et documents) | non | non | non | non | non |
+| reunions | non | non | non | non | non |
+| questions (3 jeux) | non | non | non | non | non |
+| debats | non | non | non | non | non |
+
+Référentiels, enrichissement et agrégats : **pas encore lancés**. Front : **pas encore testé**.
+
+## Résultats de l'essai acteurs + scrutins
+
+Base neuve contenant les 15e, 16e et 17e :
+
+- 4417 scrutins importés pour 4417 fichiers, du 2017-07-04 au 2022-02-24 ; 472 631 votes ;
+  aucun vote sans acteur.
+- Acteurs, scrutins et mandats : aucune erreur, aucune adaptation de code nécessaire.
+- 16e et 17e inchangées par l'ajout de la 15e (mêmes nombres de mandats et de votes que dans une
+  base sans la 15e).
+- **30 scrutins** de la 15e (5 en 16e, 0 en 17e) ont des totaux officiels différents du décompte
+  des votes. Vérifié sur `VTANR5L15V2744` : le fichier source annonce 573 « pour » et n'en liste
+  que 527 nominativement. L'écart vient de la source, pas du parseur (un seul scrutin vérifié).
+- **`acteurs.legislature_snapshot`** : la projection garde la législature du premier import
+  (`project_acteurs.sql` ne met pas la colonne à jour). 196 acteurs ayant un mandat de député en
+  17e sont marqués 15. Effet connu : la synchro ne supprime que les acteurs marqués de la
+  législature courante, ces 196 ne seraient donc jamais supprimés. Comportement déjà présent
+  entre 16 et 17, mais amplifié. Le front filtre des `legislature_snapshot` sur les
+  amendements, pas sur les acteurs.
+- Les acteurs de l'archive 15e apportent aussi 154 mandats de députés de la 14e
+  (`mandats.legislature = 14`) : vérifier que rien ne propose la 14e à l'affichage.
+- Groupes de la 15e référencés par les votes (à prévoir côté front : couleurs, filiation) :
+  `LAREM, LR, DEM, MODEM, NI, UDI-AGIR, SOC, LC, NG, UDI-A-I, UDI-I, UDI_I, LT, AGIR-E, GDR, FI, EDS`.
+
+## Sources restantes
+
+Préfixe : `https://data.assemblee-nationale.fr/static/openData/repository/15/`
+(présence vérifiée le 2026-12-26).
+
+| Domaine (`ref_data_domains.code`) | Chemin | Zip |
+|---|---|---|
+| amendements | `loi/amendements_legis/Amendements_XV.json.zip` | 619 Mo |
+| dossiers_legislatifs | `loi/dossiers_legislatifs/Dossiers_Legislatifs_XV.json.zip` | 15 Mo |
+| reunions | `vp/reunions/Agenda_XV.json.zip` | 37 Mo |
+| questions_gouvernement | `questions/questions_gouvernement/Questions_gouvernement_XV.json.zip` | 14 Mo |
+| questions_orales_sans_debat | `questions/questions_orales_sans_debat/Questions_orales_sans_debat_XV.json.zip` | 6 Mo |
+| questions_ecrites | `questions/questions_ecrites/Questions_ecrites_XV.json.zip` | 105 Mo |
+| debats | `vp/syceronbrut/syseron.xml.zip` | 142 Mo |
+
+Attention : les chemins diffèrent de ceux de la 16e (suffixe `_XV`, `amendements_legis` au lieu de
+`amendements_div_legis`). Le format des amendements est donc le plus susceptible de différer.
+Vérifier l'espace disque avant de les charger.
+
+## Mode opératoire (essai isolé)
+
+Ne pas tester dans la copie de travail habituelle : `data/` est partagé, et la synchro supprime les
+lignes de la législature courante absentes de l'import.
+
+1. **Worktree** dans un dossier qui a son propre `data/` (le pipeline écrit dans le `data/` voisin
+   du dépôt) :
+   `git worktree add <ailleurs>/essai-l15/deputydex-data feat/legislature-15`, puis `npm ci` et
+   `npm run prisma:generate`.
+2. **Base neuve** : créer `deputydex_l15`, donner la base et le schéma `public` au rôle ETL, puis
+   copier `.env.local` en changeant `DB_NAME` et le nom de base dans `DB_URL`.
+3. `npx dotenv -e .env.local -- npx prisma migrate deploy`, puis `npm run prisma:seed`.
+4. **Télécharger la 15e seule** avec `DownloadFilesUsecase.execute({legislature: <id>})`.
+   Le filtre attend `param_legislatures.id`, **pas le numéro** (sur une base neuve, la 15e a
+   l'id 1 ; sur une base existante, ce sera un autre id).
+5. **Parser** : `npx ts-node src/workflow/parser/job/unit-parser/parse<Domaine>.ts`
+   (`parseActeurs` traite aussi les organes).
+6. **Ajouter les tables 16 et 17** : copier depuis le `data/parser/tables/{16,17}` habituel les
+   mêmes fichiers que ceux produits dans `tables/15`. Obligatoire, sinon la synchro supprime les
+   lignes de la législature courante.
+7. **Importer** : `npx ts-node src/workflow/import/job/unit-import/import<Domaine>.ts --auto-cleanup`
+   (acteurs, puis scrutins, puis mandats).
+8. **Contrôler** : nombre de scrutins contre nombre de fichiers ; totaux officiels
+   (`scrutins_agregats`) contre décompte de `votes_deputes` ; 16e et 17e inchangées.
+   `scrutins.legislature` est du texte (`'15'`), `mandats.legislature` un entier.
+
+## Suite à faire, dans l'ordre
+
+1. Dossiers et documents, puis les trois jeux de questions, les réunions et les débats : ajouter la
+   source au seed, télécharger, parser, importer, contrôler, un domaine par commit.
+2. Les amendements en dernier (volume et format).
+3. Référentiels (photos, groupes), enrichissement, agrégats. Vérifier les vues qui supposent des
+   dates de législature ou seulement 16 et 17 (badges, classements).
+4. Lancer le front sur la base d'essai : sélecteur de législature (la 15e apparaît dès qu'elle est
+   dans `param_legislatures`), couleurs et filiation des groupes, hémicycle, pages sans données.
+5. Régler le point « Ne pas fusionner en l'état ».
+6. Production : relancer le seed (idempotent, vérifié sur la base d'essai), puis un `init` ou
+   `update` complet.
