@@ -18,6 +18,24 @@ describe('vues des débats (integration)', () => {
     async function nettoyer() {
         for (const vue of VUES) await pool.query(`DROP MATERIALIZED VIEW IF EXISTS ${vue} CASCADE`);
         await pool.query(`DELETE FROM debats_comptes_rendus WHERE uid LIKE 'CR_IT_DEB%'`);
+        await pool.query(`DELETE FROM acteurs_groupes WHERE acteur_uid LIKE 'PA_IT_DEB%'`);
+        await pool.query(`DELETE FROM ref_groupes WHERE groupe_id LIKE 'PO_IT_DEB%'`);
+        await pool.query(`DELETE FROM groupes_parlementaires WHERE id LIKE 'PO_IT_DEB%'`);
+        await pool.query(`DELETE FROM acteurs WHERE uid LIKE 'PA_IT_DEB%'`);
+    }
+
+    // Séance de la législature 90 rangée dans l'archive 91, comme la séance de février 2021 de l'archive 16.
+    async function seanceDUneAutreLegislature() {
+        await pool.query(
+            `INSERT INTO debats_comptes_rendus (uid, seance_uid, date_seance, row_hash, legislature_snapshot)
+             VALUES ('CR_IT_DEB_X', 'RUANR5L90S2000IDS1', '2000-03-01 09:00+01', 'it-deb-cr-x', $1)`, [LEG]);
+        await pool.query(
+            `INSERT INTO debats_interventions (id, compte_rendu_uid, ordre, acteur_uid, orateurs_libelle, texte,
+                                               row_hash, legislature_snapshot)
+             VALUES ('IT_DEB_X', 'CR_IT_DEB_X', 1, $1, 'M. A', 'Texte', 'it-deb-i-x', $2)`, [A, LEG]);
+        await pool.query(
+            `INSERT INTO debats_interventions_orateurs (intervention_id, ordre, acteur_uid, row_hash, legislature_snapshot)
+             VALUES ('IT_DEB_X', 1, $1, 'it-deb-o-x', $2)`, [A, LEG]);
     }
 
     const point = (id: string, parent: string | null, ordre: number, code: string, titre: string) =>
@@ -85,6 +103,26 @@ describe('vues des débats (integration)', () => {
         await paroleSeance(3, 'PA_IT_DEB_MINISTRE', 'mot '.repeat(10), 'ministre délégué');
         await paroleSeance(4, 'PA_IT_DEB_DEPUTE', 'mot mot');
         await paroleSeance(5, 'PA_IT_DEB_DEPUTE', 'mot mot mot', null, 'IT_DEB_QG');
+        await seanceDUneAutreLegislature();
+
+        // Le député change de groupe un mois après la séance du 1er mars 2002.
+        await pool.query(`INSERT INTO acteurs (uid, row_hash, legislature_snapshot) VALUES ('PA_IT_DEB_DEPUTE', 'it-deb-a', $1)`,
+            [LEG_STATS]);
+        for (const [groupe, code, debut, fin] of [
+            ['PO_IT_DEB_AVANT', 'AVANT', '2002-01-01', '2002-03-31'],
+            ['PO_IT_DEB_APRES', 'APRES', '2002-04-01', null],
+        ]) {
+            await pool.query(
+                `INSERT INTO groupes_parlementaires (id, row_hash, legislature_snapshot) VALUES ($1, $2, $3)`,
+                [groupe, `it-deb-gp-${code}`, LEG_STATS]);
+            await pool.query(`INSERT INTO ref_groupes (groupe_id, groupe_legislature, code) VALUES ($1, $2, $3)`,
+                [groupe, LEG_STATS, code]);
+            await pool.query(
+                `INSERT INTO acteurs_groupes (acteur_uid, groupe_id, groupe_legislature, date_debut, date_fin, row_hash,
+                                              legislature_snapshot)
+                 VALUES ('PA_IT_DEB_DEPUTE', $1, $2, $3, $4, $5, $2)`,
+                [groupe, LEG_STATS, debut, fin, `it-deb-ag-${code}`]);
+        }
 
         for (const vue of VUES) {
             await runSqlFile(pool, path.join(aggregationScriptsDir('debats'), `${vue}.sql`));
@@ -121,7 +159,7 @@ describe('vues des débats (integration)', () => {
             `SELECT camp, nb_orateurs, nb_prises_de_parole, nb_mots
              FROM agg_debats_camps WHERE legislature = $1 AND scope_id = 'CR_IT_DEB_S-0' ORDER BY camp`, [LEG_STATS])).rows;
         expect(rows).toEqual([
-            { camp: 'autres', nb_orateurs: 1, nb_prises_de_parole: 2, nb_mots: 152 },
+            { camp: 'AVANT', nb_orateurs: 1, nb_prises_de_parole: 2, nb_mots: 152 },
             { camp: 'gouvernement', nb_orateurs: 1, nb_prises_de_parole: 1, nb_mots: 10 },
         ]);
     });
@@ -138,5 +176,20 @@ describe('vues des débats (integration)', () => {
             { scope_id: 'type:autre', mots: 162 },
             { scope_id: 'type:qag', mots: 3 },
         ]);
+    });
+
+    it('ne compte une séance d\'une autre législature que dans la sienne, une fois celle-ci importée', async () => {
+        const legislatures = async (vue: string) => (await pool.query(
+            `SELECT legislature FROM ${vue} WHERE debat_id = 'CR_IT_DEB_X-0'`)).rows.map((r) => r.legislature);
+        expect(await legislatures('agg_debats')).toEqual([]);
+        expect(await legislatures('agg_deputes_debats')).toEqual([]);
+
+        await pool.query(
+            `INSERT INTO debats_comptes_rendus (uid, row_hash, legislature_snapshot)
+             VALUES ('CR_IT_DEB_90', 'it-deb-cr-90', 90)`);
+        for (const vue of VUES) await pool.query(`REFRESH MATERIALIZED VIEW ${vue}`);
+
+        expect(await legislatures('agg_debats')).toEqual([90]);
+        expect(await legislatures('agg_deputes_debats')).toEqual([90]);
     });
 });

@@ -1,3 +1,4 @@
+-- OK VALIDE (2026-12-26, fixtures + invariants + recoupement AN, voir aggregat/VALIDATION.md)
 -- ============================================================
 -- VIEW : agg_debats_orateurs
 -- ============================================================
@@ -22,10 +23,12 @@
 --
 -- Camp : « gouvernement » si le compte rendu donne à l'orateur, dans
 -- la séance, une qualité de membre du Gouvernement ; sinon le code
--- du groupe de son député sur la législature ; sinon « autres ».
+-- du groupe de son député au jour de la séance ; sinon « autres ».
+-- Un groupe qui change de sigle compte sous chacun de ses sigles, et
+-- un député qui change de groupe a une ligne par camp.
 --
 -- Colonnes :
---   - legislature                : législature de l'archive
+--   - legislature                : législature de la séance (agg_debats)
 --   - scope_id                   : debat_id (agg_debats), uid du compte
 --                                  rendu (séance), 'legislature', ou
 --                                  'type:<type de débat>'
@@ -47,6 +50,7 @@ WITH types AS (
 ),
      paragraphes AS (
     SELECT d.legislature,
+           d.jour,
            i.compte_rendu_uid,
            d.debat_id,
            i.id,
@@ -59,6 +63,7 @@ WITH types AS (
            ty.qosd,
            ty.texte,
            bool_or(i.type_debat IN ('PLF', 'PLFSS')) OVER (PARTITION BY d.debat_id) AS budget,
+           -- [etape:mots]
            (SELECT COUNT(*)
             FROM regexp_matches(
                      regexp_replace(
@@ -66,12 +71,15 @@ WITH types AS (
                          '\((?:[^()]|\([^()]*\))*(?:[Aa]pplaudi|[Ee]xclamation|\y[Rr]ires?\y|[Pp]rotestation|[Ss]ourires?|[Bb]ruit|[Mm]urmures)(?:[^()]|\([^()]*\))*\)',
                          ' ', 'g'),
                      '\S*[[:alnum:]]\S*', 'g'))             AS mots,
+           -- [/etape:mots]
+           -- [etape:qualite-de-gouvernement]
            EXISTS (SELECT 1
                    FROM debats_interventions_orateurs o
                    WHERE o.intervention_id = i.id
                      AND o.acteur_uid IS NOT DISTINCT FROM i.acteur_uid
                      AND o.qualite ~* 'ministre|garde des sceaux|secr[ée]taire d[’'']État|porte-parole du Gouvernement'
            )                                                AS qualite_gouvernement
+           -- [/etape:qualite-de-gouvernement]
     FROM agg_debats d
              CROSS JOIN LATERAL unnest(d.intervention_ids) AS u(id)
              JOIN debats_interventions i ON i.id = u.id
@@ -91,6 +99,7 @@ WITH types AS (
                 MAX(chapitre) OVER (PARTITION BY debat_id, rang_chapitre) AS chapitre_courant
          FROM groupes_de_chapitre
      ),
+     -- [etape:prises-de-parole]
      ruptures AS (
          SELECT *,
                 CASE
@@ -110,6 +119,7 @@ WITH types AS (
      ),
      prises_de_parole AS (
          SELECT legislature,
+                jour,
                 compte_rendu_uid,
                 numero,
                 debat_id,
@@ -126,16 +136,19 @@ WITH types AS (
                 MAX(libelle)                        AS libelle,
                 SUM(mots)::int                      AS mots
          FROM numerotes
-         GROUP BY legislature, compte_rendu_uid, numero, debat_id, type_debat, orateur_key, acteur_uid, gouvernement
+         GROUP BY legislature, jour, compte_rendu_uid, numero, debat_id, type_debat, orateur_key, acteur_uid, gouvernement
      ),
+     -- [/etape:prises-de-parole]
+     -- [etape:groupe-a-la-date]
      identites AS (
          SELECT s.legislature,
+                s.jour,
                 s.acteur_uid,
                 NULLIF(concat_ws(' ', a.prenom, a.nom), '') AS nom,
                 grp.code                                    AS groupe_code
-         FROM (SELECT DISTINCT legislature, acteur_uid FROM prises_de_parole WHERE acteur_uid IS NOT NULL) s
+         FROM (SELECT DISTINCT legislature, jour, acteur_uid FROM prises_de_parole WHERE acteur_uid IS NOT NULL) s
                   LEFT JOIN acteurs a ON a.uid = s.acteur_uid
-             -- Même groupe que sur la page d'un débat : le dernier de la législature, hors non-inscrits.
+             -- Le groupe au jour de la séance ; en cas de changement ce jour-là, le plus récent.
                   LEFT JOIN LATERAL (
              SELECT rg.code
              FROM acteurs_groupes ag
@@ -143,10 +156,14 @@ WITH types AS (
                            ON rg.groupe_id = ag.groupe_id AND rg.groupe_legislature = ag.groupe_legislature
              WHERE ag.acteur_uid = s.acteur_uid
                AND ag.groupe_legislature = s.legislature
-             ORDER BY (rg.code IN ('NI', 'NI-17'))::int, ag.date_fin DESC NULLS FIRST, ag.date_debut DESC
+               AND s.jour >= ag.date_debut
+               AND (ag.date_fin IS NULL OR s.jour <= ag.date_fin)
+             ORDER BY ag.date_debut DESC, rg.code
              LIMIT 1
              ) grp ON true
      ),
+     -- [/etape:groupe-a-la-date]
+     -- [etape:camp]
      attribuees AS (
          SELECT t.legislature,
                 t.compte_rendu_uid,
@@ -161,8 +178,10 @@ WITH types AS (
                     END                    AS camp,
                 t.mots
          FROM prises_de_parole t
-                  LEFT JOIN identites i ON i.legislature = t.legislature AND i.acteur_uid = t.acteur_uid
+                  LEFT JOIN identites i
+                            ON i.legislature = t.legislature AND i.jour = t.jour AND i.acteur_uid = t.acteur_uid
      )
+     -- [/etape:camp]
 SELECT legislature,
        COALESCE(debat_id, compte_rendu_uid, 'type:' || type_debat, 'legislature')::text AS scope_id,
        orateur_key::text                                        AS orateur_key,
