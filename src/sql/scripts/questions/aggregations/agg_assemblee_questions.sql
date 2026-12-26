@@ -1,3 +1,4 @@
+-- OK VALIDE (2026-12-26, fixtures + invariants + recoupement AN, voir aggregat/VALIDATION.md)
 -- ============================================================
 -- VIEW : agg_assemblee_questions
 -- ============================================================
@@ -14,6 +15,7 @@
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_assemblee_questions AS
 SELECT
     q.legislature_snapshot                                   AS legislature,
+    -- [etape:questions-par-type]
     COUNT(*)::int                                            AS nb_questions,
     (COUNT(*) FILTER (WHERE q.type_question = 'QG'))::int    AS nb_qg,
     (COUNT(*) FILTER (WHERE q.type_question = 'QOSD'))::int  AS nb_qosd,
@@ -21,5 +23,6 @@ SELECT
     COUNT(DISTINCT q.acteur_uid)::int                        AS nb_auteurs
 FROM questions q
 GROUP BY 1;
+    -- [/etape:questions-par-type]
 
 CREATE UNIQUE INDEX IF NOT EXISTS agg_assemblee_questions_uq ON agg_assemblee_questions (legislature);

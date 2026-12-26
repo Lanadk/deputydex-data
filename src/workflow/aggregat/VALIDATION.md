@@ -114,13 +114,13 @@ Ordre de travail : présence, puis rémunération (art. 159), puis votes (partic
 | debats | agg_debats_orateurs | ✔ | ✔ | — |
 | debats | agg_deputes_debats | ✔ | ✔ | — |
 | presence | agg_methodologie_mesures | ✔ | ✔ | — |
-| questions | agg_assemblee_questions | ✔ | ✔ | — |
-| questions | agg_assemblee_questions_ministeres | ✔ | ✔ | — |
-| questions | agg_assemblee_questions_reponses | ✔ | ✔ | — |
-| questions | agg_assemblee_questions_themes | ✔ | ✔ | — |
-| questions | agg_deputes_questions | ✔ | ✔ | — |
-| questions | agg_deputes_questions_themes | – | ✔ | — |
-| questions | agg_groupes_questions | ✔ | ✔ | — |
+| questions | agg_assemblee_questions | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
+| questions | agg_assemblee_questions_ministeres | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
+| questions | agg_assemblee_questions_reponses | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
+| questions | agg_assemblee_questions_themes | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
+| questions | agg_deputes_questions | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
+| questions | agg_deputes_questions_themes | – | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
+| questions | agg_groupes_questions | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
 | score | mv_deputes_score_valeurs | – | – | — |
 | score | agg_deputes_score | ✔ | – | — |
 | score | agg_deputes_score_themes | ✔ | – | — |
@@ -843,3 +843,46 @@ Statut : ✅ validées le 2026-12-26. Niveaux 1, 2 et 3 ✔. Niveau 4 : sans obj
 | taux obtenus en L16 dont la valeur finale est sous le seuil | ✔ 0 |
 
 Effet des règles du jour (obtentions) : Fidèle au groupe 372 → 188, Rapporteur 399 → 245. Côté groupes, « Bâtisseur de coalitions » n'est plus obtenu par aucun groupe : il ne l'était qu'en L17, en cours.
+
+---
+
+## Fiche : questions au Gouvernement (les 7 vues `agg_*_questions*`)
+
+Statut : ✅ validées le 2026-12-26. Niveaux 1 à 4 ✔.
+
+### Question
+
+« Combien de questions un député, un groupe, l'Assemblée ont-ils posées, sur quels thèmes, à quels ministères, et en combien de temps le Gouvernement répond-il ? » Trois types : au Gouvernement (QG), orales sans débat (QOSD), écrites (QE). Les formules sont dans l'en-tête de chaque vue.
+
+### Règles retenues
+
+1. **Toutes les questions comptent**, quelle que soit leur clôture (retrait, fin de mandat…).
+2. **Groupe** : celui que la source attache à la question, comme le site de l'Assemblée.
+3. **Question datée d'après la fin du mandat** (2026-12-26) : on garde « non inscrit ». 281 questions écrites (162 auteurs) portent la date du 11 juin 2024, deux jours après la dissolution, et la source comme la page officielle les classent ainsi. Les non inscrits de la L16 affichent donc 588 questions et 174 auteurs, dont 292 questions (11 auteurs) posées par des non inscrits datés comme tels. Réattribuer ces 281 questions au dernier groupe de leurs auteurs a été écarté : on ne s'écarte pas de la source officielle.
+4. **Un groupe qui change de sigle** compte sous chacun de ses sigles (SOC-NUPES puis SOC en L16, UDR puis UDDPLR en L17), comme dans les autres vues de groupes.
+5. **Ministère** : son intitulé, à la casse et aux espaces près (« Ville et Logement » et « Ville et logement » n'en font qu'un), sous la graphie la plus fréquente.
+6. **Délais de réponse** : questions écrites seulement, et attentes mesurées à la dernière date connue des questions, pas au jour du calcul.
+
+### Limites connues
+
+- La source ne date pas le dépôt des QG : leur date est celle de la réponse en séance.
+- 28 QG n'ont pas de rubrique : elles comptent dans les totaux, pas dans les thèmes.
+- Les non inscrits de la L16 sont gonflés par la règle 3 : leur nombre d'auteurs (174) n'est pas un effectif.
+
+### Tests (niveau 2)
+
+`questions.it.spec.ts`.
+
+### Contrôles sur la base (niveau 3, 2026-12-26)
+
+| Contrôle | Résultat |
+|---|---|
+| somme des vues députés, groupes et Assemblée = table (44 512 questions, aucune sans auteur) | ✔ |
+| numérotation de l'Assemblée continue par législature et par type | ✔ 1 numéro absent (QOSD L16) |
+| aucun doublon, aucune réponse antérieure à sa question | ✔ |
+| écrites = répondues + en attente + closes ; répondues = somme des tranches de délai | ✔ |
+| questions écrites par ministère = total des écrites ; taux dans [0, 100] ; aucun délai négatif | ✔ |
+
+### Recoupement (niveau 4, 2026-12-26)
+
+Sur `questions.assemblee-nationale.fr`, auteur et groupe identiques pour 16-1QE, 16-18710QE, 17-1QE, 17-10000QE, 16-1QG et 17-1QOSD ; 16-18711QE, après la dernière question écrite de la L16 en base, n'existe pas.

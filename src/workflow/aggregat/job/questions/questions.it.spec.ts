@@ -10,6 +10,7 @@ import { VIEWS } from './aggregation-oneshot';
 const LEG = 92;
 const A = 'PA_IT_QU_A';
 const B = 'PA_IT_QU_B';
+const C = 'PA_IT_QU_C';
 
 describe('vues des questions (integration)', () => {
     let pool: Pool;
@@ -17,6 +18,11 @@ describe('vues des questions (integration)', () => {
     async function nettoyer() {
         for (const vue of VIEWS) await pool.query(`DROP MATERIALIZED VIEW IF EXISTS ${vue} CASCADE`);
         await pool.query(`DELETE FROM questions WHERE uid LIKE 'QU_IT_%'`);
+        await pool.query(`DELETE FROM acteurs_groupes WHERE row_hash LIKE 'it-qu-%'`);
+        await pool.query(`DELETE FROM mandats WHERE uid = 'PM_IT_QU'`);
+        await pool.query(`DELETE FROM acteurs WHERE uid = $1`, [C]);
+        await pool.query(`DELETE FROM ref_groupes WHERE groupe_id LIKE 'PO_IT_QU%'`);
+        await pool.query(`DELETE FROM groupes_parlementaires WHERE id LIKE 'PO_IT_QU%'`);
     }
 
     const question = (n: number, acteur: string, type: string, rubrique: string | null) =>
@@ -123,5 +129,50 @@ describe('vues des questions (integration)', () => {
             { theme: 'agriculture', nb_questions: 1, rang: 2 },
             { theme: 'outre-mer', nb_questions: 1, rang: 3 },
         ]);
+    });
+
+    it('garde le groupe de la source, même après la fin du mandat', async () => {
+        // C siège dans ITQ-G jusqu'au 9 juin ; la source date sa question du 11, « non inscrit ».
+        for (const [groupe, code] of [['PO_IT_QU_G', 'ITQ-G'], ['PO_IT_QU_NI', 'ITQ-NI']]) {
+            await pool.query(`INSERT INTO groupes_parlementaires (id, row_hash, legislature_snapshot) VALUES ($1, $2, $3)`,
+                [groupe, `it-qu-${groupe}`, LEG]);
+            await pool.query(`INSERT INTO ref_groupes (groupe_id, groupe_legislature, code) VALUES ($1, $2, $3)`, [groupe, LEG, code]);
+        }
+        await pool.query(`INSERT INTO acteurs (uid, row_hash, legislature_snapshot) VALUES ($1, 'it-qu-c', $2)`, [C, LEG]);
+        await pool.query(
+            `INSERT INTO mandats (uid, acteur_uid, legislature, type_organe, date_debut, date_fin, preseance, nomin_principale,
+                                  code_qualite, lib_qualite, lib_qualite_sex, organe_uid, row_hash, legislature_snapshot)
+             VALUES ('PM_IT_QU', $1, $2, 'ASSEMBLEE', '2024-01-01', '2024-06-09', 0, 0, 'Membre', 'Membre', 'Membre',
+                     'PO_IT_QU_AN', 'it-qu-m', $2)`, [C, LEG]);
+        await pool.query(
+            `INSERT INTO acteurs_groupes (acteur_uid, groupe_id, groupe_legislature, date_debut, date_fin, row_hash, legislature_snapshot)
+             VALUES ($1, 'PO_IT_QU_G', $2, '2024-01-01', '2024-06-09', 'it-qu-ag', $2)`, [C, LEG]);
+        for (const [n, date] of [[7, '2024-03-01'], [8, '2024-06-11']] as const) {
+            await question(n, C, 'QE', 'santé');
+            await pool.query(`UPDATE questions SET groupe_uid = $2, date_question = $3 WHERE uid = $1`,
+                [`QU_IT_${n}`, n === 7 ? 'PO_IT_QU_G' : 'PO_IT_QU_NI', date]);
+        }
+        await pool.query(`REFRESH MATERIALIZED VIEW agg_groupes_questions`);
+
+        const rows = (await pool.query(
+            `SELECT groupe_code, nb_questions FROM agg_groupes_questions
+             WHERE legislature = $1 AND groupe_code LIKE 'ITQ%'`, [LEG])).rows;
+        expect(rows.sort((a, b) => a.groupe_code.localeCompare(b.groupe_code))).toEqual([
+            { groupe_code: 'ITQ-G', nb_questions: 1 },
+            { groupe_code: 'ITQ-NI', nb_questions: 1 },
+        ]);
+    });
+
+    it('réunit les graphies d\'un même ministère sous la plus fréquente', async () => {
+        for (const [n, ministere] of [[9, 'Ville et Logement'], [10, 'Ville et logement'], [11, 'Ville  et logement'], [12, 'Ville et logement']] as const) {
+            await question(n, B, 'QE', 'logement');
+            await pool.query(`UPDATE questions SET ministere_abrege = $2 WHERE uid = $1`, [`QU_IT_${n}`, ministere]);
+        }
+        await pool.query(`REFRESH MATERIALIZED VIEW agg_assemblee_questions_ministeres`);
+
+        const rows = (await pool.query(
+            `SELECT ministere, nb_questions FROM agg_assemblee_questions_ministeres
+             WHERE legislature = $1 AND ministere ILIKE 'ville%'`, [LEG])).rows;
+        expect(rows).toEqual([{ ministere: 'Ville et logement', nb_questions: 4 }]);
     });
 });

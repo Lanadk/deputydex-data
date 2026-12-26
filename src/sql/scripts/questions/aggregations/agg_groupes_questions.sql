@@ -1,9 +1,12 @@
+-- OK VALIDE (2026-12-26, fixtures + invariants + recoupement AN, voir aggregat/VALIDATION.md)
 -- ============================================================
 -- VIEW : agg_groupes_questions
 -- ============================================================
 -- Questions posées par les députés de chaque groupe et réponses du
--- Gouvernement. Le groupe est celui de l'auteur au moment de la
--- question.
+-- Gouvernement. Le groupe est celui que la source attache à la
+-- question, comme sur le site de l'Assemblée : une question datée
+-- d'après la fin du mandat de son auteur (publiée au JO après une
+-- dissolution) y est classée « non inscrit ».
 --
 -- Les mots ne sont comptés que sur les questions écrites : ceux des
 -- questions orales sont des prises de parole, comptées dans
@@ -30,8 +33,10 @@ WITH textes AS (
            CASE WHEN q.type_question = 'QE' THEN q.texte_question END AS question_ecrite,
            CASE WHEN q.type_question = 'QE' THEN q.texte_reponse END  AS reponse_ecrite
     FROM questions q
+             -- [etape:groupe-de-la-source]
              LEFT JOIN ref_groupes rg
                        ON rg.groupe_id = q.groupe_uid AND rg.groupe_legislature = q.legislature_snapshot
+             -- [/etape:groupe-de-la-source]
 ),
      nettoyes AS (
          SELECT t.*,
@@ -56,6 +61,7 @@ WITH textes AS (
                    FROM (VALUES ('question', t.question_ecrite), ('reponse', t.reponse_ecrite)) v(source, html)) comptes
              ) mots
      )
+-- [etape:totaux-par-groupe]
 SELECT legislature,
        groupe_code::text                                               AS groupe_code,
        COUNT(DISTINCT acteur_uid)::int                                 AS nb_auteurs,
@@ -69,5 +75,6 @@ SELECT legislature,
        SUM(mots_reponse)::int                                          AS nb_mots_reponses_ecrites
 FROM nettoyes
 GROUP BY legislature, groupe_code;
+-- [/etape:totaux-par-groupe]
 
 CREATE UNIQUE INDEX IF NOT EXISTS agg_groupes_questions_uq ON agg_groupes_questions (legislature, groupe_code);
