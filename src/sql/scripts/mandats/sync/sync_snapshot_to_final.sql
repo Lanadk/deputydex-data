@@ -4,6 +4,20 @@ BEGIN;
 -- MANDATS
 -- =====================================================
 
+-- L'archive d'une législature terminée peut laisser ses mandats ouverts (la 15e :
+-- la plupart des mandats de député, de groupe et de commission). Ils sont clos à
+-- la fin de la législature, sinon leurs titulaires paraissent encore en fonction.
+-- row_hash change avec date_fin, pour que la ligne déjà en base soit mise à jour.
+UPDATE mandats_snapshot s
+SET date_fin = l.end_date,
+    row_hash = md5(s.row_hash || l.end_date::text)
+FROM param_legislatures l
+WHERE l.number = s.legislature
+  AND s.legislature_snapshot = s.legislature
+  AND l.end_date IS NOT NULL
+  AND s.date_fin IS NULL
+  AND s.date_debut <= l.end_date;
+
 INSERT INTO mandats (uid, acteur_uid, legislature, type_organe,
                      date_debut, date_fin, date_publication,
                      preseance, nomin_principale,
