@@ -58,8 +58,8 @@ Ordre de travail : présence, puis rémunération (art. 159), puis votes (partic
 | remuneration | mv_deputes_scrutins_sessions | – | ✔ | ✅ |
 | remuneration | agg_deputes_remuneration_simulation | ✔ | ✔ | ✅ |
 | remuneration | agg_assemblee_remuneration_simulation | ✔ | ✔ | ✅ |
-| badges | agg_deputes_badges | ✔ | ✔ | 🔎 |
-| badges | agg_groupes_badges | ✔ | ✔ | 🔎 |
+| badges | agg_deputes_badges | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants) |
+| badges | agg_groupes_badges | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants) |
 | groups | agg_groupes_stats_cohesion_legislature | ✔ | ✔ | ✅ (2026-12-11, fixtures + invariants) |
 | groups | agg_groupes_stats_cohesion_mensuelle | ✔ | ✔ | ✅ (2026-12-11, fixtures + invariants) |
 | groups | agg_groupes_stats_participation_legislature | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants) |
@@ -808,3 +808,38 @@ Effet :
 ### Classements des badges (députés), 2026-12-26
 
 `pillar`, `orator` et `heckler` étaient obtenus dès une fin de mois passée dans le top 10 %. Ils ne se jugent plus que sur la place finale d'une législature terminée, comme les badges de groupes. Obtentions : Pilier 232 → 62, Tribun 153 → 60, Interpellateur 93 → 56. Le reste de la vue reste à valider.
+
+---
+
+## Fiche : badges (`agg_deputes_badges`, `agg_groupes_badges`)
+
+Statut : ✅ validées le 2026-12-26. Niveaux 1, 2 et 3 ✔. Niveau 4 : sans objet, ce sont des distinctions propres à Deputedex.
+
+### Question
+
+« Ce député (ce groupe) a-t-il mérité ce badge, depuis quand, et où en est-il ? » Lues par la fiche député et la fiche groupe. Les seuils sont dans `ref_deputes_badges` et `ref_groupes_badges`, les formules dans l'en-tête de chaque vue.
+
+### Règles retenues (2026-12-26)
+
+1. **Un compteur** s'obtient à la N-ième occurrence, toutes législatures couvertes cumulées.
+2. **Un taux ou un classement** ne se juge que sur la valeur finale d'une législature terminée. Un badge n'est donc pas obtenu sur la législature en cours, même si la valeur affichée dépasse déjà le seuil. Un député parti avant la fin est jugé sur ses dernières valeurs.
+3. **Rapporteur** : au fond (rapporteur ou rapporteur général) d'un texte promulgué. Les avis et les rapports spéciaux du budget ne comptent pas. « Rouage » garde tous les rapporteurs.
+4. **Vétéran** reste à 3 législatures : impossible avec L16 et L17 seules, il le deviendra avec l'import de la L15 puis de la L18.
+5. **Classements Tribun et Interpellateur** : les députés à zéro ne font pas partie de la population classée. En L16, les inclure donnerait 60 « Interpellateur » au lieu de 56 ; « Tribun » ne change pas.
+
+### Tests (niveau 2)
+
+`badges.it.spec.ts`, `badges-groupes.it.spec.ts` et `badges-activite.it.spec.ts` : les badges de député et de groupe, avec les cas « atteint en cours de route mais pas à la fin » et « rapporteur pour avis ».
+
+### Contrôles sur la base (niveau 3, 2026-12-26)
+
+| Contrôle | Résultat |
+|---|---|
+| date d'obtention ⇔ au moins une obtention ; historique = nombre d'obtentions ; aucune date future | ✔ 0 écart (2 vues) |
+| taux et places dans [0, 100] | ✔ 0 écart |
+| recalcul indépendant : Frondeur, Plume, Voix décisive, Noctambule, Vétéran, Atelier d'amendements | ✔ 0 écart |
+| recalcul indépendant : Rapporteur | ✔ 9 écarts, tous des textes promulgués avant la première législature couverte |
+| taux final de Pilier (L16) = participation de la fiche député | ✔ 0 écart (617 députés) |
+| taux obtenus en L16 dont la valeur finale est sous le seuil | ✔ 0 |
+
+Effet des règles du jour (obtentions) : Fidèle au groupe 372 → 188, Rapporteur 399 → 245. Côté groupes, « Bâtisseur de coalitions » n'est plus obtenu par aucun groupe : il ne l'était qu'en L17, en cours.
