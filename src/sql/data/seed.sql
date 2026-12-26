@@ -97,6 +97,12 @@ VALUES
         (SELECT id FROM param_legislatures WHERE number = 15),
         'https://data.assemblee-nationale.fr/static/openData/repository/15/vp/syceronbrut/syseron.xml.zip',
         'syseron.xml.zip'
+    ),
+    (
+        (SELECT id FROM ref_data_domains WHERE code = 'amendements'),
+        (SELECT id FROM param_legislatures WHERE number = 15),
+        'https://data.assemblee-nationale.fr/static/openData/repository/15/loi/amendements_legis/Amendements_XV.json.zip',
+        'Amendements_XV.json.zip'
     )
 ON CONFLICT DO NOTHING;
 
