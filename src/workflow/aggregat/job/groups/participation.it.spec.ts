@@ -50,7 +50,7 @@ describe('participation des groupes (integration)', () => {
             [acteur, groupe, LEG, debut, fin, h(`${acteur}-${groupe}`)]);
 
     const scrutin = (uid: string, date: string, type: string | null = null) =>
-        pool.query(`INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, row_hash, legislature_snapshot) VALUES ($1, $2, $3, $4, $5)`,
+        pool.query(`INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, row_hash, legislature_snapshot, legislature) VALUES ($1, $2, $3, $4, $5, $5::int)`,
             [uid, date, type, h(uid), LEG]);
 
     // groupe : groupe sous lequel l'AN a publié le vote (pas forcément celui du jour).

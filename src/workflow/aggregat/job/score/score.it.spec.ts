@@ -54,7 +54,7 @@ describe('mv_deputes_score_valeurs (integration)', () => {
             [uid, acteur, LEG, type, debut, fin, qualite, h(uid)]);
 
     const scrutin = (uid: string, date: string, type: string) =>
-        pool.query(`INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, row_hash, legislature_snapshot) VALUES ($1, $2, $3, $4, $5)`,
+        pool.query(`INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, row_hash, legislature_snapshot, legislature) VALUES ($1, $2, $3, $4, $5, $5::int)`,
             [uid, date, type, h(uid), LEG]);
 
     const vote = (scrutinUid: string, acteur: string, position: string, cause?: string) =>
@@ -111,8 +111,8 @@ describe('mv_deputes_score_valeurs (integration)', () => {
         }
         // 20 amendements dont 2 adoptés.
         await pool.query(
-            `INSERT INTO amendements (uid, acteur_uid, sort, row_hash, legislature_snapshot)
-             SELECT 'IT_SC_AM' || i, $1, CASE WHEN i <= 2 THEN 'Adopté' ELSE 'Rejeté' END, 'it-sc-am' || i, $2
+            `INSERT INTO amendements (uid, acteur_uid, sort, row_hash, legislature_snapshot, legislature)
+             SELECT 'IT_SC_AM' || i, $1, CASE WHEN i <= 2 THEN 'Adopté' ELSE 'Rejeté' END, 'it-sc-am' || i, $2::int, $2::int
              FROM generate_series(1, 20) AS i`, [D1, LEG]);
         for (const dossier of ['A', 'B']) {
             await pool.query(

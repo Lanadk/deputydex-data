@@ -69,8 +69,8 @@ describe('badges des groupes : agg_groupes_badges (integration)', () => {
     async function addScrutin(n: number, day: string, leg: number, groups: Array<[string, number, number]>) {
         const uid = `VT_IT_BG_${n}`;
         await pool.query(
-            `INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, resultat_code, row_hash, legislature_snapshot)
-             VALUES ($1, $2, 'SPO', $3, $4, $5)`, [uid, day, 'adopt\u00e9', h(uid), leg]);
+            `INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, resultat_code, row_hash, legislature_snapshot, legislature)
+             VALUES ($1, $2, 'SPO', $3, $4, $5, $5::int)`, [uid, day, 'adopt\u00e9', h(uid), leg]);
         for (const [groupe, pour, contre] of groups) {
             await pool.query(
                 `INSERT INTO scrutins_groupes_agregats (scrutin_uid, groupe_id, groupe_legislature, pour, contre, abstentions, row_hash, legislature_snapshot)
@@ -80,8 +80,8 @@ describe('badges des groupes : agg_groupes_badges (integration)', () => {
 
     const addAmendment = (n: number, day: string, leg: number) =>
         pool.query(
-            `INSERT INTO amendements (uid, acteur_uid, type_auteur, date_depot, row_hash, legislature_snapshot)
-             VALUES ($1, $2, $3, $4, $5, $6)`, [`AM_IT_BG_${n}`, A, 'D\u00e9put\u00e9', day, h(`am-${n}`), leg]);
+            `INSERT INTO amendements (uid, acteur_uid, type_auteur, date_depot, row_hash, legislature_snapshot, legislature)
+             VALUES ($1, $2, $3, $4, $5, $6, $6::int)`, [`AM_IT_BG_${n}`, A, 'D\u00e9put\u00e9', day, h(`am-${n}`), leg]);
 
     beforeAll(async () => {
         pool = createTestPool();

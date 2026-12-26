@@ -15,9 +15,13 @@
 --   - Ajoute les rôles de rapporteur, chacun rattaché à son étape :
 --     code de l'étape racine (préfixe du code_acte : AN1, SN1, CMP…)
 --   - Un dossier apparaît dès qu'une de ces contributions existe ;
---     la législature retenue est le legislature_snapshot de la
---     contribution (un dossier ouvert en 16e peut recevoir des
---     amendements en 17e)
+--     la législature retenue est celle de la contribution (un
+--     dossier ouvert en 16e peut recevoir des amendements en 17e) :
+--     amendements.legislature, uid de l'acte pour un rapporteur
+--     (L16-…, à défaut celle du dossier),
+--     législature du dossier pour son auteur, du document pour un
+--     co-signataire (les textes du Sénat, sans législature, sont
+--     écartés)
 --
 -- Colonnes :
 --   - depute_uid            : identifiant technique du député
@@ -41,7 +45,7 @@ WITH contributions AS (
     -- Amendements déposés
     SELECT
         a.acteur_uid               AS depute_uid,
-        a.legislature_snapshot     AS legislature,
+        a.legislature::int     AS legislature,
         d.dossier_ref              AS dossier_uid,
         'depose'::text             AS kind,
         (a.sort = 'Adopté')        AS is_adopte,
@@ -57,7 +61,7 @@ WITH contributions AS (
     -- Amendements co-signés
     SELECT
         c.acteur_uid,
-        a.legislature_snapshot,
+        a.legislature::int,
         d.dossier_ref,
         'cosigne',
         FALSE,
@@ -73,7 +77,7 @@ WITH contributions AS (
     -- Rapporteur, rattaché à l'étape racine de l'acte
     SELECT
         r.acteur_uid,
-        r.legislature_snapshot,
+        COALESCE(substring(al.uid from '^L([0-9]+)-')::int, dos.legislature),
         al.dossier_uid,
         'rapporteur',
         FALSE,
@@ -84,19 +88,21 @@ WITH contributions AS (
         al.date_acte::date
     FROM acte_rapporteur r
              JOIN acte_legislatif al ON al.uid = r.acte_uid
+             JOIN dossier_parlementaire dos ON dos.uid = al.dossier_uid
 
     UNION ALL
 
     -- Auteur du texte
     SELECT
         i.acteur_uid,
-        i.legislature_snapshot,
+        dos.legislature,
         i.dossier_uid,
         'auteur_texte',
         FALSE,
         NULL,
         NULL::date
     FROM dossier_initiateur i
+             JOIN dossier_parlementaire dos ON dos.uid = i.dossier_uid
     WHERE i.acteur_uid IS NOT NULL
 
     UNION ALL
@@ -104,7 +110,7 @@ WITH contributions AS (
     -- Co-signataire du texte
     SELECT
         s.acteur_uid,
-        s.legislature_snapshot,
+        d.legislature,
         d.dossier_ref,
         'cosignataire_texte',
         FALSE,
@@ -114,6 +120,7 @@ WITH contributions AS (
              JOIN documents_parlementaires d ON d.uid = s.document_uid
     WHERE s.acteur_uid IS NOT NULL
       AND d.dossier_ref IS NOT NULL
+      AND d.legislature > 0
 )
 SELECT
     c.depute_uid,

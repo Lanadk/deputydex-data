@@ -42,7 +42,7 @@ WITH mandats_depute AS (
 ),
      scrutins_an AS (
          SELECT s.uid,
-                s.legislature_snapshot AS legislature,
+                s.legislature::int AS legislature,
                 s.date_scrutin,
                 make_date(CASE WHEN EXTRACT(MONTH FROM s.date_scrutin) >= 10
                                    THEN EXTRACT(YEAR FROM s.date_scrutin)::int

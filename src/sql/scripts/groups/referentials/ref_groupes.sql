@@ -33,8 +33,9 @@ ON CONFLICT (groupe_id) DO UPDATE
 
 INSERT INTO ref_groupes (groupe_id, groupe_legislature, libelle, code)
 SELECT g.id,
-       g.legislature_snapshot,
+       COALESCE(o.legislature, 0),
        'toBeDefined',
        'TBD'
 FROM groupes_parlementaires g
+         LEFT JOIN organes o ON o.uid = g.id
 ON CONFLICT (groupe_id) DO NOTHING;

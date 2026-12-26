@@ -30,7 +30,7 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS mv_scrutins_groupes_positions AS
 WITH decomptes AS (
     SELECT a.scrutin_uid,
            a.groupe_id,
-           a.legislature_snapshot      AS legislature,
+           s.legislature::int          AS legislature,
            s.type_scrutin_code,
            COALESCE(a.pour, 0)         AS pour,
            COALESCE(a.contre, 0)       AS contre,

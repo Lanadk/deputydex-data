@@ -158,7 +158,7 @@ WITH thresholds AS (
      -- ---------- Votes comparés à la position du groupe ----------
      group_votes AS (
          SELECT vd.depute_id                        AS acteur_uid,
-                s.legislature_snapshot              AS legislature,
+                s.legislature::int              AS legislature,
                 s.date_scrutin                      AS day,
                 vd.position = gp.position_reference AS with_group
          FROM votes_deputes vd
@@ -211,7 +211,7 @@ WITH thresholds AS (
 
          UNION ALL
 
-         SELECT vd.depute_id, 'decisive-vote', s.date_scrutin, s.legislature_snapshot, s.uid
+         SELECT vd.depute_id, 'decisive-vote', s.date_scrutin, s.legislature::int, s.uid
          FROM scrutins s
                   JOIN scrutins_agregats a ON a.scrutin_uid = s.uid
                   JOIN thresholds t ON t.badge = 'decisive-vote'
@@ -222,7 +222,7 @@ WITH thresholds AS (
 
          UNION ALL
 
-         SELECT acteur_uid, 'writer', date_depot, legislature_snapshot, uid
+         SELECT acteur_uid, 'writer', date_depot, legislature::int, uid
          FROM amendements
          WHERE acteur_uid IS NOT NULL
            AND type_auteur IN ('Député', 'Rapporteur')
@@ -231,28 +231,31 @@ WITH thresholds AS (
 
          -- Un dossier ne compte qu'une fois, à sa première contribution.
          SELECT c.acteur_uid, 'contributor', MIN(c.day), MIN(c.legislature), c.dossier_uid
-         FROM (SELECT i.acteur_uid, i.dossier_uid, i.legislature_snapshot AS legislature,
+         FROM (SELECT i.acteur_uid, i.dossier_uid, d.legislature,
                       (SELECT MIN(al.date_acte)::date
                        FROM acte_legislatif al
                        WHERE al.dossier_uid = i.dossier_uid) AS day
                FROM dossier_initiateur i
+                        JOIN dossier_parlementaire d ON d.uid = i.dossier_uid
                WHERE i.acteur_uid IS NOT NULL
 
                UNION ALL
 
-               SELECT r.acteur_uid, al.dossier_uid, r.legislature_snapshot, al.date_acte::date
+               SELECT r.acteur_uid, al.dossier_uid, COALESCE(substring(al.uid from '^L([0-9]+)-')::int, d.legislature), al.date_acte::date
                FROM acte_rapporteur r
-                        JOIN acte_legislatif al ON al.uid = r.acte_uid) c
+                        JOIN acte_legislatif al ON al.uid = r.acte_uid
+                        JOIN dossier_parlementaire d ON d.uid = al.dossier_uid) c
          WHERE c.day IS NOT NULL
          GROUP BY c.acteur_uid, c.dossier_uid
 
          UNION ALL
 
-         SELECT r.acteur_uid, 'rapporteur', MIN(law.date_acte)::date, MIN(law.legislature_snapshot), al.dossier_uid
+         SELECT r.acteur_uid, 'rapporteur', MIN(law.date_acte)::date, MIN(COALESCE(substring(law.uid from '^L([0-9]+)-')::int, d.legislature)), al.dossier_uid
          FROM acte_rapporteur r
                   JOIN acte_legislatif al ON al.uid = r.acte_uid
                   JOIN acte_legislatif law
                        ON law.dossier_uid = al.dossier_uid AND law.code_acte = 'PROM-PUB'
+                  JOIN dossier_parlementaire d ON d.uid = al.dossier_uid
          WHERE law.date_acte IS NOT NULL
            AND r.type_rapporteur IN ('rapporteur', 'rapporteur général')
          GROUP BY r.acteur_uid, al.dossier_uid

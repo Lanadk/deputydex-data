@@ -40,7 +40,7 @@
 --
 -- Colonnes :
 --   - depute_uid              : identifiant technique du député
---   - legislature             : législature (legislature_snapshot du scrutin)
+--   - legislature             : législature (scrutins.legislature)
 --   - total_votes             : nombre total de votes enregistrés
 --   - total_pour              : nombre de votes "pour"
 --   - total_contre            : nombre de votes "contre"
@@ -62,7 +62,7 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS agg_deputes_stats_votes AS
 WITH votes AS (
     SELECT
         vd.depute_id                                                                          AS depute_uid,
-        s.legislature_snapshot                                                                AS legislature,
+        s.legislature::int                                                                AS legislature,
 
         -- [etape:votes-par-position]
         COUNT(*)                                                                              AS total_votes,
@@ -94,7 +94,7 @@ WITH votes AS (
              -- [/etape:position-du-groupe]
     GROUP BY
         vd.depute_id,
-        s.legislature_snapshot
+        s.legislature::int
     -- [/etape:regroupement]
 ),
      mandats_depute AS (
@@ -113,7 +113,7 @@ WITH votes AS (
          SELECT DISTINCT md.acteur_uid, md.legislature, s.uid AS scrutin_uid
          FROM mandats_depute md
                   JOIN scrutins s
-                       ON s.legislature_snapshot = md.legislature
+                       ON s.legislature::int = md.legislature
                            AND s.date_scrutin BETWEEN md.debut AND md.fin
          WHERE s.type_scrutin_code IS DISTINCT FROM 'MOC'
            AND NOT EXISTS (SELECT 1

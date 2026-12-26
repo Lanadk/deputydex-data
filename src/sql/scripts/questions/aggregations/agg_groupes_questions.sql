@@ -13,7 +13,7 @@
 -- agg_debats_orateurs.
 --
 -- Colonnes :
---   - legislature : législature de l'archive (legislature_snapshot)
+--   - legislature : questions.legislature
 --   - groupe_code : code du groupe, « autres » s'il est inconnu
 --   - nb_auteurs  : députés auteurs d'au moins une question
 --   - nb_questions, nb_qg, nb_qosd, nb_qe
@@ -25,7 +25,7 @@
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_groupes_questions AS
 WITH textes AS (
-    SELECT q.legislature_snapshot      AS legislature,
+    SELECT q.legislature      AS legislature,
            COALESCE(rg.code, 'autres') AS groupe_code,
            q.acteur_uid,
            q.type_question,
@@ -35,7 +35,7 @@ WITH textes AS (
     FROM questions q
              -- [etape:groupe-de-la-source]
              LEFT JOIN ref_groupes rg
-                       ON rg.groupe_id = q.groupe_uid AND rg.groupe_legislature = q.legislature_snapshot
+                       ON rg.groupe_id = q.groupe_uid AND rg.groupe_legislature = q.legislature
              -- [/etape:groupe-de-la-source]
 ),
      nettoyes AS (

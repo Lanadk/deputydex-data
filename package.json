@@ -21,7 +21,8 @@
     "prisma:migrate-test": "ts-node prisma/migrate-test-db.ts",
     "prisma:seed": "ts-node --project tsconfig.json prisma/seed.ts",
     "prisma:pull": "prisma db pull",
-    "prisma:reset": "npm run drop-views && dotenv -e .env.local -- npx prisma migrate reset"
+    "prisma:reset": "npm run drop-views && dotenv -e .env.local -- npx prisma migrate reset",
+    "lint": "eslint src/sql"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.3.0",
@@ -40,6 +41,7 @@
     "@types/pg": "^8.16.0",
     "@types/pg-copy-streams": "^1.2.5",
     "dotenv-cli": "^11.0.0",
+    "eslint": "^10.17.0",
     "jest": "^30.4.2",
     "prisma": "^7.3.0",
     "ts-jest": "^29.4.12",

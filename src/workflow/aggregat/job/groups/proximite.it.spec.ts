@@ -31,7 +31,7 @@ describe('agg_groupes_stats_proximite_votes (integration)', () => {
 
     const scrutin = (uid: string, date: string, type: string = 'SPO') =>
         pool.query(
-            `INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, row_hash, legislature_snapshot) VALUES ($1, $2, $3, $4, $5)`,
+            `INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, row_hash, legislature_snapshot, legislature) VALUES ($1, $2, $3, $4, $5, $5::int)`,
             [uid, date, type, h(uid), LEG]);
 
     // Décompte du groupe, et position publiée par l'AN, volontairement fausse

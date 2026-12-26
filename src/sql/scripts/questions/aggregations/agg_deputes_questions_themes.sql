@@ -8,7 +8,7 @@
 -- chaque gouvernement, elle se compare sur toute la législature.
 --
 -- Colonnes :
---   - legislature  : législature de l'archive (legislature_snapshot)
+--   - legislature  : questions.legislature
 --   - acteur_uid   : auteur de la question
 --   - theme        : rubrique
 --   - nb_questions : questions du député sur ce thème
@@ -21,12 +21,12 @@
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_deputes_questions_themes AS
 SELECT
-    q.legislature_snapshot  AS legislature,
+    q.legislature  AS legislature,
     q.acteur_uid,
     btrim(q.rubrique)       AS theme,
     COUNT(*)::int           AS nb_questions,
     (ROW_NUMBER() OVER (
-        PARTITION BY q.legislature_snapshot, q.acteur_uid
+        PARTITION BY q.legislature, q.acteur_uid
         ORDER BY COUNT(*) DESC, btrim(q.rubrique)
     ))::int                 AS rang
 FROM questions q

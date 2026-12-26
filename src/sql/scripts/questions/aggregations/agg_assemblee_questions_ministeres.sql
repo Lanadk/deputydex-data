@@ -8,7 +8,7 @@
 -- les dates disent sur quelle période chaque intitulé a été interrogé.
 --
 -- Colonnes :
---   - legislature        : législature de l'archive (legislature_snapshot)
+--   - legislature        : questions.legislature
 --   - ministere          : intitulé abrégé, sous sa graphie la plus fréquente
 --   - nb_questions       : questions écrites adressées à ce ministère
 --   - nb_repondues       : avec une réponse publiée
@@ -19,7 +19,7 @@
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_assemblee_questions_ministeres AS
 SELECT
-    q.legislature_snapshot                                              AS legislature,
+    q.legislature                                              AS legislature,
     -- [etape:taux-par-ministere]
     mode() WITHIN GROUP (ORDER BY btrim(q.ministere_abrege))            AS ministere,
     COUNT(*)::int                                                       AS nb_questions,
@@ -32,7 +32,7 @@ SELECT
 FROM questions q
 -- [etape:meme-ministere]
 WHERE q.type_question = 'QE' AND btrim(q.ministere_abrege) <> ''
-GROUP BY q.legislature_snapshot, lower(regexp_replace(btrim(q.ministere_abrege), '\s+', ' ', 'g'));
+GROUP BY q.legislature, lower(regexp_replace(btrim(q.ministere_abrege), '\s+', ' ', 'g'));
 -- [/etape:meme-ministere]
 
 CREATE UNIQUE INDEX IF NOT EXISTS agg_assemblee_questions_ministeres_uq ON agg_assemblee_questions_ministeres (legislature, ministere);

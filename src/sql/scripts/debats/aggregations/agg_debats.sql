@@ -37,7 +37,7 @@ WITH titres AS (
              (code_grammaire = 'TITRE_TEXTE_DISCUSSION') IS TRUE DESC, ordre
 ),
      paragraphes AS (
-         SELECT COALESCE(substring(c.seance_uid from '^RUANR5L([0-9]+)')::int, c.legislature_snapshot) AS legislature,
+         SELECT COALESCE(substring(c.seance_uid from '^RUANR5L([0-9]+)')::int, c.legislature) AS legislature,
                 c.uid                                             AS compte_rendu_uid,
                 (c.date_seance AT TIME ZONE 'Europe/Paris')::date AS jour,
                 COALESCE(p.valeur_pts_odj, '0')                   AS point_odj,
@@ -51,8 +51,8 @@ WITH titres AS (
            -- [etape:seance-de-la-legislature]
            -- Une archive peut contenir une séance d'une autre législature : elle n'est comptée
            -- que dans la sienne, et seulement si celle-ci est importée.
-           AND COALESCE(substring(c.seance_uid from '^RUANR5L([0-9]+)')::int, c.legislature_snapshot)
-               IN (SELECT legislature_snapshot FROM debats_comptes_rendus)
+           AND COALESCE(substring(c.seance_uid from '^RUANR5L([0-9]+)')::int, c.legislature)
+               IN (SELECT legislature FROM debats_comptes_rendus)
            -- [/etape:seance-de-la-legislature]
            -- [etape:paragraphes-retenus]
            AND btrim(COALESCE(i.texte, '')) <> ''

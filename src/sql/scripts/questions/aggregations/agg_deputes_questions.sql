@@ -8,7 +8,7 @@
 -- dans le score d'activité (mv_deputes_score_valeurs).
 --
 -- Colonnes :
---   - legislature : législature de l'archive (legislature_snapshot)
+--   - legislature : questions.legislature
 --   - acteur_uid  : auteur de la question
 --   - nb_questions, nb_qg (au Gouvernement), nb_qosd (orales sans
 --     débat), nb_qe (écrites)
@@ -19,7 +19,7 @@
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_deputes_questions AS
 SELECT
-    q.legislature_snapshot                                   AS legislature,
+    q.legislature                                   AS legislature,
     q.acteur_uid,
     -- [etape:questions-du-depute]
     COUNT(*)::int                                            AS nb_questions,

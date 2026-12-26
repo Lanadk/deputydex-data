@@ -86,7 +86,7 @@ WITH deputes AS (
          SELECT DISTINCT md.acteur_uid, md.legislature, s.uid AS scrutin_uid, s.type_scrutin_code
          FROM mandats_depute md
                   JOIN scrutins s
-                       ON s.legislature_snapshot = md.legislature
+                       ON s.legislature::int = md.legislature
                            AND s.date_scrutin BETWEEN md.debut AND md.fin
          WHERE s.type_scrutin_code IN ('SPS', 'SPO')
            AND NOT EXISTS (SELECT 1
@@ -119,21 +119,22 @@ WITH deputes AS (
          GROUP BY legislature, acteur_uid
      ),
      amendements_depute AS (
-         SELECT legislature_snapshot                    AS legislature,
+         SELECT legislature::int                        AS legislature,
                 acteur_uid,
                 COUNT(*)                                AS deposes,
                 COUNT(*) FILTER (WHERE sort = 'Adopté') AS adoptes
          FROM amendements
          WHERE acteur_uid IS NOT NULL
-         GROUP BY legislature_snapshot, acteur_uid
+         GROUP BY legislature::int, acteur_uid
      ),
      rapports_depute AS (
-         SELECT r.legislature_snapshot          AS legislature,
+         SELECT COALESCE(substring(al.uid from '^L([0-9]+)-')::int, dos.legislature) AS legislature,
                 r.acteur_uid,
                 COUNT(DISTINCT al.dossier_uid) AS rapports
          FROM acte_rapporteur r
                   JOIN acte_legislatif al ON al.uid = r.acte_uid
-         GROUP BY r.legislature_snapshot, r.acteur_uid
+                  JOIN dossier_parlementaire dos ON dos.uid = al.dossier_uid
+         GROUP BY COALESCE(substring(al.uid from '^L([0-9]+)-')::int, dos.legislature), r.acteur_uid
      ),
 -- [etape:valeurs-par-theme]
      valeurs AS (

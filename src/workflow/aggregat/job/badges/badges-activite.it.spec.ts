@@ -72,8 +72,8 @@ describe("badges d'activité des députés et des groupes (integration)", () => 
     async function addScrutin(n: number, day: string, against: number[], total: [number, number]) {
         const uid = `VT_IT_BQ_${n}`;
         await pool.query(
-            `INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, resultat_code, row_hash, legislature_snapshot)
-             VALUES ($1, $2, 'SPO', 'adopté', $3, $4)`, [uid, day, h(uid), LEG]);
+            `INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, resultat_code, row_hash, legislature_snapshot, legislature)
+             VALUES ($1, $2, 'SPO', 'adopté', $3, $4, $4::int)`, [uid, day, h(uid), LEG]);
         await pool.query(
             `INSERT INTO scrutins_agregats (scrutin_uid, total_pour, total_contre, row_hash, legislature_snapshot)
              VALUES ($1, $2, $3, $4, $5)`, [uid, total[0], total[1], h(`ag-${uid}`), LEG]);

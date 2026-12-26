@@ -71,8 +71,8 @@ describe('badges des députés : agg_deputes_badges (integration)', () => {
                            total: [number, number] = [100, 10]) {
         const uid = `VT_IT_BADGE_${n}`;
         await pool.query(
-            `INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, resultat_code, row_hash, legislature_snapshot)
-             VALUES ($1, $2, 'SPO', 'adopté', $3, $4)`, [uid, day, h(uid), leg]);
+            `INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, resultat_code, row_hash, legislature_snapshot, legislature)
+             VALUES ($1, $2, 'SPO', 'adopté', $3, $4, $4::int)`, [uid, day, h(uid), leg]);
         await pool.query(
             `INSERT INTO scrutins_agregats (scrutin_uid, total_pour, total_contre, row_hash, legislature_snapshot)
              VALUES ($1, $2, $3, $4, $5)`, [uid, total[0], total[1], h(`ag-${uid}`), leg]);
@@ -89,8 +89,8 @@ describe('badges des députés : agg_deputes_badges (integration)', () => {
 
     const addAmendment = (n: number, acteur: string, day: string, leg: number) =>
         pool.query(
-            `INSERT INTO amendements (uid, acteur_uid, type_auteur, date_depot, row_hash, legislature_snapshot)
-             VALUES ($1, $2, 'Député', $3, $4, $5)`, [`AM_IT_BADGE_${n}`, acteur, day, h(`am-${n}`), leg]);
+            `INSERT INTO amendements (uid, acteur_uid, type_auteur, date_depot, row_hash, legislature_snapshot, legislature)
+             VALUES ($1, $2, 'Député', $3, $4, $5, $5::int)`, [`AM_IT_BADGE_${n}`, acteur, day, h(`am-${n}`), leg]);
 
     beforeAll(async () => {
         pool = createTestPool();
