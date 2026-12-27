@@ -69,6 +69,9 @@ model MonitorDataDownload {
   fileSize       BigInt?   @map("file_size")
   errorMessage   String?   @map("error_message")
   updatedAt      DateTime  @default(now()) @updatedAt @map("updated_at")
+  // Empreinte de l'archive au dernier import complet (législatures closes).
+  importedChecksum String?   @map("imported_checksum")
+  importedAt       DateTime? @map("imported_at")
 
   source ParamDataSource @relation(fields: [sourceId], references: [id])
 

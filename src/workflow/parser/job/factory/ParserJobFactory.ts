@@ -20,6 +20,7 @@ import {QuestionsExtractor} from "../../domain/models/QuestionsExtractor";
 import {DebatsExtractor} from "../../domain/models/DebatsExtractor";
 import {IDirectorySource} from "../../infrastructure/IDirectorySource";
 import {ParserJob} from "../parser/ParserJob";
+import {legislaturesToSkip} from "../../../_common/job/archiveSkip";
 import path from "path";
 import fs from "fs";
 import {DirectorySource} from "../../infrastructure/impl/DirectorySource";
@@ -147,6 +148,7 @@ export class ParserJobFactory {
 
             for (let i = 0; i < domains.length; i++) {
                 const domain = domains[i];
+                if ((await legislaturesToSkip(domain, logger)).includes(legislature)) continue;
                 logger.info(`  📋 Job ${i + 1}/${domains.length}: Parsing ${domain}...`);
 
                 const { job, outputDir } = this.create({ domain, legislature, logLevel });
@@ -177,7 +179,10 @@ export class ParserJobFactory {
 
         logger.info(`🏛️  Législatures trouvées : ${legislatures.join(', ')}`);
 
+        const skipped = await legislaturesToSkip(domain, logger);
+
         for (const legislature of legislatures) {
+            if (skipped.includes(legislature)) continue;
             logger.info(`\n📅 Legislature ${legislature}`);
 
             const { job, outputDir } = this.create({ domain, legislature, logLevel });

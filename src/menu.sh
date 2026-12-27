@@ -20,6 +20,10 @@ TS_NODE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/node_modules/.bin/ts-n
 # -- Download ------------------------------------------------------------------
 run_download_all()              { "$TS_NODE" ./workflow/download/job/trtCollecteData.ts; }
 
+# -- Archives closes ------------------------------------------------------------
+# Après un parsing et un import complets (FORCE_REIMPORT=1 pour les retraiter).
+run_mark_archives_imported()    { "$TS_NODE" ./workflow/_common/job/markArchivesImported.ts; }
+
 # -- Parser --------------------------------------------------------------------
 run_parser_all()                { "$TS_NODE" ./workflow/parser/job/trtCheckCollecte.ts; }
 run_parser_acteurs()            { "$TS_NODE" ./workflow/parser/job/unit-parser/parseActeurs.ts; }
@@ -153,6 +157,7 @@ workflow_init() {
     run_download_all
     run_parser_all
     run_import_all --auto-cleanup
+    run_mark_archives_imported
     run_update_all_referentials_tables
     run_all_enrichment_tables
     run_aggregate_all_one_shot
@@ -166,6 +171,7 @@ workflow_update() {
     run_download_all
     run_parser_all
     run_import_all --auto-cleanup
+    run_mark_archives_imported
     run_update_all_referentials_tables
     run_all_enrichment_tables
     run_aggregate_all_refresh

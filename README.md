@@ -284,6 +284,11 @@ qu'un domaine) :
 | Agrégation (one-shot) | `npx ts-node src/workflow/aggregat/job/trtAggregatCollecte-oneshot.ts` | ⚠️ Création initiale uniquement, non idempotent |
 | Monitoring | `npx ts-node src/workflow/_common/job/logDatasetUpdate.ts` | Enregistre un run dans `monitor_data_set_update` |
 
+**Législatures closes** : une fois importées, leurs archives ne sont plus reparsées ni réimportées (par
+domaine, tant qu'aucune archive close de ce domaine n'a changé). Après une correction de parseur ou de
+projection, les retraiter : `npx ts-node src/workflow/update/updateAll.ts --force`, ou
+`FORCE_REIMPORT=1 bash menu.sh` puis **Update**. Les jobs unitaires ne marquent rien comme importé.
+
 `--auto-cleanup` (import) supprime automatiquement les tables `*_raw` après import, sans demander de
 confirmation.
 
