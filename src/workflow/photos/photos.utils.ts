@@ -31,7 +31,7 @@ export function readReferential(sql: string): Array<PhotoRow & { id: number }> {
 export function buildInsertStatement(id: number, row: PhotoRow, createdAt: string): string {
     const escapedPath = row.photoPath.replace(/'/g, "''");
     return [
-        `INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) VALUES (${id}, '${row.acteurUid}', ${row.legislature}, '${escapedPath}', '${createdAt}') ON CONFLICT (id) DO UPDATE SET`,
+        `INSERT INTO public.ref_acteurs_photos (id, acteur_uid, legislature, photo_path, created_at) SELECT * FROM (VALUES (${id}, '${row.acteurUid}', ${row.legislature}, '${escapedPath}', '${createdAt}'::timestamp)) AS v(id, uid, leg, path, at) WHERE EXISTS (SELECT 1 FROM acteurs a WHERE a.uid = v.uid) ON CONFLICT (id) DO UPDATE SET`,
         "  acteur_uid = EXCLUDED.acteur_uid,",
         "  legislature = EXCLUDED.legislature,",
         "  photo_path = EXCLUDED.photo_path;",

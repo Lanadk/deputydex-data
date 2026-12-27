@@ -1,5 +1,8 @@
+-- Seuls les groupes deja en base sont inseres : le deploiement ne depend pas de l'import d'une
+-- nouvelle legislature (les libelles manquants arrivent au passage suivant).
 INSERT INTO ref_groupes (groupe_id, groupe_legislature, libelle, code)
-VALUES ('PO723569', 15, 'Non inscrits', 'NI-15'),
+SELECT v.groupe_id, v.groupe_legislature, v.libelle, v.code
+FROM (VALUES ('PO723569', 15, 'Non inscrits', 'NI-15'),
        ('PO730964', 15, 'La République en Marche', 'LAREM'),
        ('PO730934', 15, 'Les Républicains', 'LR'),
        ('PO730970', 15, 'Mouvement Démocrate et apparentés', 'MODEM'),
@@ -42,6 +45,8 @@ VALUES ('PO723569', 15, 'Non inscrits', 'NI-15'),
        ('PO872880', 17, 'Union des droites pour la République', 'UDDPLR'),
        ('PO840056', 17, 'Non inscrits', 'NI-17'),
        ('PO0', 17, 'Non inscrits (groupe technique)', 'NI')
+     ) AS v(groupe_id, groupe_legislature, libelle, code)
+WHERE EXISTS (SELECT 1 FROM groupes_parlementaires g WHERE g.id = v.groupe_id)
 ON CONFLICT (groupe_id) DO UPDATE
     SET libelle    = EXCLUDED.libelle,
         code       = EXCLUDED.code,
