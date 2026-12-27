@@ -4,6 +4,7 @@ import { Logger, LogLevel } from "../../../../utils/logger";
 import { confirm } from "../../../../utils/confirm";
 import { writerPool } from "../../../_common/infrastructure/db/pool";
 import { PipelineJob, Step } from "../../../_common/job/PipelineJob";
+import { legislaturesToImport } from "../../../_common/job/archiveSkip";
 
 // ==============================================================================
 // ACTEURS IMPORT JOB
@@ -38,10 +39,7 @@ async function main(): Promise<void> {
         { kind: "sqlFile", label: "[SCHEMA] Import schema", path: path.join(SCHEMA_DIR, "acteurs.schema.sql") },
     ];
 
-    const legislatures = fs
-        .readdirSync(TABLES_DIR)
-        .filter(name => /^\d+$/.test(name))
-        .sort();
+    const legislatures = await legislaturesToImport(TABLES_DIR, "acteurs", logger);
 
     for (const legislature of legislatures) {
         const dir = path.join(TABLES_DIR, legislature);
