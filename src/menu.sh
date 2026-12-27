@@ -9,6 +9,19 @@ umask 002
 # ts-node du projet (node_modules), comme le cron : jamais téléchargé à la volée.
 TS_NODE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/node_modules/.bin/ts-node"
 
+# Recherche : script déployé par deputydex-cd (rôle deploy-search), à côté de ce
+# repo. Il dit si l'indexation peut tourner et ne la lance que si oui.
+SEARCH_SYNC="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/search/search-sync.sh"
+
+# Un NON ou un échec ne doit pas fermer le menu (set -e).
+run_search() {
+    if [ ! -x "$SEARCH_SYNC" ]; then
+        echo "⚠️  Recherche non installée sur cette machine ($SEARCH_SYNC)."
+        return 0
+    fi
+    "$SEARCH_SYNC" "$@" || echo "⚠️  Recherche : code $?"
+}
+
 # ==============================================================================
 # DEPUTYDEX - MAIN MENU
 # ==============================================================================
@@ -404,6 +417,12 @@ while true; do
     echo "  w)  Warm Front Cache"
     echo " "
     echo " ----------- "
+    echo "  RECHERCHE"
+    echo " ----------- "
+    echo "  i)  Check Search Index   (l'indexation peut-elle tourner ? n'indexe rien)"
+    echo "  I)  Sync Search Index    (attend la fin de l'update, puis indexe)"
+    echo " "
+    echo " ----------- "
     echo "  UNIT JOBS"
     echo " ----------- "
     echo "  11) See unit Jobs"
@@ -431,6 +450,8 @@ while true; do
         f|F) echo "🧹 Revalidate Front Cache..." && run_front_cache_revalidate ;;
         w|W) echo "🔥 Warm Front Cache..." && run_front_cache_warm ;;
         11) unit_job_menu ;;
+        i) run_search --check ;;
+        I) echo "🔎 Sync Search Index..." && run_search ;;
         u|U) echo "🗓  Update Dataset Monitoring..." && run_monitor_dataset_update ;;
         0) echo "Bye! 👋" && exit 0 ;;
         *) echo "⚠️  Invalid option, please try again." ;;
