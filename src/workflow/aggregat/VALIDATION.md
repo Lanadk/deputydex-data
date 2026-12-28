@@ -545,7 +545,7 @@ Valeurs attendues calculées à la main : GA 9 / 12 = 75 %, GB 5 / 6 = 83,33 %.
 | somme des groupes = décompte global des scrutins (pour + contre, abstentions) | ✔ 0 écart | 1 634 votes d'écart (voir ci-dessous) |
 | recalcul indépendant depuis les votes individuels (`votes_deputes`) | 1 groupe (GDR-NUPES : 3 exprimés et 1 abstention de plus dans le décompte que dans la liste nominative) | 1 groupe (non-inscrits, voir ci-dessous) |
 
-**Défaut de l'open data : 12 scrutins de L17 (n° 489 à 501, décembre 2024).** Les 12 groupes y sont tous publiés avec l'identifiant `PO0`. L'import ne garde qu'un des décomptes par scrutin, et tous les votes nominatifs sont rangés sous les non-inscrits. Il manque ainsi environ 1 600 votes aux groupes de L17, soit 0,1 % de 1,49 million. Ce défaut touche aussi la cohésion et la proximité (les non-inscrits y sont exclus par le front). Pour corriger, il faudrait réattribuer le groupe à l'import, d'après l'appartenance de chaque votant à la date du scrutin.
+**Défaut de l'open data : 12 scrutins de L17 (n° 489 à 501, décembre 2024).** Les 12 groupes y sont tous publiés avec l'identifiant `PO0`. L'import ne garde qu'un des décomptes par scrutin, et tous les votes nominatifs sont rangés sous les non-inscrits. Il manque ainsi environ 1 600 votes aux groupes de L17, soit 0,1 % de 1,49 million. Ce défaut touche aussi la cohésion et la proximité (les non-inscrits y sont exclus par le front). **Corrigé le 2026-12-28** par l'enrichissement `scrutins/enrichment/scrutins_groupes_sans_nom.sql` : chaque votant retrouve son groupe du jour (`acteurs_groupes`) et les décomptes sont refaits. Deux autres scrutins avaient un seul groupe sous `PO0` (n° 1302 et 6256, le RN). Contrôles : effectifs du n° 489 identiques à ceux publiés pour le n° 490 le même jour, voix des groupes égales au total officiel sur tous les scrutins. Les écarts `PO0` notés dans les autres fiches datent d'avant.
 
 Résultats (taux en %) :
 
@@ -564,7 +564,7 @@ Classements hors non-inscrits, comme au front. Avant la correction, EPR était 8
 ### Reste à faire
 
 1. **Front :** réécrire le texte du thème. « S'exprimer » veut désormais dire voter pour ou contre, et l'abstention n'en fait plus partie. Il faut supprimer « plutôt qu'une absence » et la formule avec les non-votants. Le groupe « qui s'exprime le moins » est aussi celui qui s'abstient le plus : le récit qui oppose les deux notions est à revoir.
-2. **Import des scrutins :** réattribuer les groupes publiés sous `PO0` (scrutins L17 489 à 501).
+2. ~~**Import des scrutins :** réattribuer les groupes publiés sous `PO0` (scrutins L17 489 à 501).~~ Fait le 2026-12-28.
 
 ---
 ## Fiche : rémunération estimée (`mv_deputes_remuneration_jour` et sa chaîne)
