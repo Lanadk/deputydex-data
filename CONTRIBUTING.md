@@ -3,7 +3,7 @@
 Merci de l'intérêt porté à Députédex ! Ce dépôt est l'ETL de l'écosystème —
 téléchargement, parsing, import, référentiels, enrichissement et agrégation
 des données publiques de l'Assemblée nationale (voir aussi
-[`deputydex-front`](https://github.com/Lanadk/deputydex), le front/API qui
+[`deputydex-app-web`](https://github.com/Deputydex/deputydex-app-web), le front/API qui
 consomme ces données). La page [/contribute](https://deputydex.fr/contribute)
 du site donne une vue d'ensemble accessible des deux dépôts ; ce fichier est
 la référence technique côté contribution pour celui-ci.
@@ -11,7 +11,7 @@ la référence technique côté contribution pour celui-ci.
 ## Comment contribuer
 
 - 🐛 **Bug** (donnée manquante, incohérente, étape du pipeline en échec) →
-  ouvrez une [issue](https://github.com/Lanadk/deputydex-data/issues/new)
+  ouvrez une [issue](https://github.com/Deputydex/deputydex-etl/issues/new)
   détaillée : domaine concerné, commande lancée, log d'erreur.
 - 💡 **Idée / amélioration** → même chose, en précisant le cas d'usage.
 - 🔧 **Pull request** → forkez le repo, créez une branche depuis `master`,
@@ -32,7 +32,7 @@ la référence technique côté contribution pour celui-ci.
   (`domain/`, `infrastructure/`, `job/`) plutôt que d'en inventer un
   nouveau.
 - **Langue des identifiants** : le vocabulaire métier reste en français et suit le
-  [`GLOSSARY.md`](https://github.com/Lanadk/deputydex/blob/main/GLOSSARY.md) du front
+  [`GLOSSARY.md`](https://github.com/Deputydex/deputydex-app-web/blob/main/GLOSSARY.md) du front
   (`scrutin`, `depute`, `groupe`, `dossier`…) ; tout le reste s'écrit en anglais, y
   compris les helpers, paramètres, variables locales, types, CTE SQL et code de test
   (`readReferential`, pas `lireReferentiel`). On ne traduit pas un terme métier

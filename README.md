@@ -205,7 +205,7 @@ DB_USER_READER=user_app_reader
 DB_PASSWORD_READER=toto
 ```
 
-En fin d'update, la dernière étape d'`updateAll` demande au site de vider le cache des données. Sans configuration (poste local), elle est ignorée ; en prod, sa configuration est déployée par `deputydex-cd`.
+En fin d'update, la dernière étape d'`updateAll` demande au site de vider le cache des données. Sans configuration (poste local), elle est ignorée ; en prod, sa configuration est déployée par `deputydex-infrastructure`.
 
 ### 4. Premier setup
 
@@ -380,7 +380,7 @@ test  ──▶  test-integration  ──▶  build  ──▶  sync-schema*  �
   automatique (`DEPUTYDEX_API_PUSH_TOKEN`). Ne fait **que** copier le fichier : le client Prisma est
   régénéré par le build de l'API, à redéployer ensuite.
 - **`trigger-deploy`** *(push sur `master` uniquement)* — déclenche un `repository_dispatch` (`deploy-etl`)
-  vers `lanadk/deputydex-cd` (`CD_DISPATCH_TOKEN`).
+  vers `Deputydex/deputydex-infrastructure` (`CD_DISPATCH_TOKEN`).
 
 ## Travailler avec Prisma
 
@@ -470,6 +470,6 @@ version publique de ces informations.
 
 - `deputydex-data` *(ce repo)* — ETL, schéma, migrations
 - `deputydex-api` — sert les données au site, consomme le client Prisma en lecture seule
-- [`deputydex`](https://github.com/lanadk/deputydex) — le site, qui lit ses données dans l'API
-- `deputydex-cd` — déploiement continu de l'ETL, déclenché en fin de pipeline CI
+- [`deputydex-app-web`](https://github.com/Deputydex/deputydex-app-web) — le site, qui lit ses données dans l'API
+- `deputydex-infrastructure` — déploiement continu de l'ETL, déclenché en fin de pipeline CI
 - Source des données : [data.assemblee-nationale.fr](https://data.assemblee-nationale.fr/)

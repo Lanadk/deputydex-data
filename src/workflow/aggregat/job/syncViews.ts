@@ -10,7 +10,7 @@ import { recreateViews } from "./recreateView";
 // SYNC VIEWS — ALIGNER LES VUES MATÉRIALISÉES DE LA BASE SUR LE REPO
 // ==============================================================================
 // Une seule commande pour appliquer en base tous les changements de vues d'un
-// déploiement (lancée par le déploiement de l'ETL, deputydex-cd > deploy-etl-sql) :
+// déploiement (lancée par le déploiement de l'ETL, deputydex-infrastructure > deploy-etl-sql) :
 //   1. supprime les vues agg_*/mv_* retirées du registre (leur .sql a été
 //      supprimé). DROP sans CASCADE : si une vue en dépend encore, tout est
 //      annulé et le job échoue au lieu d'emporter des vues en silence ;

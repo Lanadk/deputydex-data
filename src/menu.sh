@@ -9,7 +9,7 @@ umask 002
 # ts-node du projet (node_modules), comme le cron : jamais téléchargé à la volée.
 TS_NODE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/node_modules/.bin/ts-node"
 
-# Recherche : script déployé par deputydex-cd (rôle deploy-search), à côté de ce
+# Recherche : script déployé par deputydex-infrastructure (rôle deploy-search), à côté de ce
 # repo. Il dit si l'indexation peut tourner et ne la lance que si oui.
 SEARCH_SYNC="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/search/search-sync.sh"
 
@@ -148,7 +148,7 @@ run_aggregate_questions_refresh()  { "$TS_NODE" ./workflow/aggregat/job/question
 
 # -- Cache du front --------------------------------------------------------------
 # Vide le cache serveur du front, puis le préchauffe (configuration : .env
-# déployé par deputydex-cd ; sans configuration, l'étape est ignorée).
+# déployé par deputydex-infrastructure ; sans configuration, l'étape est ignorée).
 run_front_cache_revalidate()    { "$TS_NODE" ./workflow/_common/job/revalidateFrontCache.ts || echo "⚠️  Le front n'a pas vidé son cache (voir ci-dessus)."; }
 run_front_cache_warm()          { "$TS_NODE" ./workflow/_common/job/warmFrontCache.ts; }
 

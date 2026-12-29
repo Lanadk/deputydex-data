@@ -11,7 +11,7 @@ import { Logger, LogLevel } from "../../../utils/logger";
 // recharger lui-même ses pages principales (il répond tout de suite et travaille
 // ensuite ; bilan dans ses logs). Il en fait au plus un par jour : le cron du
 // matin ne refait rien si celui d'après l'import a abouti.
-// Configuration : `.env` déployé par deputydex-cd.
+// Configuration : `.env` déployé par deputydex-infrastructure.
 //
 // Jamais bloquant : un front qui refuse ou ne répond pas est signalé en
 // avertissement, le cache se remplira au fil des visites.
