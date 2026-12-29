@@ -5,7 +5,7 @@ import { Logger, LogLevel } from "../../utils/logger";
 // ==============================================================================
 // UPDATE ALL — équivalent non interactif de `workflow_update` (menu.sh)
 // ==============================================================================
-// Point d'entrée du cron quotidien en prod (deputydex-cd > deploy-cron-jobs).
+// Point d'entrée du cron quotidien en prod (deputydex-infrastructure > deploy-cron-jobs).
 // Enchaîne download → parse → import (--auto-cleanup) → purge des anciens
 // téléchargements (7 derniers gardés) → referentials →
 // enrichment → refresh des vues matérialisées → log de monitoring → vidage du

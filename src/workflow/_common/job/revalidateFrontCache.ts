@@ -9,7 +9,7 @@ import { Logger, LogLevel } from "../../../utils/logger";
 // Le front (deputydex) garde les réponses de ses routes API en cache serveur
 // (1 jour). Une fois l'import terminé, on lui demande de vider ce cache pour
 // que les nouvelles données apparaissent tout de suite, sans redéploiement.
-// Configuration : `.env` déployé par deputydex-cd.
+// Configuration : `.env` déployé par deputydex-infrastructure.
 //
 // Sans configuration (poste local), l'étape est ignorée avec un avertissement.
 // Si le front refuse ou ne répond pas : code de sortie non nul (visible dans le

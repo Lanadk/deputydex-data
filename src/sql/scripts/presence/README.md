@@ -1,7 +1,7 @@
 # Domaine `presence` — taux de présence des députés
 
 Calcule un **taux de présence** par député, par groupe politique et pour toute l'Assemblée, sur la législature
-et mois par mois (issue front Lanadk/deputydex#103). Il n'existe pas de taux de présence officiel : chaque source
+et mois par mois (issue front Deputydex/deputydex-app-web#103). Il n'existe pas de taux de présence officiel : chaque source
 ne voit qu'une partie de l'activité. La démarche consiste donc à **observer la présence jour par jour, source par
 source, puis à consolider**, en gardant chaque étape lisible et vérifiable.
 

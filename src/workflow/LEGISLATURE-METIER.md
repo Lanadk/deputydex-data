@@ -18,7 +18,7 @@ Toutes les autres vues sont identiques.
 
 ## Déroulé
 
-Rien à lancer à la main : le merge sur `master` enchaîne `deploy-etl` puis `deploy-etl-sql` (deputydex-cd),
+Rien à lancer à la main : le merge sur `master` enchaîne `deploy-etl` puis `deploy-etl-sql` (deputydex-infrastructure),
 qui rejoue référentiels et enrichment puis `syncViews.ts --yes`. Celui-ci recrée les vues dont le `.sql`
 a changé, et celles qui les lisent, puis vide le cache du front.
 
@@ -27,7 +27,7 @@ a changé, et celles qui les lisent, puis vide le cache du front.
    fois). Chaque domaine est recréé dans une transaction, pendant laquelle les lectures du front sur
    ses vues **attendent** : surtout `amendements` (4 min 30), `scrutins` (2 min 30, 26 vues) et
    `groups` (2 min). Prévoir une heure creuse.
-3. **Merger la PR**, puis suivre le workflow « Deploy ETL (prod) » dans deputydex-cd. La sortie de
+3. **Merger la PR**, puis suivre le workflow « Deploy ETL (prod) » dans deputydex-infrastructure. La sortie de
    `syncViews` liste les vues recréées.
 4. **Préchauffer le cache** (facultatif, sinon le cron s'en charge le lendemain) : menu, option `w`.
 

@@ -109,7 +109,7 @@ Les vues créées avant ce mécanisme sont toutes « empreinte inconnue » : un 
    l'ordre du registre (même mécanique que `recreateView.ts --stale`, une transaction par domaine) ;
 3. vide le cache du front.
 
-Sans changement, il ne fait rien : le déploiement de l'ETL le lance à chaque push (deputydex-cd, rôle
+Sans changement, il ne fait rien : le déploiement de l'ETL le lance à chaque push (deputydex-infrastructure, rôle
 `deploy-etl-sql`), après les référentiels et l'enrichissement. Une vue créée ou recréée part des données du
 moment ; les autres sont rafraîchies par le cron quotidien. Sans `--yes`, il liste seulement ce qu'il ferait.
 
@@ -168,7 +168,7 @@ on l'ajoute au contrat.
 
 ## Créer une vue manquante en prod (déploiement en attendant l'automatisation complète)
 
-Le déploiement (`prisma migrate deploy`, voir le rôle `deploy-etl` de `deputydex-cd`) ne crée **aucune** vue
+Le déploiement (`prisma migrate deploy`, voir le rôle `deploy-etl` de `deputydex-infrastructure`) ne crée **aucune** vue
 matérialisée — c'est le rôle de ces jobs d'aggregat. Depuis que `aggregation-oneshot.ts` est idempotent, on
 peut le rejouer sans risque après un déploiement pour rattraper une vue nouvellement ajoutée :
 
@@ -179,7 +179,7 @@ npx ts-node src/workflow/aggregat/job/<domaine>/aggregation-oneshot.ts
 ```
 
 contre la base de prod (`DB_URL` pointé dessus). Les vues déjà existantes sont ignorées ; seule la vue
-manquante est créée. Côté `deputydex-cd`, le rôle Ansible `deploy-etl-sql` (playbook dédié, chaîné juste après
+manquante est créée. Côté `deputydex-infrastructure`, le rôle Ansible `deploy-etl-sql` (playbook dédié, chaîné juste après
 `deploy-etl` — qui lui reste Prisma-only) exécute maintenant cette étape automatiquement à chaque déploiement,
 avec les jobs referentials et enrichment — voir `ansible/roles/deploy-etl-sql/tasks/main.yml`.
 
