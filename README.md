@@ -12,7 +12,7 @@ Pipeline ETL qui télécharge, parse et charge les données ouvertes de l'**Asse
 PostgreSQL, via [Prisma](https://www.prisma.io/).
 
 Ce repo est le **propriétaire exclusif du schéma de base de données** (`prisma/schema.prisma`) et de ses
-migrations. Le frontend ([`deputedex`](#lécosystème-deputedex)) consomme le client Prisma généré ici en
+migrations. L'API du site ([`deputydex-api`](#lécosystème-deputedex)) consomme le client Prisma généré ici en
 **lecture seule** et ne doit jamais exécuter de migration.
 
 ## Sommaire
@@ -58,7 +58,7 @@ composites `Init` / `Update` du menu interactif enchaînent l'ensemble du pipeli
 - **Prisma 7** (`@prisma/client` + `@prisma/adapter-pg`) pour le schéma, les migrations et les accès typés
 - **pg** / **pg-copy-streams** pour les imports bulk via `COPY`
 - **Jest** (`ts-jest`) pour les tests unitaires et d'intégration
-- **GitHub Actions** pour la CI et la synchronisation du schéma vers le frontend
+- **GitHub Actions** pour la CI et la synchronisation du schéma vers l'API
 
 ## Architecture du pipeline
 
@@ -80,7 +80,7 @@ data.assemblee-nationale.fr
         ▼
    [ MONITORING   ] workflow/_common      → monitor_data_set_update
         ▼
-   Base PostgreSQL (Prisma) ──── lecture seule ────▶ repo frontend `deputedex`
+   Base PostgreSQL (Prisma) ──── lecture seule ────▶ `deputydex-api` ──▶ site
 ```
 
 Le dossier `data/` (téléchargements bruts + JSON parsés) vit **en dehors de ce repo**, en sibling directory
@@ -200,12 +200,12 @@ DB_PASSWORD=dev
 DB_USER_WRITER=user_etl_writer
 DB_PASSWORD_WRITER=toto
 
-# Rôle App reader — lecture seule, utilisé par le frontend
+# Rôle App reader — lecture seule, utilisé en lecture seule (recherche)
 DB_USER_READER=user_app_reader
 DB_PASSWORD_READER=toto
 ```
 
-En fin d'update, la dernière étape d'`updateAll` vide le cache serveur du front. Sans configuration (poste local), elle est ignorée ; en prod, sa configuration est déployée par `deputydex-cd`.
+En fin d'update, la dernière étape d'`updateAll` demande au site de vider le cache des données. Sans configuration (poste local), elle est ignorée ; en prod, sa configuration est déployée par `deputydex-cd`.
 
 ### 4. Premier setup
 
@@ -376,9 +376,9 @@ test  ──▶  test-integration  ──▶  build  ──▶  sync-schema*  �
   puis `npm run test:integration`
 - **`build`** — `tsc --noEmit` : garde-fou de compilation (aucun bundler, aucun `dist/` consommé)
 - **`sync-schema`** *(push sur `master` uniquement)* — si `prisma/schema.prisma` a changé, le copie tel quel
-  vers `main` du repo frontend (`lanadk/deputydex`, chemin `app/infrastructure/db/prisma/schema.prisma`) via
-  un commit automatique (`DEPUTYDEX_PUSH_TOKEN`). Ne fait **que** copier le fichier : `prisma generate` doit
-  toujours être relancé côté frontend (normalement fait par son propre build).
+  vers `main` de `deputydex-api` (chemin `src/infrastructure/db/prisma/schema.prisma`) via un commit
+  automatique (`DEPUTYDEX_API_PUSH_TOKEN`). Ne fait **que** copier le fichier : le client Prisma est
+  régénéré par le build de l'API, à redéployer ensuite.
 - **`trigger-deploy`** *(push sur `master` uniquement)* — déclenche un `repository_dispatch` (`deploy-etl`)
   vers `lanadk/deputydex-cd` (`CD_DISPATCH_TOKEN`).
 
@@ -386,7 +386,7 @@ test  ──▶  test-integration  ──▶  build  ──▶  sync-schema*  �
 
 Prisma est utilisé à deux endroits dans l'écosystème Deputedex :
 - **Backend ETL** (ce repo) : gère le schéma, les migrations et les imports.
-- **Frontend** (`deputedex`) : utilise le client Prisma généré, en lecture seule, **jamais** de migration.
+- **API** (`deputydex-api`) : utilise le client Prisma généré, en lecture seule, **jamais** de migration.
 
 ### Modifier le schéma
 
@@ -399,8 +399,8 @@ Prisma est utilisé à deux endroits dans l'écosystème Deputedex :
    Cette commande génère le SQL dans `prisma/migrations/`, l'applique sur la base locale (`.env.local`) et
    régénère le client automatiquement.
 3. **Pousser sur `master`** : le job `sync-schema` de la CI détecte le diff sur `schema.prisma` et le
-   commit directement sur `main` du repo frontend (voir [CI/CD](#cicd)). Penser à relancer `prisma generate`
-   côté frontend.
+   commit directement sur `main` de `deputydex-api` (voir [CI/CD](#cicd)). Penser à y relancer
+   `npm run prisma:generate` en local.
 
 ### Commandes Prisma
 
@@ -414,7 +414,7 @@ Prisma est utilisé à deux endroits dans l'écosystème Deputedex :
 | `npm run drop-views` | Supprime les vues avant un reset | Utilisé par `prisma:reset` |
 | `npm run prisma:reset` | `drop-views` + `prisma migrate reset` | ⚠️ Destructif — drop toutes les tables |
 
-**⚠️ Ne jamais exécuter `prisma migrate` depuis le repo frontend** — les migrations sont gérées
+**⚠️ Ne jamais exécuter `prisma migrate` depuis `deputydex-api`** — les migrations sont gérées
 exclusivement par ce repo ETL.
 
 ### Utiliser le client généré
@@ -449,8 +449,8 @@ docker compose down -v       # ⚠️ reset complet, supprime le volume de donn�
   [Import : raw → snapshot → final](#import--raw--snapshot--final)) — aucune action manuelle nécessaire.
 - **Tables `*_raw` qui traînent après un import interrompu** : relancer le job d'import unitaire concerné
   avec `--auto-cleanup`, ou répondre `y` à l'invite de nettoyage.
-- **Frontend désynchronisé du schéma** : vérifier que le job `sync-schema` de la CI est passé sur le dernier
-  push `master`, puis que `prisma generate` a bien été relancé côté frontend.
+- **API désynchronisée du schéma** : vérifier que le job `sync-schema` de la CI est passé sur le dernier
+  push `master`, puis que `prisma generate` a bien été relancé dans `deputydex-api`.
 
 ## Licence
 
@@ -469,6 +469,7 @@ version publique de ces informations.
 ## L'écosystème Deputedex
 
 - `deputydex-data` *(ce repo)* — ETL, schéma, migrations
-- [`deputedex`](https://github.com/lanadk/deputydex) — frontend, consomme le client Prisma en lecture seule
+- `deputydex-api` — sert les données au site, consomme le client Prisma en lecture seule
+- [`deputydex`](https://github.com/lanadk/deputydex) — le site, qui lit ses données dans l'API
 - `deputydex-cd` — déploiement continu de l'ETL, déclenché en fin de pipeline CI
 - Source des données : [data.assemblee-nationale.fr](https://data.assemblee-nationale.fr/)
