@@ -1,6 +1,6 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="Base : démarrer" type="js.build_tools.npm">
-    <package-json value="$PROJECT_DIR$/../deputydex-dev/package.json" />
+    <package-json value="$PROJECT_DIR$/../deputydex-local/package.json" />
     <command value="run" />
     <scripts>
       <script value="db" />
