@@ -44,8 +44,8 @@ la référence technique côté contribution pour celui-ci.
 - **Ce dépôt est l'unique propriétaire du schéma de base de données.** Si
   votre PR modifie `prisma/schema.prisma`, elle doit inclure la migration
   générée (`npm run prisma:migrate-dev`). Le job CI `sync-schema` réplique
-  ensuite automatiquement le fichier vers `deputydex-front` au merge sur
-  `master` — n'éditez jamais le schéma directement côté front.
+  ensuite automatiquement le fichier vers `deputydex-api` au merge sur
+  `master` — n'éditez jamais le schéma directement là-bas.
 
 **Vous touchez à un fichier de `src/sql/scripts/`** : le site en surligne des passages.
 Suivez le mode opératoire des balises, [`src/sql/BALISES-METHODOLOGIE.md`](./src/sql/BALISES-METHODOLOGIE.md).

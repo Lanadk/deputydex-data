@@ -120,23 +120,24 @@ jobs:
           filters: |
             schema:
               - 'prisma/schema.prisma'
-      - name: Checkout deputydex
+      - name: Checkout deputydex-api
         if: steps.filter.outputs.schema == 'true'
         uses: actions/checkout@v4
         with:
-          repository: lanadk/deputydex
+          repository: Deputydex/deputydex-api
           ref: main
-          token: ${{ secrets.DEPUTYDEX_PUSH_TOKEN }}
-          path: deputydex
-      - name: Sync schema.prisma into deputydex
+          token: ${{ secrets.DEPUTYDEX_API_PUSH_TOKEN }}
+          path: deputydex-api
+      - name: Sync schema.prisma into deputydex-api
         if: steps.filter.outputs.schema == 'true'
         run: |
-          mkdir -p deputydex/app/infrastructure/db/prisma
-          cp prisma/schema.prisma deputydex/app/infrastructure/db/prisma/schema.prisma
-          cd deputydex
+          # Sans mkdir : si le dossier a changé de place, le job doit échouer, pas
+          # déposer un schéma que personne ne lit.
+          cp prisma/schema.prisma deputydex-api/src/infrastructure/db/prisma/schema.prisma
+          cd deputydex-api
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add app/infrastructure/db/prisma/schema.prisma
+          git add src/infrastructure/db/prisma/schema.prisma
           if git diff --staged --quiet; then
             echo "schema.prisma already in sync, nothing to commit"
           else
