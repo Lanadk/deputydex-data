@@ -463,7 +463,7 @@ et son identité visuelle (protégés séparément, pas de réutilisation sans
 autorisation), ainsi que les données parlementaires elles-mêmes (régies par
 la Licence Ouverte / Open Licence Etalab de l'Assemblée nationale). Voir
 [`NOTICE.md`](./NOTICE.md) pour le détail du périmètre, et la page
-[Mentions légales](https://deputydex.fr/mentions-legales) du site pour la
+[Mentions légales](https://deputedex.fr/mentions-legales) du site pour la
 version publique de ces informations.
 
 ## L'écosystème Deputedex
