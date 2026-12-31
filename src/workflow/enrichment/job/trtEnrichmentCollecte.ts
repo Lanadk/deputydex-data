@@ -33,6 +33,16 @@ async function main(): Promise<void> {
         },
         {
             kind: "sqlFile",
+            label: "Amendement voted by each scrutin",
+            path: path.join(scriptsDir, "amendements/enrichment/scrutins_amendements.sql"),
+        },
+        {
+            kind: "sqlFile",
+            label: "Amendement debated in each point",
+            path: path.join(scriptsDir, "amendements/enrichment/debats_points_amendements.sql"),
+        },
+        {
+            kind: "sqlFile",
             label: "[VERIFY] Final row counts",
             path: path.join(scriptsDir, "_shared/verify_final_count_enrichment_tables.sql"),
         },

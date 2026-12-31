@@ -303,7 +303,7 @@ Le schéma (`prisma/schema.prisma`) couvre les domaines suivants :
 | **Députés & Scrutins** | `Deputes`, `Scrutins`, `ScrutinsGroupes`, `VotesDeputes`, `ScrutinsAgregats`, `ScrutinsGroupesAgregats` | Scrutins publics, votes individuels, résultats agrégés par scrutin et par groupe |
 | **Mandats** | `Mandats`, `MandatsSuppleants` | Mandats successifs d'un acteur et leurs suppléants |
 | **Référentiels** | `GroupesParlementaires`, `RefGroupes`, `RefGroupesFondation`, `RefScrutinType`, `RefOrganeType`, `RefActeursPhotos` | Groupes parlementaires (dont année de fondation, site officiel), types de scrutin/organe, photos |
-| **Amendements** | `amendements`, `amendements_co_auteurs` | Amendements déposés et leurs co-auteurs |
+| **Amendements** | `amendements`, `amendements_co_auteurs`, `scrutins_amendements`, `debats_points_amendements` | Amendements déposés, leurs co-auteurs, et les scrutins et débats qui portent sur eux (liens déduits à l'enrichissement) |
 | **Dossiers législatifs** | `DossierParlementaire`, `DossierInitiateur`, `ActeLegislatif`, `ActeRapporteur`, `ActeTexteAssocie`, `ActeReunion`, `ActeVote`, `ActeDecision` | Dossiers parlementaires et l'arbre hiérarchique de leurs actes (lecture, rapport, réunion, vote, décision) |
 | **Documents** | `documents`, `documents_classifications`, `documents_auteurs`, `documents_co_signataires`, `documents_organes_referents`, `documents_imprimeries`, `documents_depot_amendements` | Documents parlementaires (textes, rapports…), leurs auteurs et métadonnées d'impression |
 

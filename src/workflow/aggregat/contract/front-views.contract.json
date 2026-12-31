@@ -845,5 +845,24 @@
         "votants": "integer",
         "position": "text",
         "position_reference": "text"
+    },
+    "mv_amendements_liste": {
+        "uid": "text",
+        "legislature": "integer",
+        "legislature_close": "boolean",
+        "numero": "text",
+        "article": "text",
+        "issue": "text",
+        "date_depot": "date",
+        "instance": "text",
+        "organe_libelle": "text",
+        "type_auteur": "text",
+        "acteur_uid": "text",
+        "auteur": "text",
+        "groupe_code": "text",
+        "dossier_uid": "text",
+        "dossier_titre": "text",
+        "est_sous_amendement": "boolean",
+        "a_credits": "boolean"
     }
 }
