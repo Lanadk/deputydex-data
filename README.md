@@ -1,12 +1,5 @@
 # DeputedexData 🏛️
 
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=Deputydex_deputydex-etl&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=Deputydex_deputydex-etl)
-[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=Deputydex_deputydex-etl&metric=coverage)](https://sonarcloud.io/summary/new_code?id=Deputydex_deputydex-etl)
-[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=Deputydex_deputydex-etl&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=Deputydex_deputydex-etl)
-[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=Deputydex_deputydex-etl&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=Deputydex_deputydex-etl)
-[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=Deputydex_deputydex-etl&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=Deputydex_deputydex-etl)
-[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=Deputydex_deputydex-etl&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=Deputydex_deputydex-etl)
-
 Pipeline ETL qui télécharge, parse et charge les données ouvertes de l'**Assemblée nationale française**
 (acteurs, mandats, groupes, scrutins, votes, amendements, dossiers et documents parlementaires) dans une base
 PostgreSQL, via [Prisma](https://www.prisma.io/).
