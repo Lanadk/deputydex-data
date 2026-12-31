@@ -11,6 +11,7 @@ import { VIEWS as REMUNERATION_VIEWS } from "./job/remuneration/aggregation-ones
 import { VIEWS as SCORE_VIEWS } from "./job/score/aggregation-oneshot";
 import { VIEWS as QUESTIONS_VIEWS } from "./job/questions/aggregation-oneshot";
 import { VIEWS as AMENDEMENTS_VIEWS } from "./job/amendements/aggregation-oneshot";
+import { VIEWS as DOSSIERS_VIEWS } from "./job/dossiers/aggregation-oneshot";
 import { VIEWS as BADGES_VIEWS } from "./job/badges/aggregation-oneshot";
 
 // ==============================================================================
@@ -38,6 +39,8 @@ const DOMAINS: Array<{ label: string; views: readonly string[] }> = [
     { label: "score", views: SCORE_VIEWS },
     { label: "questions", views: QUESTIONS_VIEWS },
     { label: "amendements", views: AMENDEMENTS_VIEWS },
+    // Lit les débats et les amendements.
+    { label: "dossiers", views: DOSSIERS_VIEWS },
     { label: "badges", views: BADGES_VIEWS },
 ];
 

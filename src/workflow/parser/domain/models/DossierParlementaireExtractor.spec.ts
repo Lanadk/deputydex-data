@@ -98,6 +98,37 @@ describe('DossiersParlementairesExtractor', () => {
         expect(actes[1]).toMatchObject({ uid: 'ACT2', dossier_uid: 'DLR5L17B1', parent_acte_uid: 'ACT1', type_acte: 'UNKNOWN' });
     });
 
+    it('extracts the law, the constitutional decision and the outcome of a motion', async () => {
+        const extractor = new DossiersParlementairesExtractor(17);
+        const { filePath, cleanup: c } = writeTempJsonFile(baseDossier({
+            actesLegislatifs: {
+                acteLegislatif: [
+                    {
+                        uid: 'PROM', titreLoi: 'LOI n° 2021-1018', codeLoi: '2021-1018',
+                        infoJO: { urlLegifrance: 'http://ancienne-adresse' },
+                        urlEcheancierLoi: 'https://www.legifrance.gouv.fr/dossierlegislatif/JORFDOLE1/?detailType=ECHEANCIER',
+                    },
+                    { uid: 'CC', numDecision: '883', urlConclusion: 'http://conseil/883', statutConclusion: { fam_code: 'TCD01', libelle: 'Conforme' } },
+                    { uid: 'MOTION', decision: { fam_code: 'TSORTMOT02', libelle: 'Motion rejetée' } },
+                ],
+            },
+        }));
+        cleanup = c;
+
+        await extractor.processFile(filePath);
+        const tables = extractor.getTables();
+
+        expect(tables.acteLegislatif).toEqual([
+            expect.objectContaining({
+                uid: 'PROM', precision_acte: 'LOI n° 2021-1018', reference: '2021-1018',
+                url: 'https://www.legifrance.gouv.fr/dossierlegislatif/JORFDOLE1/',
+            }),
+            expect.objectContaining({ uid: 'CC', precision_acte: null, reference: '883', url: 'http://conseil/883' }),
+            expect.objectContaining({ uid: 'MOTION', precision_acte: null, reference: null, url: null }),
+        ]);
+        expect(tables.acteDecision.map((d) => d.libelle)).toEqual(['Conforme', 'Motion rejetée']);
+    });
+
     it('extracts rapporteurs, textesAssocies (both single and array forms), reunion, votes and decision for an acte', async () => {
         const extractor = new DossiersParlementairesExtractor(17);
         const data = baseDossier({

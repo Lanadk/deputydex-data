@@ -1236,6 +1236,13 @@ model ActeLegislatif {
   organe_uid    String?
   date_acte     DateTime?
 
+  // Ce que l'étape précise : titre de la loi, cas de saisine, type de motion ou de déclaration.
+  precision_acte String?
+  // Numéro de la loi ou de la décision du Conseil constitutionnel.
+  reference      String?
+  // Page officielle de la loi (Légifrance) ou de la décision.
+  url            String?
+
   row_hash             String @db.Text
   legislature_snapshot Int    @db.Integer
 
