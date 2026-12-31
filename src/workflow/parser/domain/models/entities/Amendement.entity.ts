@@ -1,3 +1,25 @@
+export interface CreditMontants {
+    libelle: string;
+    /** Autorisations d'engagement, en euros : variation nette. */
+    ae: number;
+    /** Crédits de paiement, en euros : variation nette. */
+    cp: number;
+}
+
+export interface CreditProgramme extends CreditMontants {
+    /** modification, création ou suppression du programme. */
+    action: string | null;
+    /** Détail d'un programme (« dont titre 2 »). */
+    lignes: CreditMontants[];
+}
+
+/** Tableau d'un amendement de crédits : il tient lieu de dispositif. */
+export interface AmendementCredits {
+    programmes: CreditProgramme[];
+    solde_ae: number;
+    solde_cp: number;
+}
+
 export interface Amendement {
     uid: string;
     chronotag: string | null;
@@ -12,6 +34,8 @@ export interface Amendement {
     // refs
     examen_ref: string | null;
     texte_leg_ref: string | null;
+    amendement_parent_uid: string | null; // amendement visé par un sous-amendement
+    discussion_identique_id: string | null; // commun aux amendements identiques d'un texte
 
     // auteur principal (signataires.auteur)
     acteur_uid: string | null;
@@ -22,11 +46,13 @@ export interface Amendement {
     division_titre: string | null;
     division_type: string | null;
     division_avant_apres: string | null;
+    division_url: string | null; // chemin sur assemblee-nationale.fr
     alinea_numero: string | null;
 
     // corps.contenuAuteur
     dispositif: string | null;
     expose_sommaire: string | null;
+    credits: AmendementCredits | null;
 
     // cycleDeVie
     date_depot: string | null;

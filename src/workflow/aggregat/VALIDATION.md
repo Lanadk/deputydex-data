@@ -37,6 +37,7 @@ Ordre de travail : présence, puis rémunération (art. 159), puis votes (partic
 | presence | agg_groupes_presence_mensuelle | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
 | presence | agg_groupes_presence_annuelle | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
 | presence | agg_assemblee_presence | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
+| acteurs | agg_assemblee_parite_mensuelle | ✔ | – | — |
 | presence | agg_assemblee_presence_mensuelle | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
 | presence | agg_assemblee_presence_annuelle | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
 | presence | agg_assemblee_presence_jour | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants + recoupement AN) |
@@ -58,6 +59,8 @@ Ordre de travail : présence, puis rémunération (art. 159), puis votes (partic
 | remuneration | mv_deputes_scrutins_sessions | – | ✔ | ✅ |
 | remuneration | agg_deputes_remuneration_simulation | ✔ | ✔ | ✅ |
 | remuneration | agg_assemblee_remuneration_simulation | ✔ | ✔ | ✅ |
+| badges | agg_deputes_badges | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants) |
+| badges | agg_groupes_badges | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants) |
 | groups | agg_groupes_stats_cohesion_legislature | ✔ | ✔ | ✅ (2026-12-11, fixtures + invariants) |
 | groups | agg_groupes_stats_cohesion_mensuelle | ✔ | ✔ | ✅ (2026-12-11, fixtures + invariants) |
 | groups | agg_groupes_stats_participation_legislature | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants) |
@@ -71,6 +74,7 @@ Ordre de travail : présence, puis rémunération (art. 159), puis votes (partic
 | groups | agg_groupes_stats_votes_bilan | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants) |
 | groups | agg_assemblee_stats_participation_legislature | – | ✔ | ✅ (2026-12-08, fixtures + invariants) |
 | deputes | agg_deputes_stats_votes | ✔ | ✔ | ✅ (2026-12-08, fixtures + invariants) |
+| scrutins | mv_scrutins_groupes_positions | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants) |
 | deputes | agg_deputes_cards | ✔ | – | — |
 | deputes | agg_deputes_tendances_recentes | ✔ | – | — |
 | deputes | agg_deputes_dossiers_contributions | ✔ | – | — |
@@ -99,6 +103,32 @@ Ordre de travail : présence, puis rémunération (art. 159), puis votes (partic
 | acteurs | agg_acteurs_stats_geographie_naissance | – | – | — |
 | calendar | agg_activity_calendar_mv | ✔ | – | — |
 | calendar | agg_activity_calendar_details_mv | ✔ | – | — |
+| amendements | mv_amendements_issues | – | – | — |
+| amendements | mv_amendements_volumes | – | – | — |
+| amendements | agg_assemblee_amendements | ✔ | ✔ | — |
+| amendements | agg_assemblee_amendements_dossiers | ✔ | – | — |
+| amendements | agg_deputes_amendements | ✔ | ✔ | — |
+| amendements | agg_groupes_amendements | ✔ | ✔ | — |
+| amendements | agg_groupes_amendements_cosignatures | ✔ | ✔ | — |
+| dossiers | mv_dossiers_scrutins | – | – | — |
+| dossiers | mv_dossiers_debats | – | – | — |
+| debats | agg_debats | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
+| debats | agg_debats_camps | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
+| debats | agg_debats_orateurs | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
+| debats | agg_deputes_debats | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
+| presence | agg_methodologie_mesures | ✔ | ✔ | — |
+| questions | agg_assemblee_questions | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
+| questions | agg_assemblee_questions_ministeres | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
+| questions | agg_assemblee_questions_reponses | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
+| questions | agg_assemblee_questions_themes | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
+| questions | agg_deputes_questions | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
+| questions | agg_deputes_questions_themes | – | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
+| questions | agg_groupes_questions | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
+| score | mv_deputes_score_valeurs | – | – | — |
+| score | agg_deputes_score | ✔ | – | — |
+| score | agg_deputes_score_themes | ✔ | – | — |
+| score | agg_groupes_score | ✔ | – | — |
+| score | agg_groupes_score_themes | ✔ | – | — |
 
 ---
 
@@ -517,7 +547,7 @@ Valeurs attendues calculées à la main : GA 9 / 12 = 75 %, GB 5 / 6 = 83,33 %.
 | somme des groupes = décompte global des scrutins (pour + contre, abstentions) | ✔ 0 écart | 1 634 votes d'écart (voir ci-dessous) |
 | recalcul indépendant depuis les votes individuels (`votes_deputes`) | 1 groupe (GDR-NUPES : 3 exprimés et 1 abstention de plus dans le décompte que dans la liste nominative) | 1 groupe (non-inscrits, voir ci-dessous) |
 
-**Défaut de l'open data : 12 scrutins de L17 (n° 489 à 501, décembre 2024).** Les 12 groupes y sont tous publiés avec l'identifiant `PO0`. L'import ne garde qu'un des décomptes par scrutin, et tous les votes nominatifs sont rangés sous les non-inscrits. Il manque ainsi environ 1 600 votes aux groupes de L17, soit 0,1 % de 1,49 million. Ce défaut touche aussi la cohésion et la proximité (les non-inscrits y sont exclus par le front). Pour corriger, il faudrait réattribuer le groupe à l'import, d'après l'appartenance de chaque votant à la date du scrutin.
+**Défaut de l'open data : 12 scrutins de L17 (n° 489 à 501, décembre 2024).** Les 12 groupes y sont tous publiés avec l'identifiant `PO0`. L'import ne garde qu'un des décomptes par scrutin, et tous les votes nominatifs sont rangés sous les non-inscrits. Il manque ainsi environ 1 600 votes aux groupes de L17, soit 0,1 % de 1,49 million. Ce défaut touche aussi la cohésion et la proximité (les non-inscrits y sont exclus par le front). **Corrigé le 2026-12-28** par l'enrichissement `scrutins/enrichment/scrutins_groupes_sans_nom.sql` : chaque votant retrouve son groupe du jour (`acteurs_groupes`) et les décomptes sont refaits. Deux autres scrutins avaient un seul groupe sous `PO0` (n° 1302 et 6256, le RN). Contrôles : effectifs du n° 489 identiques à ceux publiés pour le n° 490 le même jour, voix des groupes égales au total officiel sur tous les scrutins. Les écarts `PO0` notés dans les autres fiches datent d'avant.
 
 Résultats (taux en %) :
 
@@ -536,7 +566,7 @@ Classements hors non-inscrits, comme au front. Avant la correction, EPR était 8
 ### Reste à faire
 
 1. **Front :** réécrire le texte du thème. « S'exprimer » veut désormais dire voter pour ou contre, et l'abstention n'en fait plus partie. Il faut supprimer « plutôt qu'une absence » et la formule avec les non-votants. Le groupe « qui s'exprime le moins » est aussi celui qui s'abstient le plus : le récit qui oppose les deux notions est à revoir.
-2. **Import des scrutins :** réattribuer les groupes publiés sous `PO0` (scrutins L17 489 à 501).
+2. ~~**Import des scrutins :** réattribuer les groupes publiés sous `PO0` (scrutins L17 489 à 501).~~ Fait le 2026-12-28.
 
 ---
 ## Fiche : rémunération estimée (`mv_deputes_remuneration_jour` et sa chaîne)
@@ -652,7 +682,7 @@ Session en cours 2026-2027 : 7 SPS, 117 paliers provisoires dont 19 de ⅔, rien
 
 ## Fiche : participation aux votes (`agg_deputes_stats_votes` et vues de groupe)
 
-Statut : ✅ validée le 2026-12-08, les 5 vues portent l'en-tête `OK VALIDE`. Niveaux 1, 2 et 3 ✔ ; niveau 4 par les décomptes de scrutins.
+Statut : ✅ validée le 2026-12-08 (fidélité ajoutée le 2026-12-26, fiche « fidélité au groupe »), les 5 vues portent l'en-tête `OK VALIDE`. Niveaux 1, 2 et 3 ✔ ; niveau 4 par les décomptes de scrutins.
 
 Vues : `agg_deputes_stats_votes`, `agg_groupes_stats_participation_legislature`, `agg_groupes_stats_participation_mensuelle`, `agg_groupes_stats_votes_bilan`, `agg_assemblee_stats_participation_legislature`.
 
@@ -727,3 +757,185 @@ Bilan L17 : `nb_scrutins` 10 363 → 10 340 (motions de censure retirées).
 ### Recoupement (niveau 4, 2026-12-08)
 
 Les décomptes de scrutins (base de tous les taux) sont ceux recoupés avec le site de l'AN dans la fiche présence (scrutins 3709 et 10363). L'AN ne publie pas de taux de participation par député ou par groupe : pas d'autre recoupement officiel possible.
+
+---
+
+## Fiche : fidélité au groupe et votes rebelles (`mv_scrutins_groupes_positions`, `agg_deputes_stats_votes`)
+
+Statut : ✅ validée le 2026-12-26. Niveaux 1, 2 et 3 ✔. Niveau 4 : l'AN ne publie pas de fidélité par député.
+
+### Question
+
+« Quand ce député vote, vote-t-il comme son groupe ? » Lue par la fiche député (fidélité, votes rebelles), l'accueil (tendances récentes), la fiche scrutin et les votes récents (vote rebelle), et les badges « Fidèle au groupe » et « Frondeur ».
+
+### Ce qui était faux
+
+La fidélité lisait la position publiée (`scrutins_groupes.position_majoritaire`), écartée partout ailleurs (voir fiche proximité), et comptait censures, Congrès et non-inscrits. Les badges, eux, recalculaient : sur la même fiche, 150 députés de L17 avaient au moins 5 points d'écart entre les deux.
+
+### Définitions et formule
+
+- **Position du groupe** : la plus fréquente parmi pour, contre et abstentions, d'après `scrutins_groupes_agregats` (délégations comprises). Elle est calculée une seule fois, dans `mv_scrutins_groupes_positions`.
+- **Vote comparable** : vote exprimé, sur un scrutin `SPO` ou `SPS`, dans un groupe d'au moins 5 votants, sans égalité, hors non-inscrits (mêmes règles que la cohésion ; égalité traitée comme la proximité).
+
+```
+total_rebel   = #{votes comparables différents de la position du groupe}
+taux_fidelite = #{votes comparables identiques} / #{votes comparables}
+```
+
+Un député sans vote comparable (non-inscrit) a un taux vide.
+
+La fiche scrutin affiche la position de tout groupe ayant voté, mais ne signale un vote rebelle que s'il est comparable.
+
+### Tests (niveau 2)
+
+`stats-votes.it.spec.ts` : position publiée volontairement fausse, groupe de 4 votants, égalité, motion de censure, non-inscrit, pour la fidélité et les tendances récentes.
+
+### Contrôles sur la base (niveau 3, 2026-12-26)
+
+| Contrôle | Résultat |
+|---|---|
+| positions : doublons (scrutin, groupe) ; référence sous 5 votants ou différente de la position | ✔ 0 / 0 (169 399 lignes) |
+| recalcul indépendant depuis les votes individuels (`votes_deputes`), L16 (617 députés) et L17 (656) | ✔ 0 écart |
+| taux dans [0, 100], rebelles ≤ votes | ✔ 0 écart |
+| participation inchangée par député | ✔ 0 écart |
+| badge « Fidèle » contre fidélité affichée | L16 : 0 écart au-delà de 0,2 point ; L17 : 21 sur 568, au plus 0,8 (le badge s'arrête au dernier mois terminé) |
+
+Effet :
+
+| | avant | après |
+|---|---|---|
+| votes rebelles L16 | 14 450 | 12 084 |
+| votes rebelles L17 | 100 991 | 44 216 |
+| députés L17 dont la fidélité bouge d'au moins 5 points | | 183 (jusqu'à 50) |
+
+### Classements des badges (députés), 2026-12-26
+
+`pillar`, `orator` et `heckler` étaient obtenus dès une fin de mois passée dans le top 10 %. Ils ne se jugent plus que sur la place finale d'une législature terminée, comme les badges de groupes. Obtentions : Pilier 232 → 62, Tribun 153 → 60, Interpellateur 93 → 56. Le reste de la vue reste à valider.
+
+---
+
+## Fiche : badges (`agg_deputes_badges`, `agg_groupes_badges`)
+
+Statut : ✅ validées le 2026-12-26. Niveaux 1, 2 et 3 ✔. Niveau 4 : sans objet, ce sont des distinctions propres à Deputedex.
+
+### Question
+
+« Ce député (ce groupe) a-t-il mérité ce badge, depuis quand, et où en est-il ? » Lues par la fiche député et la fiche groupe. Les seuils sont dans `ref_deputes_badges` et `ref_groupes_badges`, les formules dans l'en-tête de chaque vue.
+
+### Règles retenues (2026-12-26)
+
+1. **Un compteur** s'obtient à la N-ième occurrence, toutes législatures couvertes cumulées.
+2. **Un taux ou un classement** ne se juge que sur la valeur finale d'une législature terminée. Un badge n'est donc pas obtenu sur la législature en cours, même si la valeur affichée dépasse déjà le seuil. Un député parti avant la fin est jugé sur ses dernières valeurs.
+3. **Rapporteur** : au fond (rapporteur ou rapporteur général) d'un texte promulgué. Les avis et les rapports spéciaux du budget ne comptent pas. « Rouage » garde tous les rapporteurs.
+4. **Vétéran** reste à 3 législatures : impossible avec L16 et L17 seules, il le deviendra avec l'import de la L15 puis de la L18.
+5. **Classements Tribun et Interpellateur** : les députés à zéro ne font pas partie de la population classée. En L16, les inclure donnerait 60 « Interpellateur » au lieu de 56 ; « Tribun » ne change pas.
+
+### Tests (niveau 2)
+
+`badges.it.spec.ts`, `badges-groupes.it.spec.ts` et `badges-activite.it.spec.ts` : les badges de député et de groupe, avec les cas « atteint en cours de route mais pas à la fin » et « rapporteur pour avis ».
+
+### Contrôles sur la base (niveau 3, 2026-12-26)
+
+| Contrôle | Résultat |
+|---|---|
+| date d'obtention ⇔ au moins une obtention ; historique = nombre d'obtentions ; aucune date future | ✔ 0 écart (2 vues) |
+| taux et places dans [0, 100] | ✔ 0 écart |
+| recalcul indépendant : Frondeur, Plume, Voix décisive, Noctambule, Vétéran, Atelier d'amendements | ✔ 0 écart |
+| recalcul indépendant : Rapporteur | ✔ 9 écarts, tous des textes promulgués avant la première législature couverte |
+| taux final de Pilier (L16) = participation de la fiche député | ✔ 0 écart (617 députés) |
+| taux obtenus en L16 dont la valeur finale est sous le seuil | ✔ 0 |
+
+Effet des règles du jour (obtentions) : Fidèle au groupe 372 → 188, Rapporteur 399 → 245. Côté groupes, « Bâtisseur de coalitions » n'est plus obtenu par aucun groupe : il ne l'était qu'en L17, en cours.
+
+---
+
+## Fiche : questions au Gouvernement (les 7 vues `agg_*_questions*`)
+
+Statut : ✅ validées le 2026-12-26. Niveaux 1 à 4 ✔.
+
+### Question
+
+« Combien de questions un député, un groupe, l'Assemblée ont-ils posées, sur quels thèmes, à quels ministères, et en combien de temps le Gouvernement répond-il ? » Trois types : au Gouvernement (QG), orales sans débat (QOSD), écrites (QE). Les formules sont dans l'en-tête de chaque vue.
+
+### Règles retenues
+
+1. **Toutes les questions comptent**, quelle que soit leur clôture (retrait, fin de mandat…).
+2. **Groupe** : celui que la source attache à la question, comme le site de l'Assemblée.
+3. **Question datée d'après la fin du mandat** (2026-12-26) : on garde « non inscrit ». 281 questions écrites (162 auteurs) portent la date du 11 juin 2024, deux jours après la dissolution, et la source comme la page officielle les classent ainsi. Les non inscrits de la L16 affichent donc 588 questions et 174 auteurs, dont 292 questions (11 auteurs) posées par des non inscrits datés comme tels. Réattribuer ces 281 questions au dernier groupe de leurs auteurs a été écarté : on ne s'écarte pas de la source officielle.
+4. **Un groupe qui change de sigle** compte sous chacun de ses sigles (SOC-NUPES puis SOC en L16, UDR puis UDDPLR en L17), comme dans les autres vues de groupes.
+5. **Ministère** : son intitulé, à la casse et aux espaces près (« Ville et Logement » et « Ville et logement » n'en font qu'un), sous la graphie la plus fréquente.
+6. **Délais de réponse** : questions écrites seulement, et attentes mesurées à la dernière date connue des questions, pas au jour du calcul.
+
+### Limites connues
+
+- La source ne date pas le dépôt des QG : leur date est celle de la réponse en séance.
+- 28 QG n'ont pas de rubrique : elles comptent dans les totaux, pas dans les thèmes.
+- Les non inscrits de la L16 sont gonflés par la règle 3 : leur nombre d'auteurs (174) n'est pas un effectif.
+
+### Tests (niveau 2)
+
+`questions.it.spec.ts`.
+
+### Contrôles sur la base (niveau 3, 2026-12-26)
+
+| Contrôle | Résultat |
+|---|---|
+| somme des vues députés, groupes et Assemblée = table (44 512 questions, aucune sans auteur) | ✔ |
+| numérotation de l'Assemblée continue par législature et par type | ✔ 1 numéro absent (QOSD L16) |
+| aucun doublon, aucune réponse antérieure à sa question | ✔ |
+| écrites = répondues + en attente + closes ; répondues = somme des tranches de délai | ✔ |
+| questions écrites par ministère = total des écrites ; taux dans [0, 100] ; aucun délai négatif | ✔ |
+
+### Recoupement (niveau 4, 2026-12-26)
+
+Sur `questions.assemblee-nationale.fr`, auteur et groupe identiques pour 16-1QE, 16-18710QE, 17-1QE, 17-10000QE, 16-1QG et 17-1QOSD ; 16-18711QE, après la dernière question écrite de la L16 en base, n'existe pas.
+
+---
+
+## Fiche : débats en séance (`agg_debats`, `agg_deputes_debats`, `agg_debats_orateurs`, `agg_debats_camps`)
+
+Statut : ✅ validées le 2026-12-26. Niveaux 1 à 4 ✔, le niveau 4 sur un débat.
+
+### Question
+
+« De quoi a-t-on débattu en séance, qui a pris la parole, et combien chaque groupe et le Gouvernement ont-ils parlé ? » Lues par la liste et la page des débats, la fiche député et le thème « Les prises de parole en séance » des chiffres clés.
+
+### Définitions
+
+- **Débat** : un point de l'ordre du jour d'une séance.
+- **Paragraphe** : un bloc de parole de la source, retours à la ligne compris. Hors interruptions et présidence de séance. C'est la colonne `prises_de_parole` d'`agg_debats` et d'`agg_deputes_debats`, affichée « paragraphes » par le front.
+- **Prise de parole** (`agg_debats_orateurs`, `agg_debats_camps`) : les paragraphes qui se suivent d'un même orateur, dans le même chapitre d'un débat.
+- **Mot** : hors didascalies et ponctuation isolée. Pas de temps de parole, l'Assemblée ne le publie pas.
+
+### Règles retenues (2026-12-26)
+
+1. **Gouvernement** : la qualité imprimée au compte rendu, valable pour toute la séance. Les dates des mandats ministériels ne sont pas utilisées : sans date de fin, elles classeraient d'anciens ministres au Gouvernement après leur retour sur les bancs (199 paragraphes en L17).
+2. **Groupe à la date de la séance**, comme la participation aux votes. Un groupe qui change de sigle compte sous chacun de ses sigles, un député qui change de groupe a une ligne par camp. Auparavant : le dernier groupe de la législature.
+3. **Sans groupe ce jour-là** : « autres » (29 paragraphes sur les deux législatures).
+4. **Une séance d'une autre législature** n'est comptée que dans la sienne, et seulement si celle-ci est importée. L'archive 16 contient la séance du 1er février 2021 (législature 15) : elle sort de la L16 et rejoindra la L15 à son import.
+
+### Limites connues
+
+- La source donne la qualité « ministre » à M. Pascal Lavergne, rapporteur, le 24/05/2024 : 69 paragraphes classés au Gouvernement.
+- Le nombre de paragraphes ne mesure pas la longueur d'une intervention : un bloc peut compter des dizaines de lignes.
+
+### Tests (niveau 2)
+
+`debats.it.spec.ts` : découpage par point de l'ordre du jour, interruptions et présidence exclues, prises de parole et mots par camp et par périmètre, changement de groupe après la séance, séance d'une autre législature.
+
+### Contrôles sur la base (niveau 3, 2026-12-26)
+
+| Contrôle | Résultat |
+|---|---|
+| un paragraphe dans un seul débat ; orateurs ≤ paragraphes | ✔ 0 écart |
+| `agg_deputes_debats` = paragraphes d'`agg_debats`, par député et par débat | ✔ 0 écart |
+| `agg_debats_camps` = somme d'`agg_debats_orateurs` | ✔ 0 écart |
+| prises de parole et mots : débats = séances = types = législature, par orateur et camp | ✔ 0 écart |
+| prises de parole ≤ paragraphes, par débat ; aucun débat sans statistiques | ✔ 0 écart |
+| camp = « gouvernement », « autres » ou un groupe de la législature | ✔ 0 écart |
+
+Effet des règles 2 et 4 : la L16 passe de 961 à 960 débats (133 505 à 133 404 paragraphes), la L17 est inchangée. SOC-NUPES réapparaît (641 502 mots, SOC passe de 1 022 957 à 378 429) et UDR passe de 12 204 à 214 709 mots (UDDPLR de 482 527 à 280 022).
+
+### Recoupement (niveau 4, 2026-12-26)
+
+Deuxième séance du 30/04/2026, débat sur l'accord avec le Canada (`CRSANR5L17S2026O1N217-3`), comparé à la page du compte rendu sur assemblee-nationale.fr : mêmes orateurs, dans le même ordre, avec les mêmes groupes et la même qualité ministérielle. En comptant les retours à la ligne, 11 passages sur 12 ont le nombre de paragraphes lu sur la page ; le 12e en a 20 en base contre 18 comptés.

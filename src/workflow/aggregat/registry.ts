@@ -9,6 +9,10 @@ import { VIEWS as SCRUTINS_VIEWS } from "./job/scrutins/aggregation-oneshot";
 import { VIEWS as PRESENCE_VIEWS } from "./job/presence/aggregation-oneshot";
 import { VIEWS as REMUNERATION_VIEWS } from "./job/remuneration/aggregation-oneshot";
 import { VIEWS as SCORE_VIEWS } from "./job/score/aggregation-oneshot";
+import { VIEWS as QUESTIONS_VIEWS } from "./job/questions/aggregation-oneshot";
+import { VIEWS as AMENDEMENTS_VIEWS } from "./job/amendements/aggregation-oneshot";
+import { VIEWS as DOSSIERS_VIEWS } from "./job/dossiers/aggregation-oneshot";
+import { VIEWS as BADGES_VIEWS } from "./job/badges/aggregation-oneshot";
 
 // ==============================================================================
 // REGISTRE DES VUES D'AGREGATION
@@ -24,14 +28,20 @@ const repoRoot = path.resolve(__dirname, "../../..");
 const DOMAINS: Array<{ label: string; views: readonly string[] }> = [
     { label: "acteurs", views: ACTEURS_VIEWS },
     { label: "groups", views: GROUPES_VIEWS },
+    // Avant calendar, deputes et badges, qui lisent ses vues.
+    { label: "scrutins", views: SCRUTINS_VIEWS },
     { label: "calendar", views: CALENDAR_VIEWS },
     { label: "deputes", views: DEPUTES_VIEWS },
     { label: "reunions", views: REUNIONS_VIEWS },
     { label: "debats", views: DEBATS_VIEWS },
-    { label: "scrutins", views: SCRUTINS_VIEWS },
     { label: "presence", views: PRESENCE_VIEWS },
     { label: "remuneration", views: REMUNERATION_VIEWS },
     { label: "score", views: SCORE_VIEWS },
+    { label: "questions", views: QUESTIONS_VIEWS },
+    { label: "amendements", views: AMENDEMENTS_VIEWS },
+    // Lit les débats et les amendements.
+    { label: "dossiers", views: DOSSIERS_VIEWS },
+    { label: "badges", views: BADGES_VIEWS },
 ];
 
 export interface ViewEntry {

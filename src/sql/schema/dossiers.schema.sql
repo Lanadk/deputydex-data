@@ -102,6 +102,9 @@ CREATE TABLE acte_legislatif_snapshot
     libelle_court        TEXT,
     organe_uid           TEXT,
     date_acte            TIMESTAMPTZ,
+    precision_acte       TEXT,
+    reference            TEXT,
+    url                  TEXT,
 
     row_hash             TEXT UNIQUE NOT NULL,
     legislature_snapshot INTEGER     NOT NULL

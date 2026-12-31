@@ -5,7 +5,7 @@ import { Logger, LogLevel } from "../../utils/logger";
 // ==============================================================================
 // UPDATE ALL — équivalent non interactif de `workflow_update` (menu.sh)
 // ==============================================================================
-// Point d'entrée du cron quotidien en prod (deputydex-cd > deploy-cron-jobs).
+// Point d'entrée du cron quotidien en prod (deputydex-infrastructure > deploy-cron-jobs).
 // Enchaîne download → parse → import (--auto-cleanup) → purge des anciens
 // téléchargements (7 derniers gardés) → referentials →
 // enrichment → refresh des vues matérialisées → log de monitoring → vidage du
@@ -19,7 +19,10 @@ import { Logger, LogLevel } from "../../utils/logger";
 // chaque job garde son cycle de vie habituel (pool ouvert/fermé par son entrée
 // CLI) et la mémoire du parser est rendue à la fin de son étape.
 //
-// Usage : npx ts-node src/workflow/update/updateAll.ts
+// Les législatures closes déjà importées sont ignorées par le parser et l'import
+// (cf. _common/job/archiveSkip.ts).
+//
+// Usage : npx ts-node src/workflow/update/updateAll.ts [--force]
 // ==============================================================================
 
 export interface UpdateStep {
@@ -32,6 +35,8 @@ export const UPDATE_STEPS: UpdateStep[] = [
     { label: "Download", script: "workflow/download/job/trtCollecteData.ts" },
     { label: "Parser", script: "workflow/parser/job/trtCheckCollecte.ts" },
     { label: "Import", script: "workflow/import/job/trtImportCollecte.ts", args: ["--auto-cleanup"] },
+    // Parsing et import complets : les archives closes ne seront plus retraitées.
+    { label: "Mark imported archives", script: "workflow/_common/job/markArchivesImported.ts" },
     // Après l'import : les zips de la collecte du jour ne servent plus. Non bloquant.
     { label: "Purge old downloads", script: "workflow/download/job/purgeOldDownloads.ts" },
     { label: "Referentials", script: "workflow/referentials/job/trtUpdateReferentials.ts" },
@@ -53,6 +58,8 @@ const tsNodeBin = path.join(repoRoot, "node_modules", ".bin", process.platform =
 
 function main(): void {
     const logger = new Logger(LogLevel.INFO);
+    // --force : retraite aussi les législatures closes (transmis aux étapes).
+    if (process.argv.includes("--force")) process.env.FORCE_REIMPORT = "1";
     const startedAt = Date.now();
     logger.info(`======== UPDATE ALL — ${new Date().toISOString()} ========`);
 

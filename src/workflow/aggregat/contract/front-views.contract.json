@@ -1,4 +1,172 @@
 {
+    "agg_debats_orateurs": {
+        "legislature": "integer",
+        "scope_id": "text",
+        "orateur_key": "text",
+        "acteur_uid": "text",
+        "orateur_nom": "text",
+        "camp": "text",
+        "nb_prises_de_parole": "integer",
+        "nb_mots": "integer"
+    },
+    "agg_debats_camps": {
+        "legislature": "integer",
+        "scope_id": "text",
+        "camp": "text",
+        "nb_orateurs": "integer",
+        "nb_prises_de_parole": "integer",
+        "nb_mots": "integer"
+    },
+    "agg_groupes_questions": {
+        "legislature": "integer",
+        "groupe_code": "text",
+        "nb_auteurs": "integer",
+        "nb_questions": "integer",
+        "nb_qg": "integer",
+        "nb_qosd": "integer",
+        "nb_qe": "integer",
+        "nb_repondues": "integer",
+        "nb_qe_repondues": "integer",
+        "nb_mots_questions_ecrites": "integer",
+        "nb_mots_reponses_ecrites": "integer"
+    },
+    "agg_assemblee_amendements": {
+        "taux_adoption_deputes": "double precision",
+        "taux_adoption_rapporteurs": "double precision",
+        "taux_adoption_gouvernement": "double precision",
+        "legislature": "integer",
+        "nb_deposes": "integer",
+        "nb_adoptes": "integer",
+        "nb_rejetes": "integer",
+        "nb_tombes": "integer",
+        "nb_non_soutenus": "integer",
+        "nb_retires": "integer",
+        "nb_irrecevables": "integer",
+        "nb_en_cours": "integer",
+        "taux_adoption": "double precision",
+        "nb_par_deputes": "integer",
+        "nb_par_gouvernement": "integer",
+        "nb_par_rapporteurs": "integer"
+    },
+    "agg_assemblee_amendements_dossiers": {
+        "legislature": "integer",
+        "nb_deposes": "integer",
+        "nb_adoptes": "integer",
+        "nb_rejetes": "integer",
+        "nb_tombes": "integer",
+        "nb_non_soutenus": "integer",
+        "nb_retires": "integer",
+        "nb_irrecevables": "integer",
+        "nb_en_cours": "integer",
+        "taux_adoption": "double precision",
+        "dossier_legislature": "integer",
+        "dossier_titre": "text",
+        "dossier_uid": "text"
+    },
+    "agg_deputes_amendements": {
+        "en_rapporteur": "boolean",
+        "legislature": "integer",
+        "nb_deposes": "integer",
+        "nb_adoptes": "integer",
+        "nb_rejetes": "integer",
+        "nb_tombes": "integer",
+        "nb_non_soutenus": "integer",
+        "nb_retires": "integer",
+        "nb_irrecevables": "integer",
+        "nb_en_cours": "integer",
+        "taux_adoption": "double precision",
+        "acteur_uid": "text",
+        "groupe_uid": "text"
+    },
+    "agg_groupes_amendements": {
+        "en_rapporteur": "boolean",
+        "legislature": "integer",
+        "nb_deposes": "integer",
+        "nb_adoptes": "integer",
+        "nb_rejetes": "integer",
+        "nb_tombes": "integer",
+        "nb_non_soutenus": "integer",
+        "nb_retires": "integer",
+        "nb_irrecevables": "integer",
+        "nb_en_cours": "integer",
+        "taux_adoption": "double precision",
+        "groupe_uid": "text"
+    },
+    "agg_groupes_amendements_cosignatures": {
+        "legislature": "integer",
+        "groupe_uid": "text",
+        "cosignataire_groupe_uid": "character varying",
+        "nb_amendements": "integer",
+        "part": "double precision"
+    },
+    "agg_debats": {
+        "principaux_orateurs": "text[]",
+        "legislature": "integer",
+        "debat_id": "text",
+        "jour": "date",
+        "titre": "text",
+        "prises_de_parole": "integer",
+        "intervention_ids": "text[]",
+        "ordre": "integer",
+        "orateurs": "integer"
+    },
+    "agg_deputes_debats": {
+        "legislature": "integer",
+        "debat_id": "text",
+        "jour": "date",
+        "titre": "text",
+        "prises_de_parole": "integer",
+        "acteur_uid": "character varying"
+    },
+    "agg_deputes_questions": {
+        "legislature": "integer",
+        "acteur_uid": "character varying",
+        "nb_questions": "integer",
+        "nb_repondues": "integer"
+    },
+    "agg_assemblee_questions": {
+        "legislature": "integer",
+        "nb_questions": "integer",
+        "nb_qg": "integer",
+        "nb_qosd": "integer",
+        "nb_qe": "integer",
+        "nb_auteurs": "integer"
+    },
+    "agg_assemblee_questions_reponses": {
+        "legislature": "integer",
+        "date_reference": "date",
+        "nb_qe": "integer",
+        "nb_repondues": "integer",
+        "nb_en_attente": "integer",
+        "nb_closes": "integer",
+        "nb_attente_2_mois": "integer",
+        "delai_median_jours": "integer",
+        "nb_delai_1_mois": "integer",
+        "nb_delai_2_mois": "integer",
+        "nb_delai_4_mois": "integer",
+        "nb_delai_6_mois": "integer",
+        "nb_delai_12_mois": "integer",
+        "nb_delai_plus": "integer"
+    },
+    "agg_assemblee_questions_ministeres": {
+        "legislature": "integer",
+        "ministere": "text",
+        "nb_questions": "integer",
+        "nb_repondues": "integer",
+        "taux_reponse": "double precision",
+        "delai_median_jours": "integer",
+        "premiere_question": "date",
+        "derniere_question": "date"
+    },
+    "agg_assemblee_questions_themes": {
+        "nb_qg": "integer",
+        "nb_qosd": "integer",
+        "nb_qe": "integer",
+        "legislature": "integer",
+        "theme": "text",
+        "nb_questions": "integer",
+        "rang": "integer"
+    },
     "agg_acteurs_stats_professions": {
         "legislature": "integer",
         "type_organe": "character varying",
@@ -404,6 +572,15 @@
         "jours_commission": "integer",
         "jours_presence_par_mois": "numeric"
     },
+    "agg_assemblee_parite_mensuelle": {
+        "legislature": "integer",
+        "date_point": "date",
+        "nb_deputes": "integer",
+        "nb_femmes": "integer",
+        "pct_femmes": "numeric",
+        "pct_femmes_moyen": "numeric",
+        "terminee": "boolean"
+    },
     "agg_assemblee_presence_mensuelle": {
         "legislature": "integer",
         "mois": "date",
@@ -625,5 +802,76 @@
         "score": "integer",
         "rang": "integer",
         "effectif": "integer"
+    },
+    "agg_methodologie_mesures": {
+        "legislature": "integer",
+        "donnees_au": "date",
+        "effectif_moyen": "numeric",
+        "taux_presence": "numeric",
+        "taux_participation_scrutins": "numeric",
+        "votes_exprimes": "bigint",
+        "votes_par_delegation": "bigint",
+        "jours_seance_sans_scrutin": "integer",
+        "orateurs_moyens_sans_scrutin": "numeric",
+        "presence_mediane": "numeric",
+        "presence_min": "numeric",
+        "presence_max": "numeric",
+        "jours_annonces_non_tenus": "integer",
+        "positions_publiees": "integer",
+        "positions_contredites": "integer"
+    },
+    "agg_deputes_badges": {
+        "acteur_uid": "text",
+        "badge": "text",
+        "earned_on": "date",
+        "legislature": "integer",
+        "current_value": "numeric",
+        "times_earned": "integer",
+        "history": "jsonb"
+    },
+    "agg_groupes_badges": {
+        "groupe_code": "text",
+        "badge": "text",
+        "earned_on": "date",
+        "legislature": "integer",
+        "current_value": "numeric",
+        "times_earned": "integer",
+        "history": "jsonb"
+    },
+    "mv_scrutins_groupes_positions": {
+        "scrutin_uid": "character varying",
+        "groupe_id": "character varying",
+        "legislature": "integer",
+        "votants": "integer",
+        "position": "text",
+        "position_reference": "text"
+    },
+    "mv_amendements_liste": {
+        "uid": "text",
+        "legislature": "integer",
+        "legislature_close": "boolean",
+        "numero": "text",
+        "article": "text",
+        "issue": "text",
+        "date_depot": "date",
+        "instance": "text",
+        "organe_libelle": "text",
+        "type_auteur": "text",
+        "acteur_uid": "text",
+        "auteur": "text",
+        "groupe_code": "text",
+        "dossier_uid": "text",
+        "dossier_titre": "text",
+        "est_sous_amendement": "boolean",
+        "a_credits": "boolean"
+    },
+    "mv_dossiers_scrutins": {
+        "dossier_uid": "text",
+        "scrutin_uid": "text",
+        "vote_final": "boolean"
+    },
+    "mv_dossiers_debats": {
+        "dossier_uid": "text",
+        "debat_id": "text"
     }
 }

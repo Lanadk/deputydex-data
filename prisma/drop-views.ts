@@ -47,6 +47,32 @@ async function main() {
         DROP MATERIALIZED VIEW IF EXISTS agg_deputes_dossiers_contributions CASCADE;
         DROP MATERIALIZED VIEW IF EXISTS agg_deputes_tendances_recentes CASCADE;
         
+     -- DEBATS VIEWS
+        DROP MATERIALIZED VIEW IF EXISTS agg_debats CASCADE;
+        DROP MATERIALIZED VIEW IF EXISTS agg_deputes_debats CASCADE;
+        
+      -- AMENDEMENTS VIEWS
+         DROP MATERIALIZED VIEW IF EXISTS agg_assemblee_amendements CASCADE;
+         DROP MATERIALIZED VIEW IF EXISTS agg_groupes_amendements CASCADE;
+         DROP MATERIALIZED VIEW IF EXISTS agg_deputes_amendements CASCADE;
+         DROP MATERIALIZED VIEW IF EXISTS agg_assemblee_amendements_dossiers CASCADE;
+         DROP MATERIALIZED VIEW IF EXISTS agg_groupes_amendements_cosignatures CASCADE;
+         DROP MATERIALIZED VIEW IF EXISTS mv_amendements_liste CASCADE;
+         DROP MATERIALIZED VIEW IF EXISTS mv_amendements_volumes CASCADE;
+         DROP MATERIALIZED VIEW IF EXISTS mv_amendements_issues CASCADE;
+
+     -- DOSSIERS VIEWS
+        DROP MATERIALIZED VIEW IF EXISTS mv_dossiers_scrutins CASCADE;
+        DROP MATERIALIZED VIEW IF EXISTS mv_dossiers_debats CASCADE;
+
+     -- QUESTIONS VIEWS
+        DROP MATERIALIZED VIEW IF EXISTS agg_deputes_questions CASCADE;
+        DROP MATERIALIZED VIEW IF EXISTS agg_deputes_questions_themes CASCADE;
+        DROP MATERIALIZED VIEW IF EXISTS agg_assemblee_questions CASCADE;
+        DROP MATERIALIZED VIEW IF EXISTS agg_assemblee_questions_themes CASCADE;
+        DROP MATERIALIZED VIEW IF EXISTS agg_assemblee_questions_reponses CASCADE;
+        DROP MATERIALIZED VIEW IF EXISTS agg_assemblee_questions_ministeres CASCADE;
+        
      -- CALENDAR ACTIVITY VIEWS
         DROP MATERIALIZED VIEW IF EXISTS agg_activity_calendar_mv CASCADE;
         DROP MATERIALIZED VIEW IF EXISTS agg_activity_calendar_details_mv CASCADE;
@@ -68,6 +94,7 @@ async function main() {
         DROP MATERIALIZED VIEW IF EXISTS mv_deputes_scrutins_sessions CASCADE;
         DROP MATERIALIZED VIEW IF EXISTS agg_deputes_remuneration_simulation CASCADE;
         DROP MATERIALIZED VIEW IF EXISTS agg_assemblee_remuneration_simulation CASCADE;
+        DROP MATERIALIZED VIEW IF EXISTS agg_methodologie_mesures CASCADE;
     `);
 
     console.log('✅ Vues matérialisées supprimées');

@@ -69,6 +69,40 @@ describe('AmendementExtractor', () => {
         expect(extractor.getErrors()).toEqual([]);
     });
 
+    it('extracts the parent, the identical discussion and the targeted article', async () => {
+        const extractor = new AmendementExtractor(17);
+        const data = baseAmendement({
+            amendementParentRef: 'AM_PARENT',
+            discussionIdentique: { idDiscussion: '76800', typePosition: 'Dernier' },
+        });
+        data.amendement.pointeurFragmentTexte.division.urlDivisionTexteVise = '/17/textes/0149.asp#D_Article_1er';
+        const { filePath, cleanup: c } = writeTempJsonFile(data);
+        cleanup = c;
+
+        await extractor.processFile(filePath);
+
+        expect(extractor.getTables().amendements[0]).toMatchObject({
+            amendement_parent_uid: 'AM_PARENT',
+            discussion_identique_id: '76800',
+            division_url: '/17/textes/0149.asp#D_Article_1er',
+            credits: null,
+        });
+    });
+
+    it('leaves nil references empty', async () => {
+        const extractor = new AmendementExtractor(17);
+        const nil = { '@xsi:nil': 'true' };
+        const { filePath, cleanup: c } = writeTempJsonFile(baseAmendement({ amendementParentRef: nil, discussionIdentique: nil }));
+        cleanup = c;
+
+        await extractor.processFile(filePath);
+
+        expect(extractor.getTables().amendements[0]).toMatchObject({
+            amendement_parent_uid: null,
+            discussion_identique_id: null,
+        });
+    });
+
     it('normalizes article99 to true/false/null based on the raw string value', async () => {
         const extractor = new AmendementExtractor(17);
         const { filePath, cleanup: c } = writeTempJsonFile(

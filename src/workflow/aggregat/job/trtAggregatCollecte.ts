@@ -10,6 +10,10 @@ import { main as aggregateScrutins } from "./scrutins/aggregation";
 import { main as aggregatePresence } from "./presence/aggregation";
 import { main as aggregateRemuneration } from "./remuneration/aggregation";
 import { main as aggregateScore } from "./score/aggregation";
+import { main as aggregateQuestions } from "./questions/aggregation";
+import { main as aggregateAmendements } from "./amendements/aggregation";
+import { main as aggregateDossiers } from "./dossiers/aggregation";
+import { main as aggregateBadges } from "./badges/aggregation";
 
 // ==============================================================================
 // AGGREGATION ALL - REFRESH JOB
@@ -20,16 +24,22 @@ import { main as aggregateScore } from "./score/aggregation";
 const DOMAINS: Array<{ label: string; run: () => Promise<void> }> = [
     { label: "acteurs", run: aggregateActeurs },
     { label: "groupes", run: aggregateGroupes },
+    { label: "scrutins", run: aggregateScrutins },
     { label: "calendar", run: aggregateCalendar },
     { label: "deputes", run: aggregateDeputes },
     // Briques de la présence, puis la présence qui les consolide (ordre requis).
     { label: "reunions", run: aggregateReunions },
     { label: "debats", run: aggregateDebats },
-    { label: "scrutins", run: aggregateScrutins },
     { label: "presence", run: aggregatePresence },
     { label: "remuneration", run: aggregateRemuneration },
     // Lit la présence.
     { label: "score", run: aggregateScore },
+    { label: "questions", run: aggregateQuestions },
+    { label: "amendements", run: aggregateAmendements },
+    // Lit les débats et les amendements.
+    { label: "dossiers", run: aggregateDossiers },
+    // Lit la présence.
+    { label: "badges", run: aggregateBadges },
 ];
 
 async function main(): Promise<void> {

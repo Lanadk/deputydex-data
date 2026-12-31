@@ -10,6 +10,10 @@ describe("viewFingerprint", () => {
             expect(sqlFingerprint("SELECT 1\r\nFROM t;\r\n")).toBe(sqlFingerprint("SELECT 1\nFROM t;\n"));
         });
 
+        it("ignore les balises d'étape : baliser un .sql ne met pas sa vue en retard", () => {
+            expect(sqlFingerprint("SELECT 1\n  -- [etape:taux]\nFROM t\n  -- [/etape:taux]\n;")).toBe(sqlFingerprint("SELECT 1\nFROM t\n;"));
+        });
+
         it("change dès que le SQL change", () => {
             expect(sqlFingerprint("SELECT 1;")).not.toBe(sqlFingerprint("SELECT 2;"));
         });

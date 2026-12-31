@@ -9,11 +9,11 @@ SELECT
     s.date_scrutin::date   AS activity_date,
     'scrutin'::varchar     AS domain,
     COUNT(*)::int          AS count,
-    s.legislature_snapshot AS legislature
+    s.legislature::int AS legislature
 FROM scrutins s
          JOIN scrutins_groupes sg ON sg.scrutin_uid = s.uid
 WHERE s.date_scrutin IS NOT NULL
-GROUP BY sg.groupe_id, s.date_scrutin, s.legislature_snapshot
+GROUP BY sg.groupe_id, s.date_scrutin, s.legislature::int
 
 UNION ALL
 
@@ -26,12 +26,12 @@ SELECT
     s.date_scrutin::date,
     'vote',
     COUNT(*),
-    vd.legislature_snapshot
+    s.legislature::int
 FROM votes_deputes vd
          JOIN scrutins s ON s.uid = vd.scrutin_uid
 WHERE s.date_scrutin IS NOT NULL
   AND vd.groupe_id IS NOT NULL
-GROUP BY vd.groupe_id, s.date_scrutin, vd.legislature_snapshot
+GROUP BY vd.groupe_id, s.date_scrutin, s.legislature::int
 
 UNION ALL
 
@@ -44,11 +44,11 @@ SELECT
     a.date_depot::date,
     'amendement',
     COUNT(*),
-    a.legislature_snapshot
+    a.legislature::int
 FROM amendements a
 WHERE a.date_depot IS NOT NULL
   AND a.groupe_politique_ref IS NOT NULL
-GROUP BY a.groupe_politique_ref, a.date_depot, a.legislature_snapshot
+GROUP BY a.groupe_politique_ref, a.date_depot, a.legislature::int
 
 UNION ALL
 
@@ -59,17 +59,19 @@ UNION ALL
 -- calendrier du front lise cette vue (une ligne par jour) au lieu de compter
 -- la vue de détail à chaque requête.
 SELECT
+    -- [etape:votes-du-depute]
     'depute',
     vd.depute_id,
     s.date_scrutin::date,
     'vote',
     COUNT(*),
-    vd.legislature_snapshot
+    s.legislature::int
 FROM votes_deputes vd
          JOIN scrutins s ON s.uid = vd.scrutin_uid
 WHERE s.date_scrutin IS NOT NULL
   AND vd.position <> 'non_votant'
-GROUP BY vd.depute_id, s.date_scrutin, vd.legislature_snapshot
+GROUP BY vd.depute_id, s.date_scrutin, s.legislature::int
+    -- [/etape:votes-du-depute]
 
 UNION ALL
 
@@ -77,16 +79,18 @@ UNION ALL
 -- DEPUTE : AMENDEMENTS (AUTEUR)
 -- =========================
 SELECT
+    -- [etape:amendements-deposes]
     'depute',
     a.acteur_uid,
     a.date_depot::date,
     'amendement',
     COUNT(*),
-    a.legislature_snapshot
+    a.legislature::int
 FROM amendements a
 WHERE a.date_depot IS NOT NULL
   AND a.acteur_uid IS NOT NULL
-GROUP BY a.acteur_uid, a.date_depot, a.legislature_snapshot
+GROUP BY a.acteur_uid, a.date_depot, a.legislature::int
+    -- [/etape:amendements-deposes]
 
 UNION ALL
 
@@ -94,16 +98,18 @@ UNION ALL
 -- DEPUTE : AMENDEMENTS (CO-AUTEUR)
 -- =========================
 SELECT
+    -- [etape:amendements-cosignes]
     'depute',
     ca.acteur_uid,
     a.date_depot::date,
     'amendement_co',
     COUNT(*),
-    a.legislature_snapshot
+    a.legislature::int
 FROM amendements_co_auteurs ca
          JOIN amendements a ON a.uid = ca.amendement_uid
 WHERE a.date_depot IS NOT NULL
-GROUP BY ca.acteur_uid, a.date_depot, a.legislature_snapshot;
+GROUP BY ca.acteur_uid, a.date_depot, a.legislature::int;
+    -- [/etape:amendements-cosignes]
 
 
 

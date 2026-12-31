@@ -13,9 +13,12 @@ import { SqlExecutor } from "./sqlRunner";
 
 export const FINGERPRINT_PREFIX = "sql-sha256:";
 
+/** Lignes `-- [etape:nom]` : de la documentation pour le front, sans effet sur la définition de la vue. */
+const BALISE_ETAPE = /^[ \t]*-- \[\/?etape:[a-z0-9-]+\][ \t]*\n/gm;
+
 /** Fins de ligne normalisées : un checkout CRLF (Windows) donne la même empreinte qu'en LF. */
 export function sqlFingerprint(sql: string): string {
-    return FINGERPRINT_PREFIX + createHash("sha256").update(sql.replace(/\r\n/g, "\n")).digest("hex");
+    return FINGERPRINT_PREFIX + createHash("sha256").update(sql.replace(/\r\n/g, "\n").replace(BALISE_ETAPE, "")).digest("hex");
 }
 
 export function fileFingerprint(filePath: string): string {

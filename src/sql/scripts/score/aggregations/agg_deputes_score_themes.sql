@@ -36,6 +36,7 @@ WITH themes AS (
     FROM ref_score_themes
     WHERE poids > 0
 ),
+-- [etape:classement-du-theme]
      classes AS (
          SELECT v.legislature,
                 v.acteur_uid,
@@ -49,6 +50,7 @@ WITH themes AS (
            AND v.base >= t.seuil
          WINDOW w_croissant AS (PARTITION BY v.legislature, v.theme ORDER BY v.valeur)
      )
+-- [/etape:classement-du-theme]
 SELECT v.legislature,
        v.acteur_uid,
        v.groupe_uid,

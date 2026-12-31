@@ -14,9 +14,9 @@
 --     pour, contre ou s'est abstenu (même définition que
 --     agg_deputes_stats_votes ; votes_deputes ne contient que les
 --     députés ayant pris part au vote)
---   - votes_rebelles : votes exprimés différents de la position
---     majoritaire de son groupe sur le scrutin (même règle que
---     total_rebel de agg_deputes_stats_votes / isVoteRebelle côté front)
+--   - votes_rebelles : votes exprimés différents de la position de son
+--     groupe (position_reference de mv_scrutins_groupes_positions, même
+--     règle que total_rebel de agg_deputes_stats_votes)
 --   - amendements_deposes : amendements dont le député est l'auteur
 --     (pas les co-signatures), déposés dans la fenêtre
 --
@@ -25,7 +25,7 @@
 -- par le front (règle métier dans le use-case).
 --
 -- Colonnes :
---   - legislature          : législature (legislature_snapshot)
+--   - legislature          : législature (scrutins.legislature)
 --   - depute_uid           : identifiant du député (acteur)
 --   - periode_debut        : premier jour de la fenêtre
 --   - periode_fin          : date du dernier scrutin de la législature
@@ -38,18 +38,18 @@
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_deputes_tendances_recentes AS
 WITH periodes AS (
     SELECT
-        s.legislature_snapshot                    AS legislature,
+        s.legislature::int                    AS legislature,
         (MAX(s.date_scrutin) - INTERVAL '29 days')::date AS periode_debut,
         MAX(s.date_scrutin)                       AS periode_fin
     FROM scrutins s
     WHERE s.date_scrutin IS NOT NULL
-    GROUP BY s.legislature_snapshot
+    GROUP BY s.legislature::int
 ),
      scrutins_periode AS (
          SELECT s.uid, p.legislature
          FROM scrutins s
                   JOIN periodes p
-                       ON p.legislature = s.legislature_snapshot
+                       ON p.legislature = s.legislature::int
                            AND s.date_scrutin BETWEEN p.periode_debut AND p.periode_fin
      ),
      nb_scrutins AS (
@@ -62,15 +62,14 @@ WITH periodes AS (
              sp.legislature,
              vd.depute_id                                                                   AS depute_uid,
              COUNT(*) FILTER (WHERE vd.position IN ('pour', 'contre', 'abstention'))::int   AS votes_exprimes,
-             COUNT(*) FILTER (WHERE sg.position_majoritaire IS NOT NULL
-                                 AND vd.position IN ('pour', 'contre', 'abstention')
-                                 AND vd.position != sg.position_majoritaire)::int           AS votes_rebelles
+             COUNT(*) FILTER (WHERE vd.position IN ('pour', 'contre', 'abstention')
+                                 AND vd.position != gp.position_reference)::int           AS votes_rebelles
          FROM scrutins_periode sp
                   JOIN votes_deputes vd
                        ON vd.scrutin_uid = sp.uid
-                  LEFT JOIN scrutins_groupes sg
-                            ON sg.scrutin_uid = vd.scrutin_uid
-                                AND sg.groupe_id = vd.groupe_id
+                  LEFT JOIN mv_scrutins_groupes_positions gp
+                            ON gp.scrutin_uid = vd.scrutin_uid
+                                AND gp.groupe_id = vd.groupe_id
          GROUP BY sp.legislature, vd.depute_id
      ),
      amendements_periode AS (
@@ -80,7 +79,7 @@ WITH periodes AS (
              COUNT(*)::int      AS amendements_deposes
          FROM amendements a
                   JOIN periodes p
-                       ON p.legislature = a.legislature_snapshot
+                       ON p.legislature = a.legislature::int
                            AND a.date_depot BETWEEN p.periode_debut AND p.periode_fin
          WHERE a.acteur_uid IS NOT NULL
          GROUP BY p.legislature, a.acteur_uid

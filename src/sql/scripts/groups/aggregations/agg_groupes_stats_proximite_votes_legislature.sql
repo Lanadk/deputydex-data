@@ -54,6 +54,7 @@ WITH decomptes AS (
                         ON s.uid = sga.scrutin_uid
     WHERE s.type_scrutin_code IN ('SPO', 'SPS')
 ),
+     -- [etape:positions-des-groupes]
      positions_politiques AS (
          SELECT
              d.scrutin_uid,
@@ -65,7 +66,9 @@ WITH decomptes AS (
                  WHEN d.abstentions > d.pour AND d.abstentions > d.contre THEN 'abstention'
              END AS position_majoritaire
          FROM decomptes d
+     -- [/etape:positions-des-groupes]
      ),
+     -- [etape:paires]
      paires_groupes AS (
          SELECT
              a.legislature,
@@ -81,6 +84,7 @@ WITH decomptes AS (
                                  AND a.groupe_id < b.groupe_id
          WHERE a.position_majoritaire IS NOT NULL
            AND b.position_majoritaire IS NOT NULL
+     -- [/etape:paires]
      ),
      proximite_base AS (
          SELECT
@@ -107,11 +111,13 @@ SELECT
     rgb.libelle AS groupe_b_libelle,
     pb.nb_scrutins_communs,
     pb.nb_scrutins_alignes,
+    -- [etape:taux-de-proximite]
     ROUND(
             pb.nb_scrutins_alignes::numeric
                 / NULLIF(pb.nb_scrutins_communs, 0),
             4
     ) AS taux_proximite
+    -- [/etape:taux-de-proximite]
 FROM proximite_base pb
          LEFT JOIN ref_groupes rga
                    ON rga.groupe_id = pb.groupe_a_id

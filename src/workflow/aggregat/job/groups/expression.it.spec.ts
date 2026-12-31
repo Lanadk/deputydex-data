@@ -28,7 +28,7 @@ describe('agg_groupes_stats_expression_votes (integration)', () => {
 
     const scrutin = (uid: string, type: string = 'SPO') =>
         pool.query(
-            `INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, row_hash, legislature_snapshot) VALUES ($1, '2001-03-01', $2, $3, $4)`,
+            `INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, row_hash, legislature_snapshot, legislature) VALUES ($1, '2001-03-01', $2, $3, $4, $4::int)`,
             [uid, type, h(uid), LEG]);
 
     // non_votants_volontaires recopie les abstentions, comme dans l'open data.

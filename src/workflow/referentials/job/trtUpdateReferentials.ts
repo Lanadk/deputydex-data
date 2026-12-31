@@ -108,6 +108,16 @@ async function main(): Promise<void> {
         },
         {
             kind: "sqlFile",
+            label: "Creating deputy badges referentials table",
+            path: path.join(scriptsDir, "badges/referentials/ref_deputes_badges.sql"),
+        },
+        {
+            kind: "sqlFile",
+            label: "Creating group badges referentials table",
+            path: path.join(scriptsDir, "badges/referentials/ref_groupes_badges.sql"),
+        },
+        {
+            kind: "sqlFile",
             label: "[VERIFY] Final row counts",
             path: path.join(scriptsDir, "_shared/verify_final_count_ref_tables.sql"),
         },

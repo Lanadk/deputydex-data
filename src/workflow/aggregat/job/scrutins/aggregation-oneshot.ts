@@ -2,7 +2,7 @@ import { runAsCli, runDomainAggregation } from "../domainAggregation";
 
 // ==============================================================================
 // SCRUTINS AGGREGATION - CREATE JOB (ONE SHOT)
-// Scrutins : votes personnels par jour, scrutins par jour.
+// Scrutins : votes personnels par jour, scrutins par jour, position des groupes.
 // CREATE ... IF NOT EXISTS (vues + index) : idempotent, rejouable sans risque. Ne
 // modifie PAS une vue déjà créée dont le .sql a changé : voir recreateView.ts.
 // ==============================================================================
@@ -12,6 +12,7 @@ import { runAsCli, runDomainAggregation } from "../domainAggregation";
 export const VIEWS = [
     "mv_scrutins_presence_jour",
     "mv_scrutins_jours",
+    "mv_scrutins_groupes_positions",
 ];
 
 export const main = (): Promise<void> => runDomainAggregation("create", "scrutins", VIEWS);

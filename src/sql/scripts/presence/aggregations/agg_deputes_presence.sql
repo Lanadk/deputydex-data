@@ -34,10 +34,12 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS agg_deputes_presence AS
 SELECT
     legislature,
     acteur_uid,
+    -- [etape:taux]
     COUNT(*) FILTER (WHERE attendu)::int                                                    AS jours_attendus,
     COUNT(*) FILTER (WHERE attendu AND present)::int                                        AS jours_presents,
     ROUND(100.0 * COUNT(*) FILTER (WHERE attendu AND present)
               / NULLIF(COUNT(*) FILTER (WHERE attendu), 0), 1)                              AS taux_presence,
+    -- [/etape:taux]
     COUNT(*) FILTER (WHERE seance_observable)::int                                                AS jours_seance,
     COUNT(*) FILTER (WHERE seance_observable AND present_seance)::int                             AS jours_seance_presents,
     ROUND(100.0 * COUNT(*) FILTER (WHERE seance_observable AND present_seance)
@@ -58,10 +60,12 @@ SELECT
     -- Volume : jours de présence toutes sources confondues (attendus ou non), un jour
     -- compté une fois ; et jours avec au moins un vote personnel / une prise de parole
     -- (parole, interruption, présidence) / une présence en commission (se recoupent).
+    -- [etape:par-source]
     COUNT(*) FILTER (WHERE present)::int                                                    AS jours_presence,
     COUNT(*) FILTER (WHERE votes_personnels + votes_censure > 0)::int                       AS jours_vote,
     COUNT(*) FILTER (WHERE prises_de_parole + interruptions + paroles_presidence > 0)::int  AS jours_debat,
     COUNT(*) FILTER (WHERE presences_commission + presences_hors_mandat > 0)::int           AS jours_commission,
+    -- [/etape:par-source]
     -- Mois actifs : mois avec au moins une séance tenue ou un jour attendu (août et
     -- mois hors mandat exclus) ; moyenne de jours de présence par mois actif.
     COUNT(DISTINCT date_trunc('month', jour)) FILTER (WHERE attendu OR jour_seance)::int     AS mois_actifs,

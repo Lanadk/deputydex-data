@@ -38,4 +38,8 @@ UNION ALL
 SELECT 'ref_pres_programmes', COUNT(*) FROM ref_pres_programmes
 UNION ALL
 SELECT 'ref_pres_propositions', COUNT(*) FROM ref_pres_propositions
+UNION ALL
+SELECT 'ref_deputes_badges', COUNT(*) FROM ref_deputes_badges
+UNION ALL
+SELECT 'ref_groupes_badges', COUNT(*) FROM ref_groupes_badges
 ORDER BY table_name;

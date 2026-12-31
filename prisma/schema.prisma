@@ -6,6 +6,7 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
 // test de synchro
 // ============================================
 // AN - MANAGEMENT
@@ -60,15 +61,18 @@ model ParamDataSource {
 }
 
 model MonitorDataDownload {
-  id             Int       @id @default(autoincrement())
-  sourceId       Int       @map("source_id")
-  fileName       String?   @map("file_name")
-  downloaded     Boolean   @default(false)
-  lastDownloadAt DateTime? @map("last_download_at")
-  checksum       String?
-  fileSize       BigInt?   @map("file_size")
-  errorMessage   String?   @map("error_message")
-  updatedAt      DateTime  @default(now()) @updatedAt @map("updated_at")
+  id               Int       @id @default(autoincrement())
+  sourceId         Int       @map("source_id")
+  fileName         String?   @map("file_name")
+  downloaded       Boolean   @default(false)
+  lastDownloadAt   DateTime? @map("last_download_at")
+  checksum         String?
+  fileSize         BigInt?   @map("file_size")
+  errorMessage     String?   @map("error_message")
+  updatedAt        DateTime  @default(now()) @updatedAt @map("updated_at")
+  // Empreinte de l'archive au dernier import complet (législatures closes).
+  importedChecksum String?   @map("imported_checksum")
+  importedAt       DateTime? @map("imported_at")
 
   source ParamDataSource @relation(fields: [sourceId], references: [id])
 
@@ -254,6 +258,7 @@ model Scrutins {
   scrutinsGroupes         ScrutinsGroupes[]
   votesDeputes            VotesDeputes[]
   agregats                ScrutinsAgregats?
+  amendement              ScrutinsAmendements?
   scrutinsGroupesAgregats ScrutinsGroupesAgregats[]
 
   @@unique([row_hash])
@@ -574,7 +579,7 @@ model ReunionsPointsOdj {
   row_hash             String    @unique @db.Text
   created_at           DateTime  @default(now()) @db.Timestamp(6)
 
-  reunion  Reunions                   @relation(fields: [reunion_uid], references: [uid], onDelete: Cascade)
+  reunion  Reunions                    @relation(fields: [reunion_uid], references: [uid], onDelete: Cascade)
   dossiers ReunionsPointsOdjDossiers[]
 
   @@index([reunion_uid])
@@ -739,7 +744,8 @@ model DebatsPoints {
   row_hash             String   @unique @db.Text
   created_at           DateTime @default(now()) @db.Timestamp(6)
 
-  compte_rendu DebatsComptesRendus @relation(fields: [compte_rendu_uid], references: [uid], onDelete: Cascade)
+  compte_rendu DebatsComptesRendus       @relation(fields: [compte_rendu_uid], references: [uid], onDelete: Cascade)
+  amendements  DebatsPointsAmendements[]
 
   @@index([compte_rendu_uid])
   @@index([parent_id])
@@ -911,13 +917,13 @@ model RefMandatsPresidentiels {
 
 /// Événements institutionnels marquants (dissolution, élections législatives…).
 model RefEvenementsInstitutionnels {
-  id          Int      @id @default(autoincrement())
-  date        DateTime @db.Date
+  id         Int      @id @default(autoincrement())
+  date       DateTime @db.Date
   /// `dissolution` | `elections_legislatives`
-  type        String   @db.VarChar(50)
-  libelle     String   @db.VarChar(200)
-  created_at  DateTime @default(now()) @db.Timestamp(6)
-  updated_at  DateTime @default(now()) @updatedAt @db.Timestamp(6)
+  type       String   @db.VarChar(50)
+  libelle    String   @db.VarChar(200)
+  created_at DateTime @default(now()) @db.Timestamp(6)
+  updated_at DateTime @default(now()) @updatedAt @db.Timestamp(6)
 
   @@unique([date, type])
   @@map("ref_evenements_institutionnels")
@@ -1022,6 +1028,58 @@ model RefScoreScenarioPoids {
   @@map("ref_score_scenario_poids")
 }
 
+/// Badges de la fiche député : libellé, règle affichée, forme et seuils de
+/// chaque badge. Lu par agg_deputes_badges (domaine badges des agrégations) ;
+/// changer un seuil prend effet au rafraîchissement suivant.
+model RefDeputesBadges {
+  id            Int      @id @default(autoincrement())
+  /// Clé du badge lue par le front (ex. `rebel`, `veteran`).
+  badge         String   @unique @db.VarChar(40)
+  label         String   @db.VarChar(100)
+  /// Règle affichée au survol du badge.
+  description   String   @db.Text
+  /// Forme du badge dans le front (ex. `eclair`, `octogone`).
+  shape         String   @db.VarChar(20)
+  /// Valeur à atteindre : un nombre, ou un pourcentage selon le badge.
+  threshold     Decimal  @db.Decimal(10, 2)
+  /// Unité du seuil et de l'avancement : `count`, `percent` ou `top_percent`.
+  unit          String   @db.VarChar(20)
+  /// Base minimale avant d'évaluer un badge en pourcentage ou par classement.
+  min_base      Int      @default(0)
+  /// Rang d'affichage, du plus petit au plus grand.
+  display_order Int
+  created_at    DateTime @default(now()) @db.Timestamp(6)
+  updated_at    DateTime @default(now()) @updatedAt @db.Timestamp(6)
+
+  @@map("ref_deputes_badges")
+}
+
+/// Badges de la fiche groupe : libellé, règle affichée, forme et seuils de
+/// chaque badge. Lu par agg_groupes_badges (domaine badges des agrégations) ;
+/// changer un seuil prend effet au rafraîchissement suivant.
+model RefGroupesBadges {
+  id            Int      @id @default(autoincrement())
+  /// Clé du badge lue par le front (ex. `united`, `institution`).
+  badge         String   @unique @db.VarChar(40)
+  label         String   @db.VarChar(100)
+  /// Règle affichée au survol du badge.
+  description   String   @db.Text
+  /// Forme du badge dans le front (ex. `eclair`, `octogone`).
+  shape         String   @db.VarChar(20)
+  /// Valeur à atteindre : un nombre, un pourcentage ou une place, selon le badge.
+  threshold     Decimal  @db.Decimal(10, 2)
+  /// Unité du seuil et de l'avancement : `count`, `percent` ou `rank`.
+  unit          String   @db.VarChar(20)
+  /// Base minimale avant d'évaluer un badge en pourcentage ou par classement.
+  min_base      Int      @default(0)
+  /// Rang d'affichage, du plus petit au plus grand.
+  display_order Int
+  created_at    DateTime @default(now()) @db.Timestamp(6)
+  updated_at    DateTime @default(now()) @updatedAt @db.Timestamp(6)
+
+  @@map("ref_groupes_badges")
+}
+
 // ============================================
 // AMENDEMENTS
 // ============================================
@@ -1036,8 +1094,12 @@ model amendements {
   numero_rect   String?
   organe_examen String?
 
-  examen_ref    String?
-  texte_leg_ref String?
+  examen_ref              String?
+  texte_leg_ref           String?
+  /// Amendement visé par un sous-amendement.
+  amendement_parent_uid   String?
+  /// Commun aux amendements identiques d'un même texte.
+  discussion_identique_id String?
 
   acteur_uid           String?
   groupe_politique_ref String?
@@ -1046,10 +1108,14 @@ model amendements {
   division_titre       String?
   division_type        String?
   division_avant_apres String?
+  /// Chemin de l'article visé sur assemblee-nationale.fr.
+  division_url         String?
   alinea_numero        String?
 
   dispositif      String?
   expose_sommaire String?
+  /// Amendement de crédits : { programmes: [{ libelle, action, ae, cp, lignes }], solde_ae, solde_cp }, en euros.
+  credits         Json?
 
   date_depot        DateTime? @db.Date
   date_publication  DateTime? @db.Date
@@ -1066,8 +1132,39 @@ model amendements {
   legislature_snapshot Int    @db.Integer
 
   co_auteurs amendements_co_auteurs[]
+  scrutins   ScrutinsAmendements[]
+  points     DebatsPointsAmendements[]
 
   @@index([acteur_uid, legislature_snapshot])
+  @@index([texte_leg_ref, discussion_identique_id])
+  @@index([amendement_parent_uid])
+}
+
+/// Amendement mis aux voix par un scrutin public. La source ne donne pas ce
+/// lien : il est déduit du titre du scrutin (job enrichment).
+model ScrutinsAmendements {
+  scrutin_uid    String @id @db.VarChar(50)
+  amendement_uid String
+
+  scrutin    Scrutins    @relation(fields: [scrutin_uid], references: [uid], onDelete: Cascade)
+  amendement amendements @relation(fields: [amendement_uid], references: [uid], onDelete: Cascade)
+
+  @@index([amendement_uid])
+  @@map("scrutins_amendements")
+}
+
+/// Amendement discuté dans un point de compte rendu. Lien déduit du numéro
+/// relevé dans les débats (job enrichment).
+model DebatsPointsAmendements {
+  point_id       String @db.VarChar(20)
+  amendement_uid String
+
+  point      DebatsPoints @relation(fields: [point_id], references: [id], onDelete: Cascade)
+  amendement amendements  @relation(fields: [amendement_uid], references: [uid], onDelete: Cascade)
+
+  @@id([point_id, amendement_uid])
+  @@index([amendement_uid])
+  @@map("debats_points_amendements")
 }
 
 model amendements_co_auteurs {
@@ -1138,6 +1235,13 @@ model ActeLegislatif {
   libelle_court String?
   organe_uid    String?
   date_acte     DateTime?
+
+  // Ce que l'étape précise : titre de la loi, cas de saisine, type de motion ou de déclaration.
+  precision_acte String?
+  // Numéro de la loi ou de la décision du Conseil constitutionnel.
+  reference      String?
+  // Page officielle de la loi (Légifrance) ou de la décision.
+  url            String?
 
   row_hash             String @db.Text
   legislature_snapshot Int    @db.Integer
