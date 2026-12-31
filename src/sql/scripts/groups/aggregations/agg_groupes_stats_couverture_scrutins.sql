@@ -36,7 +36,7 @@
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_groupes_stats_couverture_scrutins AS
 WITH scrutins_retenus AS (SELECT s.uid,
-                                 s.legislature_snapshot AS legislature,
+                                 s.legislature::int AS legislature,
                                  s.date_scrutin::date   AS jour
                           FROM scrutins s
                           WHERE s.type_scrutin_code IN ('SPO', 'SPS')),

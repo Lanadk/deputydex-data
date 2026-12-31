@@ -20,18 +20,18 @@
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS agg_methodologie_mesures AS
 WITH dernier_scrutin AS (
-    SELECT legislature_snapshot AS legislature, MAX(date_scrutin::date) AS donnees_au
+    SELECT legislature::int AS legislature, MAX(date_scrutin::date) AS donnees_au
     FROM scrutins
-    GROUP BY legislature_snapshot
+    GROUP BY legislature::int
 ),
 votes AS (
-    SELECT s.legislature_snapshot AS legislature,
+    SELECT s.legislature::int AS legislature,
            COUNT(*)                                          AS votes_exprimes,
            COUNT(*) FILTER (WHERE vd.par_delegation)         AS votes_par_delegation
     FROM votes_deputes vd
              JOIN scrutins s ON s.uid = vd.scrutin_uid
     WHERE vd.position IN ('pour', 'contre', 'abstention')
-    GROUP BY s.legislature_snapshot
+    GROUP BY s.legislature::int
 ),
 sans_scrutin AS (
     SELECT d.legislature, d.jour, COUNT(DISTINCT p.acteur_uid) AS orateurs
@@ -59,7 +59,7 @@ deputes AS (
     GROUP BY legislature
 ),
 agenda AS (
-    SELECT DISTINCT r.legislature_snapshot AS legislature,
+    SELECT DISTINCT r.legislature AS legislature,
                     (r.date_debut AT TIME ZONE 'Europe/Paris')::date AS jour
     FROM reunions r
              JOIN organes o ON o.uid = r.organe_uid
@@ -75,7 +75,7 @@ non_tenus AS (
     GROUP BY a.legislature
 ),
 positions AS (
-    SELECT s.legislature_snapshot AS legislature,
+    SELECT s.legislature::int AS legislature,
            COUNT(*)::int AS positions_publiees,
            COUNT(*) FILTER (
                WHERE (CASE sg.position_majoritaire
@@ -88,7 +88,7 @@ positions AS (
              JOIN scrutins_groupes_agregats a ON a.scrutin_uid = sg.scrutin_uid AND a.groupe_id = sg.groupe_id
              JOIN scrutins s ON s.uid = sg.scrutin_uid
     WHERE sg.position_majoritaire IS NOT NULL
-    GROUP BY s.legislature_snapshot
+    GROUP BY s.legislature::int
 )
 SELECT p.legislature,
        ds.donnees_au,

@@ -20,6 +20,7 @@ jobs:
       # récupère ses moteurs à la demande). Une nouvelle dépendance qui en aurait
       # besoin ferait échouer les tests ou le build. Idem dans les autres jobs.
       - run: npm ci --ignore-scripts
+      - run: npm run lint
       # Tests unitaires avec couverture : le rapport lcov est repris par `sonar`.
       - run: npm run test:coverage
       - uses: actions/upload-artifact@v7
@@ -119,23 +120,24 @@ jobs:
           filters: |
             schema:
               - 'prisma/schema.prisma'
-      - name: Checkout deputydex
+      - name: Checkout deputydex-api
         if: steps.filter.outputs.schema == 'true'
         uses: actions/checkout@v4
         with:
-          repository: lanadk/deputydex
+          repository: Deputydex/deputydex-api
           ref: main
-          token: ${{ secrets.DEPUTYDEX_PUSH_TOKEN }}
-          path: deputydex
-      - name: Sync schema.prisma into deputydex
+          token: ${{ secrets.DEPUTYDEX_API_PUSH_TOKEN }}
+          path: deputydex-api
+      - name: Sync schema.prisma into deputydex-api
         if: steps.filter.outputs.schema == 'true'
         run: |
-          mkdir -p deputydex/app/infrastructure/db/prisma
-          cp prisma/schema.prisma deputydex/app/infrastructure/db/prisma/schema.prisma
-          cd deputydex
+          # Sans mkdir : si le dossier a changé de place, le job doit échouer, pas
+          # déposer un schéma que personne ne lit.
+          cp prisma/schema.prisma deputydex-api/src/infrastructure/db/prisma/schema.prisma
+          cd deputydex-api
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add app/infrastructure/db/prisma/schema.prisma
+          git add src/infrastructure/db/prisma/schema.prisma
           if git diff --staged --quiet; then
             echo "schema.prisma already in sync, nothing to commit"
           else
@@ -152,5 +154,5 @@ jobs:
       - uses: peter-evans/repository-dispatch@ff45666b9427631e3450c54a1bcbee4d9ff4d7c0 # v3.0.0
         with:
           token: ${{ secrets.CD_DISPATCH_TOKEN }}
-          repository: lanadk/deputydex-cd
+          repository: Deputydex/deputydex-infrastructure
           event-type: deploy-etl

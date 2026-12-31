@@ -4,6 +4,7 @@ import { Amendement, AmendementCoAuteur } from './entities/Amendement.entity';
 import { IExtractor } from '../../infrastructure/IExtractor';
 import { extractNilableValue } from "../../infrastructure/impl/xml-nil.utils";
 import { computeRowHash } from "../../../../utils/hash";
+import { extractCredits } from './AmendementCredits';
 
 export class AmendementExtractor implements IExtractor {
     constructor(private readonly legislatureSnapshot: number) {}
@@ -72,6 +73,8 @@ export class AmendementExtractor implements IExtractor {
 
             examen_ref: amend.examenRef || null,
             texte_leg_ref: amend.texteLegislatifRef || null,
+            amendement_parent_uid: extractNilableValue(amend.amendementParentRef),
+            discussion_identique_id: amend.discussionIdentique?.idDiscussion || null,
 
             acteur_uid: extractNilableValue(auteur.acteurRef),
             groupe_politique_ref: extractNilableValue(auteur.groupePolitiqueRef),
@@ -80,10 +83,12 @@ export class AmendementExtractor implements IExtractor {
             division_titre: division.titre || null,
             division_type: division.type || null,
             division_avant_apres: division.avant_A_Apres || null,
+            division_url: extractNilableValue(division.urlDivisionTexteVise),
             alinea_numero: alinea.numero || null,
 
             dispositif: amend.corps?.contenuAuteur?.dispositif || null,
             expose_sommaire: amend.corps?.contenuAuteur?.exposeSommaire || null,
+            credits: extractCredits(amend.corps?.contenuAuteur),
 
             date_depot: extractNilableValue(cycle.dateDepot) || null,
             date_publication: extractNilableValue(cycle.datePublication) || null,

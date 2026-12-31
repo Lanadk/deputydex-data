@@ -9,6 +9,7 @@ CREATE EXTENSION IF NOT EXISTS unaccent;
 
 INSERT INTO param_legislatures (number, start_date, end_date)
 VALUES
+    (15, '2017-06-21', '2022-06-21'),
     (16, '2022-06-28', '2024-06-09'),
     (17, '2024-07-18', NULL)
 ON CONFLICT (number) DO NOTHING;
@@ -41,6 +42,69 @@ VALUES
     ('questions_ecrites', 'Questions écrites'),
     ('debats', 'Comptes rendus intégraux des séances publiques (Syceron)')
 ON CONFLICT (code) DO NOTHING;
+
+-- ============================================
+-- SOURCES DE DONNÉES - Législature 15
+-- Voir src/workflow/LEGISLATURE-15.md avant d'ajouter un domaine.
+-- ============================================
+
+INSERT INTO param_data_sources (domain_id, legislature_id, download_url, file_name)
+VALUES
+    (
+        (SELECT id FROM ref_data_domains WHERE code = 'acteurs'),
+        (SELECT id FROM param_legislatures WHERE number = 15),
+        'https://data.assemblee-nationale.fr/static/openData/repository/17/amo/tous_acteurs_mandats_organes_xi_legislature/AMO30_tous_acteurs_tous_mandats_tous_organes_historique.json.zip',
+        'AMO30_tous_acteurs_tous_mandats_tous_organes_historique.json.zip'
+    ),
+    (
+        (SELECT id FROM ref_data_domains WHERE code = 'scrutins'),
+        (SELECT id FROM param_legislatures WHERE number = 15),
+        'https://data.assemblee-nationale.fr/static/openData/repository/15/loi/scrutins/Scrutins_XV.json.zip',
+        'Scrutins_XV.json.zip'
+    ),
+    (
+        (SELECT id FROM ref_data_domains WHERE code = 'dossiers_legislatifs'),
+        (SELECT id FROM param_legislatures WHERE number = 15),
+        'https://data.assemblee-nationale.fr/static/openData/repository/15/loi/dossiers_legislatifs/Dossiers_Legislatifs_XV.json.zip',
+        'Dossiers_Legislatifs_XV.json.zip'
+    ),
+    (
+        (SELECT id FROM ref_data_domains WHERE code = 'questions_gouvernement'),
+        (SELECT id FROM param_legislatures WHERE number = 15),
+        'https://data.assemblee-nationale.fr/static/openData/repository/15/questions/questions_gouvernement/Questions_gouvernement_XV.json.zip',
+        'Questions_gouvernement_XV.json.zip'
+    ),
+    (
+        (SELECT id FROM ref_data_domains WHERE code = 'questions_orales_sans_debat'),
+        (SELECT id FROM param_legislatures WHERE number = 15),
+        'https://data.assemblee-nationale.fr/static/openData/repository/15/questions/questions_orales_sans_debat/Questions_orales_sans_debat_XV.json.zip',
+        'Questions_orales_sans_debat_XV.json.zip'
+    ),
+    (
+        (SELECT id FROM ref_data_domains WHERE code = 'questions_ecrites'),
+        (SELECT id FROM param_legislatures WHERE number = 15),
+        'https://data.assemblee-nationale.fr/static/openData/repository/15/questions/questions_ecrites/Questions_ecrites_XV.json.zip',
+        'Questions_ecrites_XV.json.zip'
+    ),
+    (
+        (SELECT id FROM ref_data_domains WHERE code = 'reunions'),
+        (SELECT id FROM param_legislatures WHERE number = 15),
+        'https://data.assemblee-nationale.fr/static/openData/repository/15/vp/reunions/Agenda_XV.json.zip',
+        'Agenda_XV.json.zip'
+    ),
+    (
+        (SELECT id FROM ref_data_domains WHERE code = 'debats'),
+        (SELECT id FROM param_legislatures WHERE number = 15),
+        'https://data.assemblee-nationale.fr/static/openData/repository/15/vp/syceronbrut/syseron.xml.zip',
+        'syseron.xml.zip'
+    ),
+    (
+        (SELECT id FROM ref_data_domains WHERE code = 'amendements'),
+        (SELECT id FROM param_legislatures WHERE number = 15),
+        'https://data.assemblee-nationale.fr/static/openData/repository/15/loi/amendements_legis/Amendements_XV.json.zip',
+        'Amendements_XV.json.zip'
+    )
+ON CONFLICT DO NOTHING;
 
 -- ============================================
 -- SOURCES DE DONNÉES - Législature 16

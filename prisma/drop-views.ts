@@ -57,8 +57,13 @@ async function main() {
          DROP MATERIALIZED VIEW IF EXISTS agg_deputes_amendements CASCADE;
          DROP MATERIALIZED VIEW IF EXISTS agg_assemblee_amendements_dossiers CASCADE;
          DROP MATERIALIZED VIEW IF EXISTS agg_groupes_amendements_cosignatures CASCADE;
+         DROP MATERIALIZED VIEW IF EXISTS mv_amendements_liste CASCADE;
          DROP MATERIALIZED VIEW IF EXISTS mv_amendements_volumes CASCADE;
          DROP MATERIALIZED VIEW IF EXISTS mv_amendements_issues CASCADE;
+
+     -- DOSSIERS VIEWS
+        DROP MATERIALIZED VIEW IF EXISTS mv_dossiers_scrutins CASCADE;
+        DROP MATERIALIZED VIEW IF EXISTS mv_dossiers_debats CASCADE;
 
      -- QUESTIONS VIEWS
         DROP MATERIALIZED VIEW IF EXISTS agg_deputes_questions CASCADE;

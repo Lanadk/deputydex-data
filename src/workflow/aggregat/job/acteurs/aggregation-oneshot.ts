@@ -23,6 +23,7 @@ export const VIEWS = [
     "agg_acteurs_stats_age",
     "agg_acteurs_stats_geographie_election",
     "agg_acteurs_stats_geographie_naissance",
+    "agg_assemblee_parite_mensuelle",
 ];
 
 async function main(): Promise<void> {

@@ -25,6 +25,22 @@ async function main(): Promise<void> {
             label: "Enrichment of acteurs_groupes table",
             path: path.join(scriptsDir, "acteurs/enrichment/acteurs_groupes.sql"),
         },
+        // Lit acteurs_groupes.
+        {
+            kind: "sqlFile",
+            label: "Groupes published without their name (PO0)",
+            path: path.join(scriptsDir, "scrutins/enrichment/scrutins_groupes_sans_nom.sql"),
+        },
+        {
+            kind: "sqlFile",
+            label: "Amendement voted by each scrutin",
+            path: path.join(scriptsDir, "amendements/enrichment/scrutins_amendements.sql"),
+        },
+        {
+            kind: "sqlFile",
+            label: "Amendement debated in each point",
+            path: path.join(scriptsDir, "amendements/enrichment/debats_points_amendements.sql"),
+        },
         {
             kind: "sqlFile",
             label: "[VERIFY] Final row counts",

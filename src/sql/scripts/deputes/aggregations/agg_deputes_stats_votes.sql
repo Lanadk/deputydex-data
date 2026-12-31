@@ -1,4 +1,4 @@
--- OK VALIDE (2026-12-08, fixtures + invariants sur la base, voir aggregat/VALIDATION.md)
+-- OK VALIDE (2026-12-26, fixtures + invariants sur la base, voir aggregat/VALIDATION.md)
 -- ============================================================
 -- VIEW : agg_deputes_stats_votes
 -- ============================================================
@@ -7,10 +7,12 @@
 -- Logique :
 --   - Agrège les positions de vote du député sur l'ensemble des
 --     scrutins de la législature (total_*, censures comprises)
---   - Calcule la fidélité au groupe : part des votes alignés avec
---     la position majoritaire du groupe, parmi les votes exprimés
---     (hors non-votants) sur les scrutins où le groupe a une
---     position majoritaire connue
+--   - Calcule la fidélité au groupe : part des votes exprimés identiques à
+--     la position du groupe, sur les scrutins où la comparaison a un sens
+--     (position_reference de mv_scrutins_groupes_positions : position
+--     recalculée depuis les décomptes, scrutins ordinaires et solennels, au
+--     moins 5 votants dans le groupe, ni égalité ni non-inscrits). NULL pour
+--     un député sans aucun vote comparable
 --   - Calcule la participation : part des scrutins où le député a
 --     exprimé une position (pour / contre / abstention, délégations
 --     comprises), parmi les scrutins publics où il pouvait voter.
@@ -38,15 +40,15 @@
 --
 -- Colonnes :
 --   - depute_uid              : identifiant technique du député
---   - legislature             : législature (legislature_snapshot du scrutin)
+--   - legislature             : législature (scrutins.legislature)
 --   - total_votes             : nombre total de votes enregistrés
 --   - total_pour              : nombre de votes "pour"
 --   - total_contre            : nombre de votes "contre"
 --   - total_abstentions       : nombre de votes "abstention"
 --   - total_non_votants       : nombre de "non votant"
---   - total_rebel             : nombre de votes en désaccord avec la
---                               position majoritaire du groupe
---   - taux_fidelite           : % de votes alignés avec le groupe
+--   - total_rebel             : votes comparables différents de la position
+--                               de son groupe
+--   - taux_fidelite           : % de votes comparables identiques à elle
 --   - taux_participation      : votes_exprimes / (scrutins_mandat − non_votants_statutaires)
 --   - scrutins_mandat         : scrutins attendus (voir ci-dessus : mandat, hors
 --                               Gouvernement, hors censure)
@@ -60,7 +62,7 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS agg_deputes_stats_votes AS
 WITH votes AS (
     SELECT
         vd.depute_id                                                                          AS depute_uid,
-        s.legislature_snapshot                                                                AS legislature,
+        s.legislature::int                                                                AS legislature,
 
         -- [etape:votes-par-position]
         COUNT(*)                                                                              AS total_votes,
@@ -69,17 +71,15 @@ WITH votes AS (
         COUNT(*) FILTER (WHERE vd.position = 'abstention')                                    AS total_abstentions,
         COUNT(*) FILTER (WHERE vd.position = 'non_votant')                                    AS total_non_votants,
         -- [/etape:votes-par-position]
-        COUNT(*) FILTER (WHERE sg.position_majoritaire IS NOT NULL
-                            AND vd.position != sg.position_majoritaire
-                            AND vd.position != 'non_votant')                                  AS total_rebel,
+        COUNT(*) FILTER (WHERE vd.position IN ('pour', 'contre', 'abstention')
+                            AND vd.position != gp.position_reference)                         AS total_rebel,
 
         ROUND(
             -- [etape:fidelite]
-            COUNT(*) FILTER (WHERE sg.position_majoritaire IS NOT NULL
-                                AND vd.position = sg.position_majoritaire)
+            COUNT(*) FILTER (WHERE vd.position = gp.position_reference)
                 * 100.0 / NULLIF(
-                    COUNT(*) FILTER (WHERE sg.position_majoritaire IS NOT NULL
-                                        AND vd.position != 'non_votant'), 0
+                    COUNT(*) FILTER (WHERE vd.position IN ('pour', 'contre', 'abstention')
+                                        AND gp.position_reference IS NOT NULL), 0
                 ), 1
         )                                                                                      AS taux_fidelite
             -- [/etape:fidelite]
@@ -88,13 +88,13 @@ WITH votes AS (
              JOIN scrutins s
                   ON s.uid = vd.scrutin_uid
              -- [etape:position-du-groupe]
-             LEFT JOIN scrutins_groupes sg
-                       ON sg.scrutin_uid = vd.scrutin_uid
-                           AND sg.groupe_id = vd.groupe_id
+             LEFT JOIN mv_scrutins_groupes_positions gp
+                       ON gp.scrutin_uid = vd.scrutin_uid
+                           AND gp.groupe_id = vd.groupe_id
              -- [/etape:position-du-groupe]
     GROUP BY
         vd.depute_id,
-        s.legislature_snapshot
+        s.legislature::int
     -- [/etape:regroupement]
 ),
      mandats_depute AS (
@@ -113,7 +113,7 @@ WITH votes AS (
          SELECT DISTINCT md.acteur_uid, md.legislature, s.uid AS scrutin_uid
          FROM mandats_depute md
                   JOIN scrutins s
-                       ON s.legislature_snapshot = md.legislature
+                       ON s.legislature::int = md.legislature
                            AND s.date_scrutin BETWEEN md.debut AND md.fin
          WHERE s.type_scrutin_code IS DISTINCT FROM 'MOC'
            AND NOT EXISTS (SELECT 1

@@ -1,18 +1,18 @@
 # DeputedexData 🏛️
 
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=Lanadk_deputydex-data&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=Lanadk_deputydex-data)
-[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=Lanadk_deputydex-data&metric=coverage)](https://sonarcloud.io/summary/new_code?id=Lanadk_deputydex-data)
-[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=Lanadk_deputydex-data&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=Lanadk_deputydex-data)
-[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=Lanadk_deputydex-data&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=Lanadk_deputydex-data)
-[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=Lanadk_deputydex-data&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=Lanadk_deputydex-data)
-[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=Lanadk_deputydex-data&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=Lanadk_deputydex-data)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=Deputydex_deputydex-etl&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=Deputydex_deputydex-etl)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=Deputydex_deputydex-etl&metric=coverage)](https://sonarcloud.io/summary/new_code?id=Deputydex_deputydex-etl)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=Deputydex_deputydex-etl&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=Deputydex_deputydex-etl)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=Deputydex_deputydex-etl&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=Deputydex_deputydex-etl)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=Deputydex_deputydex-etl&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=Deputydex_deputydex-etl)
+[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=Deputydex_deputydex-etl&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=Deputydex_deputydex-etl)
 
 Pipeline ETL qui télécharge, parse et charge les données ouvertes de l'**Assemblée nationale française**
 (acteurs, mandats, groupes, scrutins, votes, amendements, dossiers et documents parlementaires) dans une base
 PostgreSQL, via [Prisma](https://www.prisma.io/).
 
 Ce repo est le **propriétaire exclusif du schéma de base de données** (`prisma/schema.prisma`) et de ses
-migrations. Le frontend ([`deputedex`](#lécosystème-deputedex)) consomme le client Prisma généré ici en
+migrations. L'API du site ([`deputydex-api`](#lécosystème-deputedex)) consomme le client Prisma généré ici en
 **lecture seule** et ne doit jamais exécuter de migration.
 
 ## Sommaire
@@ -58,7 +58,7 @@ composites `Init` / `Update` du menu interactif enchaînent l'ensemble du pipeli
 - **Prisma 7** (`@prisma/client` + `@prisma/adapter-pg`) pour le schéma, les migrations et les accès typés
 - **pg** / **pg-copy-streams** pour les imports bulk via `COPY`
 - **Jest** (`ts-jest`) pour les tests unitaires et d'intégration
-- **GitHub Actions** pour la CI et la synchronisation du schéma vers le frontend
+- **GitHub Actions** pour la CI et la synchronisation du schéma vers l'API
 
 ## Architecture du pipeline
 
@@ -80,7 +80,7 @@ data.assemblee-nationale.fr
         ▼
    [ MONITORING   ] workflow/_common      → monitor_data_set_update
         ▼
-   Base PostgreSQL (Prisma) ──── lecture seule ────▶ repo frontend `deputedex`
+   Base PostgreSQL (Prisma) ──── lecture seule ────▶ `deputydex-api` ──▶ site
 ```
 
 Le dossier `data/` (téléchargements bruts + JSON parsés) vit **en dehors de ce repo**, en sibling directory
@@ -200,12 +200,12 @@ DB_PASSWORD=dev
 DB_USER_WRITER=user_etl_writer
 DB_PASSWORD_WRITER=toto
 
-# Rôle App reader — lecture seule, utilisé par le frontend
+# Rôle App reader — lecture seule, utilisé en lecture seule (recherche)
 DB_USER_READER=user_app_reader
 DB_PASSWORD_READER=toto
 ```
 
-En fin d'update, la dernière étape d'`updateAll` vide le cache serveur du front. Sans configuration (poste local), elle est ignorée ; en prod, sa configuration est déployée par `deputydex-cd`.
+En fin d'update, la dernière étape d'`updateAll` demande au site de vider le cache des données. Sans configuration (poste local), elle est ignorée ; en prod, sa configuration est déployée par `deputydex-infrastructure`.
 
 #### Alerte en cas d'échec (mail)
 
@@ -295,6 +295,11 @@ qu'un domaine) :
 | Agrégation (one-shot) | `npx ts-node src/workflow/aggregat/job/trtAggregatCollecte-oneshot.ts` | ⚠️ Création initiale uniquement, non idempotent |
 | Monitoring | `npx ts-node src/workflow/_common/job/logDatasetUpdate.ts` | Enregistre un run dans `monitor_data_set_update` |
 
+**Législatures closes** : une fois importées, leurs archives ne sont plus reparsées ni réimportées (par
+domaine, tant qu'aucune archive close de ce domaine n'a changé). Après une correction de parseur ou de
+projection, les retraiter : `npx ts-node src/workflow/update/updateAll.ts --force`, ou
+`FORCE_REIMPORT=1 bash menu.sh` puis **Update**. Les jobs unitaires ne marquent rien comme importé.
+
 `--auto-cleanup` (import) supprime automatiquement les tables `*_raw` après import, sans demander de
 confirmation.
 
@@ -309,7 +314,7 @@ Le schéma (`prisma/schema.prisma`) couvre les domaines suivants :
 | **Députés & Scrutins** | `Deputes`, `Scrutins`, `ScrutinsGroupes`, `VotesDeputes`, `ScrutinsAgregats`, `ScrutinsGroupesAgregats` | Scrutins publics, votes individuels, résultats agrégés par scrutin et par groupe |
 | **Mandats** | `Mandats`, `MandatsSuppleants` | Mandats successifs d'un acteur et leurs suppléants |
 | **Référentiels** | `GroupesParlementaires`, `RefGroupes`, `RefGroupesFondation`, `RefScrutinType`, `RefOrganeType`, `RefActeursPhotos` | Groupes parlementaires (dont année de fondation, site officiel), types de scrutin/organe, photos |
-| **Amendements** | `amendements`, `amendements_co_auteurs` | Amendements déposés et leurs co-auteurs |
+| **Amendements** | `amendements`, `amendements_co_auteurs`, `scrutins_amendements`, `debats_points_amendements` | Amendements déposés, leurs co-auteurs, et les scrutins et débats qui portent sur eux (liens déduits à l'enrichissement) |
 | **Dossiers législatifs** | `DossierParlementaire`, `DossierInitiateur`, `ActeLegislatif`, `ActeRapporteur`, `ActeTexteAssocie`, `ActeReunion`, `ActeVote`, `ActeDecision` | Dossiers parlementaires et l'arbre hiérarchique de leurs actes (lecture, rapport, réunion, vote, décision) |
 | **Documents** | `documents`, `documents_classifications`, `documents_auteurs`, `documents_co_signataires`, `documents_organes_referents`, `documents_imprimeries`, `documents_depot_amendements` | Documents parlementaires (textes, rapports…), leurs auteurs et métadonnées d'impression |
 
@@ -382,17 +387,17 @@ test  ──▶  test-integration  ──▶  build  ──▶  sync-schema*  �
   puis `npm run test:integration`
 - **`build`** — `tsc --noEmit` : garde-fou de compilation (aucun bundler, aucun `dist/` consommé)
 - **`sync-schema`** *(push sur `master` uniquement)* — si `prisma/schema.prisma` a changé, le copie tel quel
-  vers `main` du repo frontend (`lanadk/deputydex`, chemin `app/infrastructure/db/prisma/schema.prisma`) via
-  un commit automatique (`DEPUTYDEX_PUSH_TOKEN`). Ne fait **que** copier le fichier : `prisma generate` doit
-  toujours être relancé côté frontend (normalement fait par son propre build).
+  vers `main` de `deputydex-api` (chemin `src/infrastructure/db/prisma/schema.prisma`) via un commit
+  automatique (`DEPUTYDEX_API_PUSH_TOKEN`). Ne fait **que** copier le fichier : le client Prisma est
+  régénéré par le build de l'API, à redéployer ensuite.
 - **`trigger-deploy`** *(push sur `master` uniquement)* — déclenche un `repository_dispatch` (`deploy-etl`)
-  vers `lanadk/deputydex-cd` (`CD_DISPATCH_TOKEN`).
+  vers `Deputydex/deputydex-infrastructure` (`CD_DISPATCH_TOKEN`).
 
 ## Travailler avec Prisma
 
 Prisma est utilisé à deux endroits dans l'écosystème Deputedex :
 - **Backend ETL** (ce repo) : gère le schéma, les migrations et les imports.
-- **Frontend** (`deputedex`) : utilise le client Prisma généré, en lecture seule, **jamais** de migration.
+- **API** (`deputydex-api`) : utilise le client Prisma généré, en lecture seule, **jamais** de migration.
 
 ### Modifier le schéma
 
@@ -405,8 +410,8 @@ Prisma est utilisé à deux endroits dans l'écosystème Deputedex :
    Cette commande génère le SQL dans `prisma/migrations/`, l'applique sur la base locale (`.env.local`) et
    régénère le client automatiquement.
 3. **Pousser sur `master`** : le job `sync-schema` de la CI détecte le diff sur `schema.prisma` et le
-   commit directement sur `main` du repo frontend (voir [CI/CD](#cicd)). Penser à relancer `prisma generate`
-   côté frontend.
+   commit directement sur `main` de `deputydex-api` (voir [CI/CD](#cicd)). Penser à y relancer
+   `npm run prisma:generate` en local.
 
 ### Commandes Prisma
 
@@ -420,7 +425,7 @@ Prisma est utilisé à deux endroits dans l'écosystème Deputedex :
 | `npm run drop-views` | Supprime les vues avant un reset | Utilisé par `prisma:reset` |
 | `npm run prisma:reset` | `drop-views` + `prisma migrate reset` | ⚠️ Destructif — drop toutes les tables |
 
-**⚠️ Ne jamais exécuter `prisma migrate` depuis le repo frontend** — les migrations sont gérées
+**⚠️ Ne jamais exécuter `prisma migrate` depuis `deputydex-api`** — les migrations sont gérées
 exclusivement par ce repo ETL.
 
 ### Utiliser le client généré
@@ -455,8 +460,8 @@ docker compose down -v       # ⚠️ reset complet, supprime le volume de donn�
   [Import : raw → snapshot → final](#import--raw--snapshot--final)) — aucune action manuelle nécessaire.
 - **Tables `*_raw` qui traînent après un import interrompu** : relancer le job d'import unitaire concerné
   avec `--auto-cleanup`, ou répondre `y` à l'invite de nettoyage.
-- **Frontend désynchronisé du schéma** : vérifier que le job `sync-schema` de la CI est passé sur le dernier
-  push `master`, puis que `prisma generate` a bien été relancé côté frontend.
+- **API désynchronisée du schéma** : vérifier que le job `sync-schema` de la CI est passé sur le dernier
+  push `master`, puis que `prisma generate` a bien été relancé dans `deputydex-api`.
 
 ## Licence
 
@@ -469,12 +474,13 @@ et son identité visuelle (protégés séparément, pas de réutilisation sans
 autorisation), ainsi que les données parlementaires elles-mêmes (régies par
 la Licence Ouverte / Open Licence Etalab de l'Assemblée nationale). Voir
 [`NOTICE.md`](./NOTICE.md) pour le détail du périmètre, et la page
-[Mentions légales](https://deputydex.fr/mentions-legales) du site pour la
+[Mentions légales](https://deputedex.fr/mentions-legales) du site pour la
 version publique de ces informations.
 
 ## L'écosystème Deputedex
 
 - `deputydex-data` *(ce repo)* — ETL, schéma, migrations
-- [`deputedex`](https://github.com/lanadk/deputydex) — frontend, consomme le client Prisma en lecture seule
-- `deputydex-cd` — déploiement continu de l'ETL, déclenché en fin de pipeline CI
+- `deputydex-api` — sert les données au site, consomme le client Prisma en lecture seule
+- [`deputydex-app-web`](https://github.com/Deputydex/deputydex-app-web) — le site, qui lit ses données dans l'API
+- `deputydex-infrastructure` — déploiement continu de l'ETL, déclenché en fin de pipeline CI
 - Source des données : [data.assemblee-nationale.fr](https://data.assemblee-nationale.fr/)

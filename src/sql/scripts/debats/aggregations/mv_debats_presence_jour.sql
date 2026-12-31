@@ -13,7 +13,7 @@
 -- identifiés uniquement (acteur_uid non null).
 --
 -- Colonnes :
---   - legislature        : législature de l'archive (legislature_snapshot)
+--   - legislature        : debats_comptes_rendus.legislature
 --   - acteur_uid         : député
 --   - jour               : date de la séance (heure de Paris)
 --   - seances            : séances où il a pris la parole
@@ -25,7 +25,7 @@
 
 CREATE MATERIALIZED VIEW IF NOT EXISTS mv_debats_presence_jour AS
 SELECT
-    c.legislature_snapshot                                 AS legislature,
+    c.legislature                                 AS legislature,
     o.acteur_uid,
     (c.date_seance AT TIME ZONE 'Europe/Paris')::date       AS jour,
     COUNT(DISTINCT c.uid)::int                             AS seances,

@@ -13,13 +13,14 @@ import {
     scrutinsSourceDirectoryName,
     amendementsSourceDirectoryName, dossiersSourceDirectoryName, documentsSourceDirectoryName,
     reunionsSourceDirectoryName, questionsSourceDirectoryNames, debatsSourceDirectoryName,
-    parseFlushEveryFiles, debatsFlushEveryFiles
+    parseFlushEveryFiles, debatsFlushEveryFiles, historicalArchivePeriods
 } from "../const";
 import {ReunionsExtractor} from "../../domain/models/ReunionsExtractor";
 import {QuestionsExtractor} from "../../domain/models/QuestionsExtractor";
 import {DebatsExtractor} from "../../domain/models/DebatsExtractor";
 import {IDirectorySource} from "../../infrastructure/IDirectorySource";
 import {ParserJob} from "../parser/ParserJob";
+import {legislaturesToSkip} from "../../../_common/job/archiveSkip";
 import path from "path";
 import fs from "fs";
 import {DirectorySource} from "../../infrastructure/impl/DirectorySource";
@@ -69,8 +70,8 @@ export class ParserJobFactory {
     // ==============================================================================
     private static createExtractor(domain: ParserDomain, legislatureSnapshot: number): IExtractor {
         switch (domain) {
-            case 'acteurs':  return new ActeursExtractor(legislatureSnapshot);
-            case 'organes':  return new OrganesExtractor(legislatureSnapshot);
+            case 'acteurs':  return new ActeursExtractor(legislatureSnapshot, historicalArchivePeriods[legislatureSnapshot]);
+            case 'organes':  return new OrganesExtractor(legislatureSnapshot, historicalArchivePeriods[legislatureSnapshot]);
             case 'scrutins': return new ScrutinsExtractor(legislatureSnapshot);
             case "amendements": return new AmendementExtractor(legislatureSnapshot);
             case "dossiers_legislatifs": return new DossiersParlementairesExtractor(legislatureSnapshot);
@@ -84,13 +85,26 @@ export class ParserJobFactory {
      * Fichiers de tous les répertoires sources du domaine, dans l'ordre déclaré.
      * Chaque répertoire est lu par un DirectorySource : un répertoire manquant
      * (téléchargement raté) fait échouer le parsing au lieu d'être ignoré.
+     *
+     * Exception : sur une législature close, un domaine jamais téléchargé ne
+     * donne aucun fichier, pour ne pas bloquer la mise à jour des autres. Le
+     * téléchargement est retenté au run suivant. Pas pour la législature en
+     * cours : la synchro supprime ses lignes absentes de l'import.
      */
     private static createFileSource(domain: ParserDomain, legislature: number): IDirectorySource {
-        const dirs = ([] as string[]).concat(this.SOURCE_DIRS[domain])
-            .map((dir) => path.resolve(__dirname, baseInData, legislature.toString(), dir));
+        const legislatureDir = path.resolve(__dirname, baseInData, legislature.toString());
         const extension = this.SOURCE_EXTENSIONS[domain];
-        if (dirs.length === 1) return new DirectorySource(dirs[0], extension);
-        return { getFiles: () => dirs.flatMap((dir) => new DirectorySource(dir, extension).getFiles()) };
+        const isClosed = legislature < Math.max(...this.getAvailableLegislatures());
+        const sources = ([] as string[]).concat(this.SOURCE_DIRS[domain]).map((dir): IDirectorySource => {
+            const downloadDir = path.join(legislatureDir, dir.split('/')[0]);
+            if (isClosed && this.isEmptyDirectory(downloadDir)) return { getFiles: () => [] };
+            return new DirectorySource(path.join(legislatureDir, dir), extension);
+        });
+        return { getFiles: () => sources.flatMap((source) => source.getFiles()) };
+    }
+
+    private static isEmptyDirectory(dir: string): boolean {
+        return fs.existsSync(dir) && fs.readdirSync(dir).length === 0;
     }
 
     static create(config: ParserJobRunnerConfig): { job: ParserJob; outputDir: string } {
@@ -134,6 +148,7 @@ export class ParserJobFactory {
 
             for (let i = 0; i < domains.length; i++) {
                 const domain = domains[i];
+                if ((await legislaturesToSkip(domain, logger)).includes(legislature)) continue;
                 logger.info(`  📋 Job ${i + 1}/${domains.length}: Parsing ${domain}...`);
 
                 const { job, outputDir } = this.create({ domain, legislature, logLevel });
@@ -164,7 +179,10 @@ export class ParserJobFactory {
 
         logger.info(`🏛️  Législatures trouvées : ${legislatures.join(', ')}`);
 
+        const skipped = await legislaturesToSkip(domain, logger);
+
         for (const legislature of legislatures) {
+            if (skipped.includes(legislature)) continue;
             logger.info(`\n📅 Legislature ${legislature}`);
 
             const { job, outputDir } = this.create({ domain, legislature, logLevel });

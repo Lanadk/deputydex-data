@@ -36,6 +36,9 @@ export interface ActeLegislatif {
     libelle_court: string | null;
     organe_uid: string | null;
     date_acte: string | null;
+    precision_acte: string | null;
+    reference: string | null;
+    url: string | null;
 
     row_hash: string;
     legislature_snapshot: number;

@@ -21,7 +21,7 @@
 --     une censure reste une preuve de présence (votes_censure)
 --
 -- Colonnes :
---   - legislature          : législature (legislature_snapshot du scrutin)
+--   - legislature          : législature (scrutins.legislature)
 --   - acteur_uid           : député
 --   - jour                 : date du scrutin
 --   - votes_personnels     : votes pour / contre / abstention hors délégation, hors censure
@@ -37,7 +37,7 @@
 CREATE MATERIALIZED VIEW IF NOT EXISTS mv_scrutins_presence_jour AS
 SELECT
     -- [etape:tri-des-votes]
-    s.legislature_snapshot                                                                       AS legislature,
+    s.legislature::int                                                                       AS legislature,
     vd.depute_id                                                                                 AS acteur_uid,
     s.date_scrutin                                                                               AS jour,
     -- [etape:votes-hors-censure]

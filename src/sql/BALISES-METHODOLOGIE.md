@@ -27,7 +27,7 @@ Les lignes de balise sont ignorées par l'empreinte des vues (`viewFingerprint.t
 
 1. Poser les deux balises dans le fichier.
 2. Ajouter le nom à la liste `PASSAGES` de `src/sql/balisesEtape.spec.ts`.
-3. Côté `deputydex`, référencer le fichier et le passage dans l'explication du graphique (mode opératoire : `app/11.BALISES-METHODOLOGIE.md`).
+3. Côté `deputydex`, référencer le fichier et le passage dans l'explication du graphique (mode opératoire : `docs/11.BALISES-METHODOLOGIE.md`).
 
 ## Vérifier
 

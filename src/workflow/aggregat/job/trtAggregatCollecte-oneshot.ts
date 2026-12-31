@@ -12,6 +12,7 @@ import { main as aggregateRemuneration } from "./remuneration/aggregation-onesho
 import { main as aggregateScore } from "./score/aggregation-oneshot";
 import { main as aggregateQuestions } from "./questions/aggregation-oneshot";
 import { main as aggregateAmendements } from "./amendements/aggregation-oneshot";
+import { main as aggregateDossiers } from "./dossiers/aggregation-oneshot";
 import { main as aggregateBadges } from "./badges/aggregation-oneshot";
 
 // ==============================================================================
@@ -24,18 +25,21 @@ import { main as aggregateBadges } from "./badges/aggregation-oneshot";
 const DOMAINS: Array<{ label: string; run: () => Promise<void> }> = [
     { label: "acteurs", run: aggregateActeurs },
     { label: "groupes", run: aggregateGroupes },
+    // Avant calendar, deputes et badges, qui lisent ses vues.
+    { label: "scrutins", run: aggregateScrutins },
     { label: "calendar", run: aggregateCalendar },
     { label: "deputes", run: aggregateDeputes },
     // Briques de la présence, puis la présence qui les consolide (ordre requis).
     { label: "reunions", run: aggregateReunions },
     { label: "debats", run: aggregateDebats },
-    { label: "scrutins", run: aggregateScrutins },
     { label: "presence", run: aggregatePresence },
     { label: "remuneration", run: aggregateRemuneration },
     // Lit la présence.
     { label: "score", run: aggregateScore },
     { label: "questions", run: aggregateQuestions },
     { label: "amendements", run: aggregateAmendements },
+    // Lit les débats et les amendements.
+    { label: "dossiers", run: aggregateDossiers },
     // Lit la présence.
     { label: "badges", run: aggregateBadges },
 ];

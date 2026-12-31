@@ -9,6 +9,10 @@
 --   - Legislature courante : uniquement les mandats actifs (date_fin IS NULL)
 --   - Legislatures archivées : tous les députés ayant siégé
 --
+-- Âge : à la date de référence, aujourd'hui pour la législature courante, date
+-- de fin pour les archivées. Une législature sans date de fin connue (absente de
+-- param_legislatures, comme la 0) : aujourd'hui.
+--
 -- Colonnes :
 --   - legislature       : numéro de la législature
 --   - type_organe       : type d'organe parlementaire
@@ -20,11 +24,11 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS agg_acteurs_stats_age AS
 SELECT m.legislature,
        m.type_organe,
        CASE
-           WHEN EXTRACT(YEAR FROM AGE(a.date_naissance::date)) < 30 THEN '<30'
-           WHEN EXTRACT(YEAR FROM AGE(a.date_naissance::date)) < 40 THEN '30-39'
-           WHEN EXTRACT(YEAR FROM AGE(a.date_naissance::date)) < 50 THEN '40-49'
-           WHEN EXTRACT(YEAR FROM AGE(a.date_naissance::date)) < 60 THEN '50-59'
-           WHEN EXTRACT(YEAR FROM AGE(a.date_naissance::date)) < 70 THEN '60-69'
+           WHEN EXTRACT(YEAR FROM AGE(ref.date_reference, a.date_naissance)) < 30 THEN '<30'
+           WHEN EXTRACT(YEAR FROM AGE(ref.date_reference, a.date_naissance)) < 40 THEN '30-39'
+           WHEN EXTRACT(YEAR FROM AGE(ref.date_reference, a.date_naissance)) < 50 THEN '40-49'
+           WHEN EXTRACT(YEAR FROM AGE(ref.date_reference, a.date_naissance)) < 60 THEN '50-59'
+           WHEN EXTRACT(YEAR FROM AGE(ref.date_reference, a.date_naissance)) < 70 THEN '60-69'
            ELSE '70+'
            END               as tranche_age,
        COUNT(DISTINCT a.uid) as nb_acteurs,
@@ -45,6 +49,13 @@ FROM acteurs a
                                      m.legislature !=
                                      (SELECT number FROM param_current_legislatures) -- pour les legs archivées : prendre tous les mandats de la leg
                                      )
+         LEFT JOIN param_legislatures pl ON pl.number = m.legislature
+         CROSS JOIN LATERAL (
+             SELECT CASE
+                        WHEN pl.number IN (SELECT number FROM param_current_legislatures) THEN CURRENT_DATE
+                        ELSE COALESCE(pl.end_date, CURRENT_DATE)
+                        END AS date_reference
+         ) ref
 WHERE a.date_naissance IS NOT NULL
 GROUP BY m.legislature, m.type_organe, tranche_age;
 

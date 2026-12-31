@@ -50,7 +50,7 @@ describe('domaine remuneration (integration)', () => {
             [uid, acteur, LEG, typeOrgane, debut, fin, qualite, organe, h(uid)]);
 
     const scrutin = (uid: string, date: string, type: string) =>
-        pool.query(`INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, row_hash, legislature_snapshot) VALUES ($1, $2, $3, $4, $5)`,
+        pool.query(`INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, row_hash, legislature_snapshot, legislature) VALUES ($1, $2, $3, $4, $5, $5::int)`,
             [uid, date, type, h(uid), LEG]);
 
     const vote = (scrutinUid: string, acteur: string, position: string) =>

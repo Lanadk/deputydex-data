@@ -27,8 +27,8 @@ describe('vues des amendements (integration)', () => {
     const amendement = (n: number, type: string, acteur: string | null, sort: string | null, etat: string) =>
         pool.query(
             `INSERT INTO amendements (uid, type_auteur, acteur_uid, groupe_politique_ref, sort, etat_libelle,
-                                      date_depot, row_hash, legislature_snapshot)
-             VALUES ($1, $2, $3, $4, $5, $6, '2025-03-01', $7, $8)`,
+                                      date_depot, row_hash, legislature_snapshot, legislature)
+             VALUES ($1, $2, $3, $4, $5, $6, '2025-03-01', $7, $8, $8::int)`,
             [`AM_IT_${n}`, type, acteur, acteur ? G1 : null, sort, etat, `it-am-${n}`, LEG]);
 
     beforeAll(async () => {
@@ -52,6 +52,10 @@ describe('vues des amendements (integration)', () => {
         await amendement(5, 'Rapporteur', A, 'Adopté', 'Discuté');
         await amendement(6, 'Gouvernement', null, null, 'Retiré');
         await amendement(7, 'Député', A, null, 'effacé');
+        await pool.query(
+            `UPDATE amendements SET division_type = 'ARTICLE', division_titre = 'ARTICLE PREMIER',
+                    division_avant_apres = CASE uid WHEN 'AM_IT_1' THEN 'A' ELSE 'Après' END
+             WHERE uid IN ('AM_IT_1', 'AM_IT_2')`);
         await pool.query(
             `INSERT INTO amendements_co_auteurs (amendement_uid, acteur_uid, row_hash, legislature_snapshot)
              VALUES ('AM_IT_1', $1, 'it-am-co', $2)`,
@@ -91,6 +95,19 @@ describe('vues des amendements (integration)', () => {
             `SELECT acteur_uid, groupe_uid, nb_deposes FROM agg_deputes_amendements
              WHERE legislature = $1 AND NOT en_rapporteur`, [LEG])).rows;
         expect(deputes).toEqual([{ acteur_uid: A, groupe_uid: G1, nb_deposes: 4 }]);
+    });
+
+    it('liste chaque amendement non effacé avec son auteur et son issue', async () => {
+        const rows = (await pool.query(
+            `SELECT uid, issue, instance, auteur, article, est_sous_amendement, a_credits FROM mv_amendements_liste
+             WHERE legislature = $1 ORDER BY uid`, [LEG])).rows;
+        expect(rows.map(r => r.uid)).toEqual(['AM_IT_1', 'AM_IT_2', 'AM_IT_3', 'AM_IT_4', 'AM_IT_5', 'AM_IT_6']);
+        expect(rows[0]).toEqual({
+            uid: 'AM_IT_1', issue: 'adopte', instance: 'commission', auteur: 'Test Amendement', article: 'Article premier',
+            est_sous_amendement: false, a_credits: false,
+        });
+        expect(rows[1].article).toBe("Après l'article premier");
+        expect(rows[5]).toMatchObject({ issue: 'retire', auteur: null });
     });
 
     it('relève les co-signatures venues d\'un autre groupe', async () => {

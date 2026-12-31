@@ -8,6 +8,14 @@ export const outTableDirectoryName = 'tables';
  * amendements files) in RAM before writing anything (see BatchProcessor). **/
 export const parseFlushEveryFiles = 10_000;
 
+/**
+ * Législatures dont le jeu « acteurs » est l'archive historique AMO30 : la 15e,
+ * son jeu AMO20 n'ayant ni les Premiers ministres ni le Bureau de l'Assemblée.
+ */
+export const historicalArchivePeriods: Record<number, { start: string; end: string }> = {
+    15: { start: '2017-06-21', end: '2022-06-21' },
+};
+
 /** Domains const **/
 export const scrutinsSourceDirectoryName = 'scrutins';
 export const acteursSourceDirectoryName = 'acteurs/json/acteur';

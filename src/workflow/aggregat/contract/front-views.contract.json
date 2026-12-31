@@ -572,6 +572,15 @@
         "jours_commission": "integer",
         "jours_presence_par_mois": "numeric"
     },
+    "agg_assemblee_parite_mensuelle": {
+        "legislature": "integer",
+        "date_point": "date",
+        "nb_deputes": "integer",
+        "nb_femmes": "integer",
+        "pct_femmes": "numeric",
+        "pct_femmes_moyen": "numeric",
+        "terminee": "boolean"
+    },
     "agg_assemblee_presence_mensuelle": {
         "legislature": "integer",
         "mois": "date",
@@ -828,5 +837,41 @@
         "current_value": "numeric",
         "times_earned": "integer",
         "history": "jsonb"
+    },
+    "mv_scrutins_groupes_positions": {
+        "scrutin_uid": "character varying",
+        "groupe_id": "character varying",
+        "legislature": "integer",
+        "votants": "integer",
+        "position": "text",
+        "position_reference": "text"
+    },
+    "mv_amendements_liste": {
+        "uid": "text",
+        "legislature": "integer",
+        "legislature_close": "boolean",
+        "numero": "text",
+        "article": "text",
+        "issue": "text",
+        "date_depot": "date",
+        "instance": "text",
+        "organe_libelle": "text",
+        "type_auteur": "text",
+        "acteur_uid": "text",
+        "auteur": "text",
+        "groupe_code": "text",
+        "dossier_uid": "text",
+        "dossier_titre": "text",
+        "est_sous_amendement": "boolean",
+        "a_credits": "boolean"
+    },
+    "mv_dossiers_scrutins": {
+        "dossier_uid": "text",
+        "scrutin_uid": "text",
+        "vote_final": "boolean"
+    },
+    "mv_dossiers_debats": {
+        "dossier_uid": "text",
+        "debat_id": "text"
     }
 }

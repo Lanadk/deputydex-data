@@ -68,8 +68,8 @@ describe('présence : briques par source → mv_deputes_presence_jour → taux (
 
     const reunion = (uid: string, type: string, etat: string, debut: string, organe: string | null, dateSeance: string | null) =>
         pool.query(
-            `INSERT INTO reunions (uid, type_reunion, organe_uid, etat, date_debut, date_seance, row_hash, legislature_snapshot)
-             VALUES ($1, $2, $3, $4, $5::timestamp AT TIME ZONE 'Europe/Paris', $6, $7, $8)`,
+            `INSERT INTO reunions (uid, type_reunion, organe_uid, etat, date_debut, date_seance, row_hash, legislature_snapshot, legislature)
+             VALUES ($1, $2, $3, $4, $5::timestamp AT TIME ZONE 'Europe/Paris', $6, $7, $8, $8::int)`,
             [uid, type, organe, etat, debut, dateSeance, h(uid), LEG]);
 
     const participant = (reunionUid: string, acteur: string, presence: string) =>
@@ -78,7 +78,7 @@ describe('présence : briques par source → mv_deputes_presence_jour → taux (
              VALUES ($1, $2, $3, $4, $5)`, [reunionUid, acteur, presence, h(`${reunionUid}-${acteur}`), LEG]);
 
     const scrutin = (uid: string, date: string, leg = LEG, type: string | null = null) =>
-        pool.query(`INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, row_hash, legislature_snapshot) VALUES ($1, $2, $3, $4, $5)`,
+        pool.query(`INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, row_hash, legislature_snapshot, legislature) VALUES ($1, $2, $3, $4, $5, $5::int)`,
             [uid, date, type, h(uid), leg]);
 
     const vote = (scrutinUid: string, acteur: string, delegation: boolean, leg = LEG) =>
@@ -132,8 +132,8 @@ describe('présence : briques par source → mv_deputes_presence_jour → taux (
 
         // Débat du 8 (sans scrutin) : A prend la parole.
         await pool.query(
-            `INSERT INTO debats_comptes_rendus (uid, seance_uid, date_seance, row_hash, legislature_snapshot)
-             VALUES ('CR_IT_PRES_08', 'RU_IT_PRES_S08', '2001-01-08 15:00'::timestamp AT TIME ZONE 'Europe/Paris', $1, $2)`, [h('cr08'), LEG]);
+            `INSERT INTO debats_comptes_rendus (uid, seance_uid, date_seance, row_hash, legislature_snapshot, legislature)
+             VALUES ('CR_IT_PRES_08', 'RU_IT_PRES_S08', '2001-01-08 15:00'::timestamp AT TIME ZONE 'Europe/Paris', $1, $2, $2::int)`, [h('cr08'), LEG]);
         await pool.query(
             `INSERT INTO debats_interventions (id, compte_rendu_uid, acteur_uid, code_grammaire, row_hash, legislature_snapshot)
              VALUES ('IT_PRES_P1', 'CR_IT_PRES_08', $1, 'PAROLE_GENERIQUE', $2, $3)`, [A, h('p1'), LEG]);

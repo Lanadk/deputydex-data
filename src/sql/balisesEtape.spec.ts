@@ -22,6 +22,16 @@ const PASSAGES: Record<string, string[]> = {
     "score/aggregations/agg_deputes_score.sql": ["moyenne-ponderee", "rang-sur-cent"],
     "remuneration/aggregations/mv_deputes_remuneration_jour.sql": ["jours-de-mandat", "indemnites-de-fonction", "montants-du-jour"],
     "remuneration/aggregations/agg_deputes_remuneration_mensuelle.sql": ["somme-du-mois"],
+    "debats/aggregations/agg_debats.sql": ["seance-de-la-legislature", "paragraphes-retenus"],
+    "debats/aggregations/agg_deputes_debats.sql": ["paragraphes-du-depute"],
+    "debats/aggregations/agg_debats_orateurs.sql": ["mots", "qualite-de-gouvernement", "prises-de-parole", "groupe-a-la-date", "camp"],
+    "debats/aggregations/agg_debats_camps.sql": ["totaux-par-camp"],
+    "questions/aggregations/agg_deputes_questions.sql": ["questions-du-depute"],
+    "questions/aggregations/agg_assemblee_questions.sql": ["questions-par-type"],
+    "questions/aggregations/agg_assemblee_questions_themes.sql": ["questions-avec-rubrique", "compte-par-theme"],
+    "questions/aggregations/agg_groupes_questions.sql": ["groupe-de-la-source", "totaux-par-groupe"],
+    "questions/aggregations/agg_assemblee_questions_reponses.sql": ["date-de-reference", "etat-des-questions", "delais-de-reponse"],
+    "questions/aggregations/agg_assemblee_questions_ministeres.sql": ["taux-par-ministere", "meme-ministere"],
 };
 
 describe("balises d'étape des fichiers SQL", () => {

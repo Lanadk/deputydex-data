@@ -16,7 +16,7 @@
 INSERT INTO ref_groupes_badges (badge, label, description, shape, threshold, unit, min_base, display_order)
 VALUES
     ('united', 'Bloc soudé',
-     'En moyenne, au moins 98 % des votants du groupe ont suivi sa position majoritaire sur une législature (500 scrutins au moins).',
+     'A terminé une législature avec, en moyenne, au moins 98 % de ses votants suivant sa position majoritaire (500 scrutins au moins).',
      'bouclier', 98, 'percent', 500, 1),
     ('full-house', 'Hémicycle rempli',
      'A terminé une législature en tête des groupes pour la participation aux scrutins publics.',
@@ -28,7 +28,7 @@ VALUES
      'Du côté du résultat sur au moins 300 scrutins tranchés à moins de 5 voix d''écart.',
      'etoile', 300, 'count', 5, 4),
     ('coalition-builder', 'Bâtisseur de coalitions',
-     'A voté comme au moins cinq autres groupes sur 70 % des scrutins d''une législature (500 scrutins au moins).',
+     'A terminé une législature en ayant voté comme au moins cinq autres groupes sur 70 % des scrutins (500 scrutins au moins).',
      'engrenage', 70, 'percent', 500, 5),
     ('spokesperson', 'Porte-voix',
      'A terminé une législature en tête des groupes pour la prise de parole en séance, rapportée à son effectif.',
@@ -37,7 +37,7 @@ VALUES
      'Au moins 10 textes déposés par ses membres ont été promulgués.',
      'cristal', 10, 'count', 0, 7),
     ('opposition', 'Opposition frontale',
-     'A voté contre lors d''au moins la moitié des votes d''ensemble sur les projets de loi d''une législature (20 votes au moins).',
+     'A terminé une législature en ayant voté contre au moins la moitié des textes à leur vote d''ensemble sur les projets de loi (20 votes au moins).',
      'eclair', 50, 'percent', 20, 8),
     ('institution', 'Institution',
      'Présent sous le même nom dans au moins 2 des législatures couvertes par Deputedex.',

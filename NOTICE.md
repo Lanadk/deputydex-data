@@ -2,7 +2,7 @@
 
 Ce fichier précise ce que couvre (et ne couvre pas) la licence [`LICENSE`](./LICENSE)
 (GNU AGPL-3.0) de ce dépôt. En cas de contradiction, la page
-[Mentions légales](https://deputydex.fr/mentions-legales) du site (repo
+[Mentions légales](https://deputedex.fr/mentions-legales) du site (repo
 `deputydex-front`) fait foi pour le public ; ce fichier fait foi pour les
 contributeurs et réutilisateurs du code.
 

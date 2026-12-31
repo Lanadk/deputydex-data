@@ -17,6 +17,7 @@ const L2 = 94;
 const A = 'PA_IT_BADGE_A';
 const B = 'PA_IT_BADGE_B';
 const C = 'PA_IT_BADGE_C';
+const D = 'PA_IT_BADGE_D';
 const GROUP = 'PO_IT_BADGE_G';
 
 const CHAIN: Array<[string, readonly string[]]> = [
@@ -36,6 +37,7 @@ const THRESHOLDS: Record<string, [number, number]> = {
     'decisive-vote': [1, 5],
     writer: [3, 0],
     veteran: [2, 0],
+    rapporteur: [1, 0],
 };
 
 describe('badges des députés : agg_deputes_badges (integration)', () => {
@@ -44,11 +46,14 @@ describe('badges des députés : agg_deputes_badges (integration)', () => {
 
     async function cleanUp() {
         await pool.query(`DROP MATERIALIZED VIEW IF EXISTS ${[...ALL_VIEWS].reverse().join(', ')} CASCADE`);
+        for (const table of ['acte_rapporteur', 'acte_legislatif', 'dossier_parlementaire']) {
+            await pool.query(`DELETE FROM ${table} WHERE row_hash LIKE 'it-badge-%'`);
+        }
         await pool.query(`DELETE FROM amendements WHERE uid LIKE 'AM_IT_BADGE%'`);
         await pool.query(`DELETE FROM scrutins WHERE uid LIKE 'VT_IT_BADGE%'`);
-        await pool.query(`DELETE FROM deputes WHERE id IN ($1, $2, $3)`, [A, B, C]);
+        await pool.query(`DELETE FROM deputes WHERE id IN ($1, $2, $3, $4)`, [A, B, C, D]);
         await pool.query(`DELETE FROM mandats WHERE uid LIKE 'PM_IT_BADGE%'`);
-        await pool.query(`DELETE FROM acteurs WHERE uid IN ($1, $2, $3)`, [A, B, C]);
+        await pool.query(`DELETE FROM acteurs WHERE uid IN ($1, $2, $3, $4)`, [A, B, C, D]);
         await pool.query(`DELETE FROM groupes_parlementaires WHERE id = $1`, [GROUP]);
         await pool.query(`DELETE FROM ref_deputes_badges`);
     }
@@ -66,8 +71,8 @@ describe('badges des députés : agg_deputes_badges (integration)', () => {
                            total: [number, number] = [100, 10]) {
         const uid = `VT_IT_BADGE_${n}`;
         await pool.query(
-            `INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, resultat_code, row_hash, legislature_snapshot)
-             VALUES ($1, $2, 'SPO', 'adopté', $3, $4)`, [uid, day, h(uid), leg]);
+            `INSERT INTO scrutins (uid, date_scrutin, type_scrutin_code, resultat_code, row_hash, legislature_snapshot, legislature)
+             VALUES ($1, $2, 'SPO', 'adopté', $3, $4, $4::int)`, [uid, day, h(uid), leg]);
         await pool.query(
             `INSERT INTO scrutins_agregats (scrutin_uid, total_pour, total_contre, row_hash, legislature_snapshot)
              VALUES ($1, $2, $3, $4, $5)`, [uid, total[0], total[1], h(`ag-${uid}`), leg]);
@@ -84,8 +89,8 @@ describe('badges des députés : agg_deputes_badges (integration)', () => {
 
     const addAmendment = (n: number, acteur: string, day: string, leg: number) =>
         pool.query(
-            `INSERT INTO amendements (uid, acteur_uid, type_auteur, date_depot, row_hash, legislature_snapshot)
-             VALUES ($1, $2, 'Député', $3, $4, $5)`, [`AM_IT_BADGE_${n}`, acteur, day, h(`am-${n}`), leg]);
+            `INSERT INTO amendements (uid, acteur_uid, type_auteur, date_depot, row_hash, legislature_snapshot, legislature)
+             VALUES ($1, $2, 'Député', $3, $4, $5, $5::int)`, [`AM_IT_BADGE_${n}`, acteur, day, h(`am-${n}`), leg]);
 
     beforeAll(async () => {
         pool = createTestPool();
@@ -98,7 +103,7 @@ describe('badges des députés : agg_deputes_badges (integration)', () => {
         }
         await pool.query(`INSERT INTO groupes_parlementaires (id, row_hash, legislature_snapshot) VALUES ($1, $2, $3)`,
             [GROUP, h('g'), L1]);
-        for (const a of [A, B, C]) {
+        for (const a of [A, B, C, D]) {
             await pool.query(`INSERT INTO acteurs (uid, row_hash, legislature_snapshot) VALUES ($1, $2, $3)`, [a, h(a), L1]);
             await pool.query(`INSERT INTO deputes (id, row_hash, legislature_snapshot) VALUES ($1, $2, $3)`, [a, h(`d-${a}`), L1]);
         }
@@ -107,11 +112,13 @@ describe('badges des députés : agg_deputes_badges (integration)', () => {
         await addMandat(A, L2, '2012-01-01', '2012-12-31');
         await addMandat(B, L1, '2011-01-01', '2011-12-31');
         await addMandat(C, L1, '2011-01-01', '2011-12-31');
+        await addMandat(D, L1, '2011-01-01', '2011-12-31');
+        // La 93e et la 94e sont terminées (aucune n'est dans param_current_legislatures).
 
         // Janvier 2011 : A suit le groupe, B vote contre, C est absent. Scrutin 2 serré (écart de 2).
-        await addScrutin(1, '2011-01-05', L1, { [A]: 'pour', [B]: 'contre' });
-        await addScrutin(2, '2011-01-12', L1, { [A]: 'pour', [B]: 'contre' }, [52, 50]);
-        await addScrutin(3, '2011-01-19', L1, { [A]: 'pour' });
+        await addScrutin(1, '2011-01-05', L1, { [A]: 'pour', [B]: 'contre', [D]: 'pour' });
+        await addScrutin(2, '2011-01-12', L1, { [A]: 'pour', [B]: 'contre', [D]: 'pour' }, [52, 50]);
+        await addScrutin(3, '2011-01-19', L1, { [A]: 'pour', [D]: 'pour' });
         // Février 2012 (autre législature) : A vote contre deux fois.
         await addScrutin(4, '2012-02-07', L2, { [A]: 'contre' });
         await addScrutin(5, '2012-02-08', L2, { [A]: 'contre' });
@@ -122,6 +129,28 @@ describe('badges des députés : agg_deputes_badges (integration)', () => {
         await addAmendment(2, A, '2011-04-01', L1);
         await addAmendment(3, A, '2012-05-09', L2);
         await addAmendment(4, B, '2011-03-01', L1);
+
+        // Mars 2011 : seul C vote, quatre fois. A, en tête en janvier (100 %),
+        // termine la législature à 3 votes sur 7, C à 4 sur 7.
+        // D, à 100 % avec son groupe en janvier, termine à 3 votes sur 4 : pas « fidèle ».
+        await addScrutin(6, '2011-03-02', L1, { [C]: 'pour', [D]: 'contre' });
+        for (const n of [7, 8, 9]) await addScrutin(n, `2011-03-0${n - 4}`, L1, { [C]: 'pour' });
+
+        // Deux textes promulgués : A rapporteur au fond du premier, B pour avis du second.
+        for (const [dossier, acteur, type] of [['1', A, 'rapporteur'], ['2', B, 'rapporteur pour avis']]) {
+            await pool.query(
+                `INSERT INTO dossier_parlementaire (uid, legislature, titre, row_hash, legislature_snapshot)
+                 VALUES ($1, $2, 'it', $3, $2)`, [`IT_BADGE_DOS_${dossier}`, L1, h(`dos-${dossier}`)]);
+            for (const [acte, code] of [['R', 'AN1-COM'], ['P', 'PROM-PUB']]) {
+                await pool.query(
+                    `INSERT INTO acte_legislatif (uid, dossier_uid, type_acte, code_acte, date_acte, row_hash, legislature_snapshot)
+                     VALUES ($1, $2, 'it', $3, '2011-06-01', $4, $5)`,
+                    [`IT_BADGE_AL_${acte}${dossier}`, `IT_BADGE_DOS_${dossier}`, code, h(`al-${acte}${dossier}`), L1]);
+            }
+            await pool.query(
+                `INSERT INTO acte_rapporteur (acte_uid, acteur_uid, type_rapporteur, row_hash, legislature_snapshot)
+                 VALUES ($1, $2, $3, $4, $5)`, [`IT_BADGE_AL_R${dossier}`, acteur, type, h(`ar-${dossier}`), L1]);
+        }
 
         for (const [domain, views] of CHAIN) {
             for (const view of views) {
@@ -145,9 +174,9 @@ describe('badges des députés : agg_deputes_badges (integration)', () => {
 
     it('date chaque badge au premier moment où sa condition est remplie, sur toutes les législatures', async () => {
         expect(await badges(A)).toEqual({
-            // 100 % de participation à la fin de janvier 2011 (dernier jour d'activité du mois) ;
-            // la législature est celle de la dernière mesure.
-            pillar: ['2011-01-19', L2],
+            // En tête en janvier 2011 mais pas à la fin de la 93e : seule la 94e,
+            // terminée en tête, donne le badge.
+            pillar: ['2012-02-08', L2],
             // 3 votes sur 3 avec le groupe, évalué à la fin du mois.
             loyalist: ['2011-01-19', L1],
             // Deuxième vote contraire, en 94e législature.
@@ -158,6 +187,8 @@ describe('badges des députés : agg_deputes_badges (integration)', () => {
             writer: ['2012-05-09', L2],
             // Deuxième législature : prise de fonction.
             veteran: ['2012-01-01', L2],
+            // Au fond : compte. B, rapporteur pour avis, n'a rien (test suivant).
+            rapporteur: ['2011-06-01', L1],
         });
     });
 
@@ -185,9 +216,12 @@ describe('badges des députés : agg_deputes_badges (integration)', () => {
         ]);
     });
 
-    it('ne donne rien à qui ne remplit pas les conditions', async () => {
+    it('juge un classement sur la place finale, pas sur une tête de passage', async () => {
         // B : deux votes contraires (rebel), mais ni participation de tête ni côté du résultat.
         expect(await badges(B)).toEqual({ rebel: ['2011-01-12', L1] });
-        expect(await badges(C)).toEqual({});
+        // C : absent en janvier, mais premier à la fin de la législature.
+        // D : « fidèle » en cours de route seulement.
+        expect(await badges(D)).not.toHaveProperty('loyalist');
+        expect(await badges(C)).toEqual({ loyalist: ['2011-03-05', L1], pillar: ['2011-03-05', L1] });
     });
 });

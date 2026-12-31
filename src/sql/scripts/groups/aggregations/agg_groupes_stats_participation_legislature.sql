@@ -55,7 +55,7 @@ WITH mandats_depute AS (SELECT DISTINCT m.acteur_uid,
                                            s.date_scrutin
                            FROM mandats_depute md
                                     JOIN scrutins s
-                                         ON s.legislature_snapshot = md.legislature
+                                         ON s.legislature::int = md.legislature
                                              AND s.date_scrutin BETWEEN md.debut AND md.fin
                            WHERE s.type_scrutin_code IS DISTINCT FROM 'MOC'
                              AND NOT EXISTS (SELECT 1

@@ -68,13 +68,18 @@ votes (`votes_deputes`, hors délégation) et les questions orales.
 - L'archive 16 contient un compte rendu d'une séance de la **législature 15** (`CRSANR5L16S2021O1N144`,
   1ᵉʳ février 2021, séance `RUANR5L15S2021IDS23666`, 224 interventions) avec un uid et un champ
   `legislature` de la 16. Conservé tel quel ; sa séance est absente de `reunions` (législature 15 non
-  importée).
+  importée). Les tables la gardent telle quelle ; les vues des débats ne la comptent pas dans la 16.
 
 ## Statistiques de prise de parole
 
 `agg_debats_orateurs` (par orateur) et `agg_debats_camps` (par groupe politique, Gouvernement, autres)
 réunissent les prises de parole et les mots sur quatre périmètres (`scope_id`) : un débat, une séance, la
 législature, un type de débat de la législature (`type:qag`, `type:qosd`, `type:budget`, `type:texte`,
-`type:autre`). Elles lisent les paragraphes retenus par `agg_debats`.
+`type:autre`). Elles lisent les paragraphes retenus par `agg_debats`. Le groupe d'un orateur est celui du jour de
+la séance.
+
+Les quatre vues des débats rangent une séance dans la législature de son `seance_uid`, et l'écartent tant
+que celle-ci n'est pas importée (voir l'anomalie de l'archive 16 ci-dessus). La fiche de validation est dans
+`workflow/aggregat/VALIDATION.md`.
 
 Pas de temps de parole : l'Assemblée ne le publie pas.

@@ -9,6 +9,19 @@ umask 002
 # ts-node du projet (node_modules), comme le cron : jamais téléchargé à la volée.
 TS_NODE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/node_modules/.bin/ts-node"
 
+# Recherche : script déployé par deputydex-infrastructure (rôle deploy-search), à côté de ce
+# repo. Il dit si l'indexation peut tourner et ne la lance que si oui.
+SEARCH_SYNC="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/search/search-sync.sh"
+
+# Un NON ou un échec ne doit pas fermer le menu (set -e).
+run_search() {
+    if [ ! -x "$SEARCH_SYNC" ]; then
+        echo "⚠️  Recherche non installée sur cette machine ($SEARCH_SYNC)."
+        return 0
+    fi
+    "$SEARCH_SYNC" "$@" || echo "⚠️  Recherche : code $?"
+}
+
 # ==============================================================================
 # DEPUTYDEX - MAIN MENU
 # ==============================================================================
@@ -19,6 +32,10 @@ TS_NODE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/node_modules/.bin/ts-n
 
 # -- Download ------------------------------------------------------------------
 run_download_all()              { "$TS_NODE" ./workflow/download/job/trtCollecteData.ts; }
+
+# -- Archives closes ------------------------------------------------------------
+# Après un parsing et un import complets (FORCE_REIMPORT=1 pour les retraiter).
+run_mark_archives_imported()    { "$TS_NODE" ./workflow/_common/job/markArchivesImported.ts; }
 
 # -- Parser --------------------------------------------------------------------
 run_parser_all()                { "$TS_NODE" ./workflow/parser/job/trtCheckCollecte.ts; }
@@ -131,7 +148,7 @@ run_aggregate_questions_refresh()  { "$TS_NODE" ./workflow/aggregat/job/question
 
 # -- Cache du front --------------------------------------------------------------
 # Vide le cache serveur du front, puis le préchauffe (configuration : .env
-# déployé par deputydex-cd ; sans configuration, l'étape est ignorée).
+# déployé par deputydex-infrastructure ; sans configuration, l'étape est ignorée).
 run_front_cache_revalidate()    { "$TS_NODE" ./workflow/_common/job/revalidateFrontCache.ts || echo "⚠️  Le front n'a pas vidé son cache (voir ci-dessus)."; }
 run_front_cache_warm()          { "$TS_NODE" ./workflow/_common/job/warmFrontCache.ts; }
 
@@ -153,6 +170,7 @@ workflow_init() {
     run_download_all
     run_parser_all
     run_import_all --auto-cleanup
+    run_mark_archives_imported
     run_update_all_referentials_tables
     run_all_enrichment_tables
     run_aggregate_all_one_shot
@@ -166,6 +184,7 @@ workflow_update() {
     run_download_all
     run_parser_all
     run_import_all --auto-cleanup
+    run_mark_archives_imported
     run_update_all_referentials_tables
     run_all_enrichment_tables
     run_aggregate_all_refresh
@@ -398,6 +417,12 @@ while true; do
     echo "  w)  Warm Front Cache"
     echo " "
     echo " ----------- "
+    echo "  RECHERCHE"
+    echo " ----------- "
+    echo "  i)  Check Search Index   (l'indexation peut-elle tourner ? n'indexe rien)"
+    echo "  I)  Sync Search Index    (attend la fin de l'update, puis indexe)"
+    echo " "
+    echo " ----------- "
     echo "  UNIT JOBS"
     echo " ----------- "
     echo "  11) See unit Jobs"
@@ -425,6 +450,8 @@ while true; do
         f|F) echo "🧹 Revalidate Front Cache..." && run_front_cache_revalidate ;;
         w|W) echo "🔥 Warm Front Cache..." && run_front_cache_warm ;;
         11) unit_job_menu ;;
+        i) run_search --check ;;
+        I) echo "🔎 Sync Search Index..." && run_search ;;
         u|U) echo "🗓  Update Dataset Monitoring..." && run_monitor_dataset_update ;;
         0) echo "Bye! 👋" && exit 0 ;;
         *) echo "⚠️  Invalid option, please try again." ;;

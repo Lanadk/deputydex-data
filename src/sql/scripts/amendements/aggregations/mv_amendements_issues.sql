@@ -12,7 +12,7 @@
 CREATE MATERIALIZED VIEW IF NOT EXISTS mv_amendements_issues AS
 SELECT
     a.uid,
-    a.legislature_snapshot  AS legislature,
+    a.legislature::int  AS legislature,
     a.type_auteur,
     a.acteur_uid,
     a.groupe_politique_ref  AS groupe_uid,

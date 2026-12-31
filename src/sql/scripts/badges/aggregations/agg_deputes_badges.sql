@@ -1,3 +1,4 @@
+-- OK VALIDE (2026-12-26, fixtures + invariants sur la base, voir aggregat/VALIDATION.md)
 -- ============================================================
 -- VIEW : agg_deputes_badges
 -- ============================================================
@@ -13,10 +14,12 @@
 -- Deux familles de badges :
 --   - compteurs, cumulés sur toutes les législatures : la date est
 --     celle de la N-ième occurrence (N = threshold) ;
---   - taux et classements, évalués par législature à chaque fin de mois
---     terminé, sur les valeurs cumulées depuis le début de la
---     législature : la date est le dernier jour d'activité du premier
---     mois où la condition est remplie.
+--   - taux et classements, mesurés par législature à chaque fin de mois
+--     terminé, sur les valeurs cumulées depuis le début de la législature.
+--     Taux et classements ne se jugent que sur la valeur finale d'une
+--     législature terminée (absente de param_current_legislatures), comme
+--     pour les groupes. La date est le dernier jour d'activité du mois
+--     retenu.
 --
 -- Badges :
 --   - pillar        : parmi les `threshold` % de députés au plus fort taux
@@ -38,14 +41,15 @@
 --   - contributor   : `threshold` dossiers législatifs dont il est auteur
 --                     ou rapporteur
 --   - rapporteur    : `threshold` textes devenus loi dont il a été
---                     rapporteur (date de promulgation)
+--                     rapporteur au fond ou rapporteur général (date de
+--                     promulgation) ; ni avis, ni rapport spécial du budget
 --   - night-owl     : prise de parole dans `threshold` séances ouvertes à
 --                     21 h ou après
 --   - veteran       : député dans `threshold` législatures couvertes
 --
--- Position majoritaire du groupe (loyalist, rebel) : la plus fréquente
--- parmi les votes de ses membres (scrutins ordinaires et solennels, au
--- moins 5 votants dans le groupe), hors non inscrits.
+-- Position du groupe (loyalist, rebel) : position_reference de
+-- mv_scrutins_groupes_positions, la même que la fidélité affichée sur la
+-- fiche député.
 --
 -- Une ligne par (député, badge) obtenu ou entamé ; pas de ligne : rien
 -- encore.
@@ -128,37 +132,41 @@ WITH thresholds AS (
                 COUNT(*) OVER (PARTITION BY badge, legislature, month)                   AS population
          FROM monthly_values v
      ),
+     -- En tête en cours de route ne suffit pas : seule compte la place finale,
+     -- sur les valeurs de toute la législature (un député parti avant la fin
+     -- est classé sur ses dernières valeurs).
+     final_rankings AS (
+         SELECT f.acteur_uid,
+                f.badge,
+                f.legislature,
+                f.value,
+                MAX(f.as_of) OVER (PARTITION BY f.badge, f.legislature)                     AS as_of,
+                RANK() OVER (PARTITION BY f.badge, f.legislature ORDER BY f.value DESC)     AS rank,
+                COUNT(*) OVER (PARTITION BY f.badge, f.legislature)                         AS population
+         FROM (SELECT DISTINCT ON (acteur_uid, badge, legislature) *
+               FROM monthly_values
+               ORDER BY acteur_uid, badge, legislature, month DESC) f
+         WHERE f.legislature NOT IN (SELECT number FROM param_current_legislatures)
+     ),
      top_ranked AS (
          SELECT r.acteur_uid, r.badge, r.as_of AS earned_on, r.legislature
-         FROM rankings r
+         FROM final_rankings r
                   JOIN thresholds s ON s.badge = r.badge
          WHERE r.rank <= CEIL(r.population * s.threshold / 100)
      ),
 
      -- ---------- Votes comparés à la position du groupe ----------
-     -- Position majoritaire recalculée sur les décomptes du groupe : le champ
-     -- publié les contredit sur une partie des scrutins (voir
-     -- agg_groupes_stats_cohesion_legislature, mêmes règles).
      group_votes AS (
-         SELECT vd.depute_id           AS acteur_uid,
-                s.legislature_snapshot AS legislature,
-                s.date_scrutin         AS day,
-                CASE vd.position
-                    WHEN 'pour' THEN g.pour
-                    WHEN 'contre' THEN g.contre
-                    ELSE g.abstentions
-                    END = GREATEST(g.pour, g.contre, g.abstentions) AS with_group
+         SELECT vd.depute_id                        AS acteur_uid,
+                s.legislature::int              AS legislature,
+                s.date_scrutin                      AS day,
+                vd.position = gp.position_reference AS with_group
          FROM votes_deputes vd
                   JOIN scrutins s ON s.uid = vd.scrutin_uid
-                  JOIN scrutins_groupes_agregats g
-                       ON g.scrutin_uid = vd.scrutin_uid AND g.groupe_id = vd.groupe_id
-         WHERE s.type_scrutin_code IN ('SPO', 'SPS')
-           AND vd.position IN ('pour', 'contre', 'abstention')
-           AND COALESCE(g.pour, 0) + COALESCE(g.contre, 0) + COALESCE(g.abstentions, 0) >= 5
-           AND NOT EXISTS (SELECT 1
-                           FROM ref_groupes rg
-                           WHERE rg.groupe_id = vd.groupe_id
-                             AND rg.code LIKE 'NI%')
+                  JOIN mv_scrutins_groupes_positions gp
+                       ON gp.scrutin_uid = vd.scrutin_uid AND gp.groupe_id = vd.groupe_id
+         WHERE vd.position IN ('pour', 'contre', 'abstention')
+           AND gp.position_reference IS NOT NULL
      ),
      loyalty_months AS (
          SELECT legislature,
@@ -174,17 +182,23 @@ WITH thresholds AS (
      loyalty_totals AS (
          SELECT legislature,
                 acteur_uid,
+                month,
                 SUM(votes) OVER w                                    AS votes,
                 SUM(votes_with_group) OVER w                         AS votes_with_group,
                 MAX(last_day) OVER (PARTITION BY legislature, month) AS as_of
          FROM loyalty_months
          WINDOW w AS (PARTITION BY legislature, acteur_uid ORDER BY month)
      ),
+     -- Comme les classements : seule la valeur finale d'une législature
+     -- terminée donne le badge.
      loyalists AS (
          SELECT l.acteur_uid, s.badge, l.as_of AS earned_on, l.legislature
-         FROM loyalty_totals l
+         FROM (SELECT DISTINCT ON (acteur_uid, legislature) *
+               FROM loyalty_totals
+               ORDER BY acteur_uid, legislature, month DESC) l
                   JOIN thresholds s ON s.badge = 'loyalist'
-         WHERE l.votes >= s.min_base
+         WHERE l.legislature NOT IN (SELECT number FROM param_current_legislatures)
+           AND l.votes >= s.min_base
            AND l.votes_with_group * 100 >= l.votes * s.threshold
      ),
 
@@ -197,7 +211,7 @@ WITH thresholds AS (
 
          UNION ALL
 
-         SELECT vd.depute_id, 'decisive-vote', s.date_scrutin, s.legislature_snapshot, s.uid
+         SELECT vd.depute_id, 'decisive-vote', s.date_scrutin, s.legislature::int, s.uid
          FROM scrutins s
                   JOIN scrutins_agregats a ON a.scrutin_uid = s.uid
                   JOIN thresholds t ON t.badge = 'decisive-vote'
@@ -208,7 +222,7 @@ WITH thresholds AS (
 
          UNION ALL
 
-         SELECT acteur_uid, 'writer', date_depot, legislature_snapshot, uid
+         SELECT acteur_uid, 'writer', date_depot, legislature::int, uid
          FROM amendements
          WHERE acteur_uid IS NOT NULL
            AND type_auteur IN ('Député', 'Rapporteur')
@@ -217,29 +231,33 @@ WITH thresholds AS (
 
          -- Un dossier ne compte qu'une fois, à sa première contribution.
          SELECT c.acteur_uid, 'contributor', MIN(c.day), MIN(c.legislature), c.dossier_uid
-         FROM (SELECT i.acteur_uid, i.dossier_uid, i.legislature_snapshot AS legislature,
+         FROM (SELECT i.acteur_uid, i.dossier_uid, d.legislature,
                       (SELECT MIN(al.date_acte)::date
                        FROM acte_legislatif al
                        WHERE al.dossier_uid = i.dossier_uid) AS day
                FROM dossier_initiateur i
+                        JOIN dossier_parlementaire d ON d.uid = i.dossier_uid
                WHERE i.acteur_uid IS NOT NULL
 
                UNION ALL
 
-               SELECT r.acteur_uid, al.dossier_uid, r.legislature_snapshot, al.date_acte::date
+               SELECT r.acteur_uid, al.dossier_uid, COALESCE(substring(al.uid from '^L([0-9]+)-')::int, d.legislature), al.date_acte::date
                FROM acte_rapporteur r
-                        JOIN acte_legislatif al ON al.uid = r.acte_uid) c
+                        JOIN acte_legislatif al ON al.uid = r.acte_uid
+                        JOIN dossier_parlementaire d ON d.uid = al.dossier_uid) c
          WHERE c.day IS NOT NULL
          GROUP BY c.acteur_uid, c.dossier_uid
 
          UNION ALL
 
-         SELECT r.acteur_uid, 'rapporteur', MIN(law.date_acte)::date, MIN(law.legislature_snapshot), al.dossier_uid
+         SELECT r.acteur_uid, 'rapporteur', MIN(law.date_acte)::date, MIN(COALESCE(substring(law.uid from '^L([0-9]+)-')::int, d.legislature)), al.dossier_uid
          FROM acte_rapporteur r
                   JOIN acte_legislatif al ON al.uid = r.acte_uid
                   JOIN acte_legislatif law
                        ON law.dossier_uid = al.dossier_uid AND law.code_acte = 'PROM-PUB'
+                  JOIN dossier_parlementaire d ON d.uid = al.dossier_uid
          WHERE law.date_acte IS NOT NULL
+           AND r.type_rapporteur IN ('rapporteur', 'rapporteur général')
          GROUP BY r.acteur_uid, al.dossier_uid
 
          UNION ALL
@@ -285,10 +303,8 @@ WITH thresholds AS (
      -- Compteurs : une à chaque fois que le seuil est de nouveau franchi.
      -- Valeur de chaque législature, à sa dernière fin de mois.
      legislature_values AS (
-         (SELECT DISTINCT ON (acteur_uid, badge, legislature)
-              acteur_uid, badge::text AS badge, legislature, CEIL(rank * 100.0 / population) AS value
-          FROM rankings
-          ORDER BY acteur_uid, badge, legislature, month DESC)
+         (SELECT acteur_uid, badge::text AS badge, legislature, CEIL(rank * 100.0 / population) AS value
+          FROM final_rankings)
          UNION ALL
          (SELECT DISTINCT ON (acteur_uid, legislature)
               acteur_uid, 'loyalist', legislature, TRUNC(votes_with_group * 100 / votes, 1)
