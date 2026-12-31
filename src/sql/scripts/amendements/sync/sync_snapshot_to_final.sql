@@ -20,6 +20,8 @@ INSERT INTO amendements (
 
     examen_ref,
     texte_leg_ref,
+    amendement_parent_uid,
+    discussion_identique_id,
 
     acteur_uid,
     groupe_politique_ref,
@@ -28,10 +30,12 @@ INSERT INTO amendements (
     division_titre,
     division_type,
     division_avant_apres,
+    division_url,
     alinea_numero,
 
     dispositif,
     expose_sommaire,
+    credits,
 
     date_depot,
     date_publication,
@@ -59,6 +63,8 @@ SELECT
 
     examen_ref,
     texte_leg_ref,
+    amendement_parent_uid,
+    discussion_identique_id,
 
     acteur_uid,
     groupe_politique_ref,
@@ -67,10 +73,12 @@ SELECT
     division_titre,
     division_type,
     division_avant_apres,
+    division_url,
     alinea_numero,
 
     dispositif,
     expose_sommaire,
+    credits,
 
     date_depot,
     date_publication,
@@ -97,6 +105,8 @@ ON CONFLICT (uid) DO UPDATE SET
 
                                 examen_ref = EXCLUDED.examen_ref,
                                 texte_leg_ref = EXCLUDED.texte_leg_ref,
+                                amendement_parent_uid = EXCLUDED.amendement_parent_uid,
+                                discussion_identique_id = EXCLUDED.discussion_identique_id,
 
                                 acteur_uid = EXCLUDED.acteur_uid,
                                 groupe_politique_ref = EXCLUDED.groupe_politique_ref,
@@ -105,10 +115,12 @@ ON CONFLICT (uid) DO UPDATE SET
                                 division_titre = EXCLUDED.division_titre,
                                 division_type = EXCLUDED.division_type,
                                 division_avant_apres = EXCLUDED.division_avant_apres,
+                                division_url = EXCLUDED.division_url,
                                 alinea_numero = EXCLUDED.alinea_numero,
 
                                 dispositif = EXCLUDED.dispositif,
                                 expose_sommaire = EXCLUDED.expose_sommaire,
+                                credits = EXCLUDED.credits,
 
                                 date_depot = EXCLUDED.date_depot,
                                 date_publication = EXCLUDED.date_publication,

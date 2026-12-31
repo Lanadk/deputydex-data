@@ -32,6 +32,8 @@ CREATE TABLE amendements_snapshot
 
     examen_ref           TEXT,
     texte_leg_ref        TEXT,
+    amendement_parent_uid   TEXT,
+    discussion_identique_id TEXT,
 
     acteur_uid           TEXT,
     groupe_politique_ref TEXT,
@@ -40,10 +42,12 @@ CREATE TABLE amendements_snapshot
     division_titre       TEXT,
     division_type        TEXT,
     division_avant_apres TEXT,
+    division_url         TEXT,
     alinea_numero        TEXT,
 
     dispositif           TEXT,
     expose_sommaire      TEXT,
+    credits              JSONB,
 
     date_depot           DATE,
     date_publication     DATE,

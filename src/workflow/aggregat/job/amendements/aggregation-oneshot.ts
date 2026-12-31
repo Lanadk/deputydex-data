@@ -13,6 +13,7 @@ export const VIEWS = [
     // Les vues mv_ sont lues par les suivantes : créées et rafraîchies avant elles.
     "mv_amendements_issues",
     "mv_amendements_volumes",
+    "mv_amendements_liste",
     "agg_assemblee_amendements",
     "agg_groupes_amendements",
     "agg_deputes_amendements",
