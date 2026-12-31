@@ -1,6 +1,7 @@
 import { spawnSync } from "child_process";
 import path from "path";
 import { Logger, LogLevel } from "../../utils/logger";
+import { buildUpdateSummary, UpdateSummary } from "./update-summary";
 
 // ==============================================================================
 // UPDATE ALL — équivalent non interactif de `workflow_update` (menu.sh)
@@ -13,7 +14,8 @@ import { Logger, LogLevel } from "../../utils/logger";
 // (warmFrontCache.ts) → contrôle des vues en retard sur leur .sql
 // (checkViews.ts), et s'arrête
 // à la première étape en échec (code de sortie non nul -> visible dans le log
-// du cron).
+// du cron). La dernière ligne du log signale les téléchargements en échec, qui
+// n'arrêtent pas l'update (update-summary.ts).
 //
 // Chaque étape tourne dans son propre process ts-node, comme dans menu.sh :
 // chaque job garde son cycle de vie habituel (pool ouvert/fermé par son entrée
@@ -56,7 +58,24 @@ const srcDir = path.resolve(__dirname, "../..");
 const repoRoot = path.resolve(srcDir, "..");
 const tsNodeBin = path.join(repoRoot, "node_modules", ".bin", process.platform === "win32" ? "ts-node.cmd" : "ts-node");
 
-function main(): void {
+async function readUpdateSummary(durationSeconds: number, startedAt: Date): Promise<UpdateSummary> {
+    // Import tardif : prisma.ts exige DB_URL dès son chargement et ouvre un pool,
+    // inutile pendant les étapes.
+    const { prisma } = await import("../../../prisma/prisma");
+    const { MonitorDataDownloadService } = await import(
+        "../_common/infrastructure/services/imp/MonitorDataDownload.service"
+    );
+    const monitorService = new MonitorDataDownloadService();
+    try {
+        const failed = await monitorService.getAllFailedSources();
+        const downloaded = await monitorService.getAllDownloadedSources();
+        return buildUpdateSummary(durationSeconds, startedAt, failed, downloaded);
+    } finally {
+        await prisma.$disconnect();
+    }
+}
+
+async function main(): Promise<void> {
     const logger = new Logger(LogLevel.INFO);
     // --force : retraite aussi les législatures closes (transmis aux étapes).
     if (process.argv.includes("--force")) process.env.FORCE_REIMPORT = "1";
@@ -85,11 +104,20 @@ function main(): void {
     }
 
     const total = Math.round((Date.now() - startedAt) / 1000);
-    logger.success(`🎉 Update completed in ${total}s`);
+    try {
+        const summary = await readUpdateSummary(total, new Date(startedAt));
+        logger[summary.level](summary.message);
+    } catch (error) {
+        // Les données sont déjà en ligne : un bilan illisible ne fait pas échouer l'update.
+        logger.warn(`Update completed in ${total}s — état des téléchargements illisible :`, error);
+    }
 }
 
 if (require.main === module) {
-    main();
+    main().catch(error => {
+        console.error("[ERROR  ❌ ]:", error);
+        process.exitCode = 1;
+    });
 }
 
 export { main };

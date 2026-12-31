@@ -207,6 +207,8 @@ DB_PASSWORD_READER=toto
 
 En fin d'update, la dernière étape d'`updateAll` demande au site de vider le cache des données. Sans configuration (poste local), elle est ignorée ; en prod, sa configuration est déployée par `deputydex-infrastructure`.
 
+La dernière ligne du log d'`updateAll` donne le bilan : un avertissement liste les téléchargements en échec et précise si le run n'a reçu aucune donnée nouvelle. Ces échecs n'arrêtent pas l'update : les données de la dernière collecte réussie sont conservées.
+
 ### 4. Premier setup
 
 ```bash
