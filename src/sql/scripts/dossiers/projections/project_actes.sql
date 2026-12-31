@@ -51,6 +51,9 @@ INSERT INTO acte_legislatif_snapshot (
     libelle_court,
     organe_uid,
     date_acte,
+    precision_acte,
+    reference,
+    url,
     row_hash,
     legislature_snapshot
 )
@@ -64,6 +67,9 @@ SELECT
     data->>'libelle_court',
     data->>'organe_uid',
     NULLIF(data->>'date_acte', '')::timestamptz,
+    data->>'precision_acte',
+    data->>'reference',
+    data->>'url',
     md5(data::text),
     (data->>'legislature_snapshot')::int
 FROM dedup
@@ -78,6 +84,9 @@ ON CONFLICT (uid) DO UPDATE
         libelle_court       = EXCLUDED.libelle_court,
         organe_uid          = EXCLUDED.organe_uid,
         date_acte           = EXCLUDED.date_acte,
+        precision_acte      = EXCLUDED.precision_acte,
+        reference           = EXCLUDED.reference,
+        url                 = EXCLUDED.url,
         row_hash            = EXCLUDED.row_hash,
         legislature_snapshot = EXCLUDED.legislature_snapshot
 WHERE acte_legislatif_snapshot.row_hash IS DISTINCT FROM EXCLUDED.row_hash;

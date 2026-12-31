@@ -864,5 +864,14 @@
         "dossier_titre": "text",
         "est_sous_amendement": "boolean",
         "a_credits": "boolean"
+    },
+    "mv_dossiers_scrutins": {
+        "dossier_uid": "text",
+        "scrutin_uid": "text",
+        "vote_final": "boolean"
+    },
+    "mv_dossiers_debats": {
+        "dossier_uid": "text",
+        "debat_id": "text"
     }
 }

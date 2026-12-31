@@ -163,6 +163,7 @@ export class DossiersParlementairesExtractor implements IExtractor {
             libelle_court: extractNilableValue(acte.libelleActe?.libelleCourt),
             organe_uid: extractNilableValue(acte.organeRef),
             date_acte: extractNilableValue(acte.dateActe),
+            ...this.acteDetails(acte),
             legislature_snapshot: this.legislatureSnapshot
         };
 
@@ -185,6 +186,20 @@ export class DossiersParlementairesExtractor implements IExtractor {
                 enfant
             );
         }
+    }
+
+    /** Ce que seules certaines étapes portent : loi promulguée, Conseil constitutionnel, motion, 49.3. */
+    private acteDetails(acte: any): Pick<ActeLegislatif, "precision_acte" | "reference" | "url"> {
+        // Le lien vers l'échéancier mène au dossier de la loi, que l'ancienne adresse du JO ne garantit plus.
+        const legifrance = extractNilableValue(acte.urlEcheancierLoi)?.split("?")[0]
+            ?? extractNilableValue(acte.infoJO?.urlLegifrance);
+
+        return {
+            precision_acte: extractNilableValue(
+                acte.titreLoi ?? acte.casSaisine?.libelle ?? acte.typeMotion?.libelle ?? acte.typeDeclaration?.libelle),
+            reference: extractNilableValue(acte.codeLoi ?? acte.numDecision),
+            url: legifrance ?? extractNilableValue(acte.urlConclusion)
+        };
     }
 
     private extractRapporteurs(
@@ -293,14 +308,16 @@ export class DossiersParlementairesExtractor implements IExtractor {
         acteUid: string,
         acte: any
     ): void {
-        if (!acte.statutConclusion) {
+        // Le vote d'une motion de censure range son résultat sous un autre nom.
+        const conclusion = acte.statutConclusion ?? acte.decision;
+        if (!conclusion) {
             return;
         }
 
         const obj = {
             acte_uid: acteUid,
-            famille_code: extractNilableValue(acte.statutConclusion?.fam_code),
-            libelle: extractNilableValue(acte.statutConclusion?.libelle),
+            famille_code: extractNilableValue(conclusion.fam_code),
+            libelle: extractNilableValue(conclusion.libelle),
             legislature_snapshot: this.legislatureSnapshot
         };
 

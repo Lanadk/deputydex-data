@@ -84,6 +84,9 @@ INSERT INTO acte_legislatif (
     libelle_court,
     organe_uid,
     date_acte,
+    precision_acte,
+    reference,
+    url,
     row_hash,
     legislature_snapshot
 )
@@ -97,6 +100,9 @@ SELECT
     libelle_court,
     organe_uid,
     date_acte,
+    precision_acte,
+    reference,
+    url,
     row_hash,
     legislature_snapshot
 FROM acte_legislatif_snapshot
@@ -110,6 +116,9 @@ ON CONFLICT (uid) DO UPDATE
         libelle_court = EXCLUDED.libelle_court,
         organe_uid = EXCLUDED.organe_uid,
         date_acte = EXCLUDED.date_acte,
+        precision_acte = EXCLUDED.precision_acte,
+        reference = EXCLUDED.reference,
+        url = EXCLUDED.url,
         row_hash = EXCLUDED.row_hash,
         legislature_snapshot = EXCLUDED.legislature_snapshot
 WHERE acte_legislatif.row_hash IS DISTINCT FROM EXCLUDED.row_hash;

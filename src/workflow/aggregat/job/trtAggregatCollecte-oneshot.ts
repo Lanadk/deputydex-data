@@ -12,6 +12,7 @@ import { main as aggregateRemuneration } from "./remuneration/aggregation-onesho
 import { main as aggregateScore } from "./score/aggregation-oneshot";
 import { main as aggregateQuestions } from "./questions/aggregation-oneshot";
 import { main as aggregateAmendements } from "./amendements/aggregation-oneshot";
+import { main as aggregateDossiers } from "./dossiers/aggregation-oneshot";
 import { main as aggregateBadges } from "./badges/aggregation-oneshot";
 
 // ==============================================================================
@@ -37,6 +38,8 @@ const DOMAINS: Array<{ label: string; run: () => Promise<void> }> = [
     { label: "score", run: aggregateScore },
     { label: "questions", run: aggregateQuestions },
     { label: "amendements", run: aggregateAmendements },
+    // Lit les débats et les amendements.
+    { label: "dossiers", run: aggregateDossiers },
     // Lit la présence.
     { label: "badges", run: aggregateBadges },
 ];

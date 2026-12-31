@@ -110,6 +110,8 @@ Ordre de travail : présence, puis rémunération (art. 159), puis votes (partic
 | amendements | agg_deputes_amendements | ✔ | ✔ | — |
 | amendements | agg_groupes_amendements | ✔ | ✔ | — |
 | amendements | agg_groupes_amendements_cosignatures | ✔ | ✔ | — |
+| dossiers | mv_dossiers_scrutins | – | – | — |
+| dossiers | mv_dossiers_debats | – | – | — |
 | debats | agg_debats | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
 | debats | agg_debats_camps | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
 | debats | agg_debats_orateurs | ✔ | ✔ | ✅ (2026-12-26, fixtures + invariants + recoupement AN) |
