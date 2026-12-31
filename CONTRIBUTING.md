@@ -4,7 +4,7 @@ Merci de l'intérêt porté à Députédex ! Ce dépôt est l'ETL de l'écosyst�
 téléchargement, parsing, import, référentiels, enrichissement et agrégation
 des données publiques de l'Assemblée nationale (voir aussi
 [`deputydex-app-web`](https://github.com/Deputydex/deputydex-app-web), le front/API qui
-consomme ces données). La page [/contribute](https://deputydex.fr/contribute)
+consomme ces données). La page [/contribute](https://deputedex.fr/contribute)
 du site donne une vue d'ensemble accessible des deux dépôts ; ce fichier est
 la référence technique côté contribution pour celui-ci.
 
@@ -63,7 +63,7 @@ outbound »). Il n'y a pas de CLA (Contributor License Agreement) à signer.
 Le nom « Députédex », son logo et son identité visuelle ne sont pas
 couverts par la licence de code : un fork de ce dépôt ne donne pas le droit
 de les réutiliser pour un autre service. Voir la section
-[Propriété intellectuelle](https://deputydex.fr/mentions-legales#propriete-intellectuelle)
+[Propriété intellectuelle](https://deputedex.fr/mentions-legales#propriete-intellectuelle)
 des mentions légales du site.
 
 ## Questions
